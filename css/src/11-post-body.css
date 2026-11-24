@@ -66,9 +66,7 @@
 /* External links get a small directional marker so readers know before
    clicking that a link leaves the site. Scoped to prose content only —
    nav, footer, and card links stay unmarked. */
-.post-body a[href^="http"]:not([href*="williampickup.org"])::after,
-.note-single__body a[href^="http"]:not([href*="williampickup.org"])::after,
-.notes-list__body a[href^="http"]:not([href*="williampickup.org"])::after,
+.prose a[href^="http"]:not([href*="williampickup.org"])::after,
 .bio-body a[href^="http"]:not([href*="williampickup.org"])::after {
   content: "\2197";
   display: inline-block;
@@ -77,17 +75,13 @@
   transform: translateY(-0.05em);
 }
 
-.post-body blockquote,
-.note-single__body blockquote,
-.notes-list__body blockquote {
+.prose blockquote {
   margin: 2.5em 0;
   padding: 0 0 0 var(--space-md);
   border-left: 2px solid var(--accent);
 }
 
-.post-body blockquote p,
-.note-single__body blockquote p,
-.notes-list__body blockquote p {
+.prose blockquote p {
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   font-style: italic;
@@ -96,9 +90,7 @@
   margin-top: 0;
 }
 
-.post-body blockquote cite,
-.note-single__body blockquote cite,
-.notes-list__body blockquote cite {
+.prose blockquote cite {
   display: block;
   margin-top: 0.75em;
   font-size: 0.7rem;

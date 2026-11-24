@@ -1,7 +1,5 @@
 /* Quotebacks */
-.post-body blockquote.quoteback,
-.note-single__body blockquote.quoteback,
-.notes-list__body blockquote.quoteback {
+.prose blockquote.quoteback {
   border-left: none;
   padding: 1.25rem 1.5rem;
   margin: 2.5em 0;
@@ -12,9 +10,7 @@
   color: var(--ink-mid);
 }
 
-.post-body blockquote.quoteback p,
-.note-single__body blockquote.quoteback p,
-.notes-list__body blockquote.quoteback p {
+.prose blockquote.quoteback p {
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-style: normal;
@@ -22,9 +18,7 @@
   line-height: 1.7;
 }
 
-.post-body blockquote.quoteback footer,
-.note-single__body blockquote.quoteback footer,
-.notes-list__body blockquote.quoteback footer {
+.prose blockquote.quoteback footer {
   margin-top: 0.75rem;
   font-size: 0.72rem;
   font-weight: 400;
@@ -32,12 +26,10 @@
   color: var(--ink-light);
 }
 
-.post-body blockquote.quoteback footer cite a,
-.note-single__body blockquote.quoteback footer cite a,
-.notes-list__body blockquote.quoteback footer cite a {
+.prose blockquote.quoteback footer cite a {
   border-bottom: none;
   color: var(--ink-light);
 }
 
-.post-body quoteback-component { display: block; margin: 2.5em 0; }
+.prose quoteback-component { display: block; margin: 2.5em 0; }
 

@@ -34,7 +34,7 @@
           <div class="notes-list__meta">
             <time class="notes-list__date" datetime="<%= note.date_iso %>"><%= note.date_display %></time>
           </div>
-          <div class="notes-list__body">
+          <div class="notes-list__body prose">
 <%- if note.title -%>
             <h2 class="notes-list__title"><a href="<%= root %><%= note.url_path %>"><%= h(note.title) %></a></h2>
 <%- end -%>

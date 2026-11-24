@@ -18,9 +18,7 @@
 }
 
 /* Pull quote: <p class="pullquote"> */
-.post-body .pullquote,
-.note-single__body .pullquote,
-.notes-list__body .pullquote {
+.prose .pullquote {
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 3vw, 1.65rem);
   font-weight: 300;
