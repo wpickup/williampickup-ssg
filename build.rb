@@ -168,7 +168,7 @@ class Post
   attr_reader :slug, :title, :date, :description, :lede,
               :categories, :tags, :topics,
               :image_url, :image_focal_point, :use_featured_image,
-              :layout, :accent, :has_sidenotes, :featured,
+              :layout, :has_sidenotes, :featured,
               :series, :draft,
               :content_md, :content_html, :path
 
@@ -188,7 +188,6 @@ class Post
     @image_focal_point  = fm['image_focal_point']
     @use_featured_image = fm['use_featured_image'] == true
     @layout             = fm['layout'] || 'standard'
-    @accent             = fm['accent']
     @has_sidenotes      = fm['has_sidenotes'] == true
     @featured           = fm['featured'] == true
     @series             = fm['series']

@@ -2796,11 +2796,11 @@ html[data-theme="light"] .post-body code[class*="language-"] {
 
 /* ── Layout: widen post when sidenotes are active ── */
 @media (min-width: 900px) {
-  .post-page.has-sidenotes {
+  .has-sidenotes .post-page {
     max-width: 1080px;
   }
 
-  .post-page.has-sidenotes .post-body {
+  .has-sidenotes .post-page .post-body {
     max-width: none;
   }
 }
@@ -3242,9 +3242,6 @@ html[data-theme="light"] .post-body code[class*="language-"] {
 
 /* ── Magazine Layouts ── */ 
 
-[data-accent="sepia"]  { --color-bg: #f9f4eb; --color-accent: #7a6040; }
-[data-accent="warm"]   { --color-bg: #fdf4ee; --color-accent: #c1440e; }
-[data-accent="dark"]   { --color-bg: #1a1a18; --color-text: #eae8e1; }
 
 /* ── layout--editorial ─────────────────── */
 .layout--editorial {
@@ -3270,7 +3267,6 @@ html[data-theme="light"] .post-body code[class*="language-"] {
   margin-inline: -2rem;
   padding-left: 1.5rem;
   border-left: 3px solid currentColor;
-  color: var(--color-text);
 }
 /* 12-column editorial grid — wide screens only.
    Reduce the page gutter so the grid gets more canvas.

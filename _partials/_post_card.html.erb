@@ -5,7 +5,7 @@
   all_tags_str   = post.tags.join(';')
   img            = publit_srcset(post.image_url, post.image_focal_point) if post.image_url
 -%>
-<li class="post-card<%= " cat--#{primary_topic}" if primary_topic %>" data-category="<%= all_topics_str %>" data-tags="<%= all_tags_str %>" data-featured="<%= post.featured %>">
+<li class="post-card<%= " cat--#{primary_topic}" if primary_topic %>" data-category="<%= all_topics_str %>" data-tags="<%= all_tags_str %>">
 <%- if img -%>
   <a href="<%= root %><%= post.url_path %>" class="post-card__image" tabindex="-1" aria-hidden="true">
     <img

@@ -137,7 +137,6 @@ def extract_posts(doc)
       'image_focal_point' => attrs['ImageFocalPoint'].presence,
       'use_featured_image'=> (attrs['UseFeaturedImage'] == 'true') || nil,
       'layout'            => attrs['LayoutStyle'].presence,
-      'accent'            => attrs['LayoutAccent'].presence,
       'has_sidenotes'     => (attrs['HasSidenotes'] == 'true') || nil,
       'featured'          => (attrs['HomePageEntryPointPost'] == 'true') || nil,
       'series'            => attrs['series'].presence,

@@ -151,11 +151,6 @@
     revealItems.forEach(el => io.observe(el));
   }
 
-  /* ── Hide featured posts from main blog list ── */
-  document.querySelectorAll('.blog-list [data-featured="true"]').forEach(el => {
-    el.hidden = true;
-  });
-
   /* ── Tag filter via URL hash ── */
   const blogList = document.querySelector('.blog-list');
 
@@ -164,7 +159,7 @@
   }
 
   function getListItems() {
-    return Array.from(document.querySelectorAll('.blog-list .post-card:not([data-featured="true"])'));
+    return Array.from(document.querySelectorAll('.blog-list .post-card'));
   }
 
   function applyTagFilter(tag) {
@@ -207,7 +202,6 @@
         clearTagFilter();
         const filter = btn.dataset.filter;
         filterable.forEach(item => {
-          if (item.dataset.featured === 'true') return;
           const categories = item.dataset.category.split(';');
           const show = filter === 'all' || categories.includes(filter);
           item.hidden = !show;
