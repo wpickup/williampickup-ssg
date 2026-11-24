@@ -1,0 +1,17 @@
+/* ── layout--dispatch ──────────────────── */
+.layout--dispatch { --post-max-w: 640px; }
+.layout--dispatch .post-header {
+  padding: 2rem 2rem 1.5rem;
+  background: var(--accent-pale);
+  margin-bottom: 2rem;
+  border-radius: 2px;
+}
+.layout--dispatch .post-header__date,
+.layout--dispatch .dt-published {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+
+

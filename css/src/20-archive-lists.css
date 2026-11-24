@@ -1,0 +1,58 @@
+/* ARCHIVE */
+.archive-years,
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.archive-year-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-year-link {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.archive-year-link:hover { color: var(--accent); }
+
+.archive-year-count {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+/* Per-year post list uses .archive-list, merged with .archive-years above */
+
+.archive-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-row__date {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-light);
+  white-space: nowrap;
+  min-width: 4.5rem;
+}
+
+.archive-row__title {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  transition: color 0.2s;
+}
+.archive-row__title:hover { color: var(--ink); }
+

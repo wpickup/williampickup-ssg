@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════
+   HOME
+   ═══════════════════════════════════════ */
+
+/* Hide site title on home page — the big name serves this role */
+.page-home .site-title { visibility: hidden; }
+
+/* MASTHEAD */
+.home-masthead {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-lg-wide);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.home-masthead h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.home-masthead h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.home-masthead__intro {
+  padding-top: 0.5rem;
+}
+
+.home-masthead__intro p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-mid);
+  max-width: 48ch;
+  margin: 0;
+}
+
+/* NOW STRIP — item styling reused inside the home sidebar's .sidebar-now card
+   (see HOMEPAGE SIDEBAR below); the old horizontal strip wrapper/label/more
+   link this was originally built for no longer exist. */
+.now-strip__item {
+  display: flex;
+  align-items: baseline;
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.now-strip__item dt {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 8rem;
+}
+
+.now-strip__item dt::after {
+  content: '\2014';
+  margin: 0 0.5rem;
+  color: var(--border-mid);
+  font-weight: 300;
+}
+
+.now-strip__item dd { color: var(--ink-mid); }
+
+.now-strip__item dd a {
+  color: var(--ink-mid);
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--ink-mid) 40%, transparent);
+  text-underline-offset: 2px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.now-strip__item dd a:hover { color: var(--ink); text-decoration-style: solid; }
+
+.now-strip__item dd.book-links a + a::before {
+  content: ', ';
+  color: var(--ink-mid);
+  text-decoration: none;
+  pointer-events: none;
+}
+

@@ -1,0 +1,65 @@
+/* ── Note single page ──────────────────────────────────────────────────────── */
+.note-single {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: var(--space-2xl);
+}
+.note-single__back {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+.note-single__back:hover { color: var(--accent); }
+.note-single__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.note-single__label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.15em 0.5em;
+}
+.note-single__date {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+.note-single__title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+.note-single__body { line-height: 1.75; }
+
+/* Featured posts context
+   2-column grid. Date hidden. Larger title. */
+.featured-posts {
+  margin-bottom: var(--space-xl);
+}
+
+.featured-posts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.featured-posts__grid .post-card__date { display: none; }
+.featured-posts__grid .post-card__title {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+}
+.featured-posts__grid .post-card__image {
+  aspect-ratio: 16/9;
+}
+

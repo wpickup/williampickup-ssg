@@ -1,0 +1,14 @@
+/* ── Bio page photo ─────────────────────── */
+.bio-photo {
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+  max-width: min(100%, 320px);
+}
+
+.bio-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+

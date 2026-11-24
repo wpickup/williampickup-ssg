@@ -1,0 +1,46 @@
+/* SYNTAX HIGHLIGHTING — Prism.js */
+/* The Prism Tomorrow Night theme and scripts are loaded per page by
+   _partials/_prism.html.erb, only where a post or journey contains a
+   language-tagged code block. (An @import here never worked: browsers
+   ignore @import anywhere but the top of a stylesheet.) These rules
+   adjust that theme to the site's fonts and light/dark tokens. */
+
+.post-body pre,
+.post-body code,
+.post-body pre[class*="language-"],
+.post-body code[class*="language-"] {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.post-body :not(pre) > code {
+  background: var(--accent-pale);
+  color: var(--ink);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.post-body pre[class*="language-"] {
+  border-radius: 4px;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+}
+
+/* In light mode, switch to the default Prism light theme */
+html[data-theme="light"] .post-body pre[class*="language-"],
+html[data-theme="light"] .post-body code[class*="language-"] {
+  background: var(--light-syntax-bg);
+  color: var(--light-syntax-fg);
+  text-shadow: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .post-body pre[class*="language-"],
+  :root:not([data-theme="dark"]) .post-body code[class*="language-"] {
+    background: var(--light-syntax-bg);
+    color: var(--light-syntax-fg);
+    text-shadow: none;
+  }
+}
+

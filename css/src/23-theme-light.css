@@ -1,0 +1,65 @@
+/* ── LIGHT THEME ─────────────────────────────────────────────────
+   Activates when:
+   a) System prefers light AND user hasn't set an explicit preference
+   b) User explicitly selects light (data-theme="light" on <html>)
+   ─────────────────────────────────────────────────────────────── */
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --warm-white:   var(--light-warm-white);
+    --warm-gray:    var(--light-warm-gray);
+    --warm-silver:  var(--light-warm-silver);
+    --clay:         var(--light-clay);
+    --clay-pale:    var(--light-clay-pale);
+    --bg:           var(--warm-white);
+    --ink:          var(--warm-black);
+    --ink-mid:      var(--warm-gray);
+    --ink-light:    var(--warm-silver);
+    --accent:       var(--clay);
+    --accent-pale:  var(--clay-pale);
+    --sage:         var(--light-sage);
+    --slate-blue:   var(--light-slate-blue);
+    --violet-muted: var(--light-violet-muted);
+    --ochre:        var(--light-ochre);
+    --dusty-rose:   var(--light-dusty-rose);
+  }
+}
+
+html[data-theme="light"] {
+  --warm-white:   var(--light-warm-white);
+  --warm-gray:    var(--light-warm-gray);
+  --warm-silver:  var(--light-warm-silver);
+  --clay:         var(--light-clay);
+  --clay-pale:    var(--light-clay-pale);
+  --bg:           var(--warm-white);
+  --ink:          var(--warm-black);
+  --ink-mid:      var(--warm-gray);
+  --ink-light:    var(--warm-silver);
+  --accent:       var(--clay);
+  --accent-pale:  var(--clay-pale);
+  --sage:         var(--light-sage);
+  --slate-blue:   var(--light-slate-blue);
+  --violet-muted: var(--light-violet-muted);
+  --ochre:        var(--light-ochre);
+  --dusty-rose:   var(--light-dusty-rose);
+}
+
+html[data-theme="dark"] {
+  --warm-white:   #f0ede8;
+  --warm-gray:    #c4bfb8;
+  --warm-silver:  #9e9894;
+  --clay:         #c07a4a;
+  --clay-pale:    #2a2320;
+  --bg:           var(--warm-black);
+  --ink:          var(--warm-white);
+  --ink-mid:      var(--warm-gray);
+  --ink-light:    var(--warm-silver);
+  --accent:       var(--clay);
+  --accent-pale:  var(--clay-pale);
+  --sage:         #7ab68a;
+  --slate-blue:   #5e9cb8;
+  --violet-muted: #a48fd0;
+  --ochre:        #c4a84a;
+  --dusty-rose:   #cc7a9e;
+}
+

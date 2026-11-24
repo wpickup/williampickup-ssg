@@ -1,0 +1,29 @@
+/* ── PAGE SCAFFOLD ──────────────────────── */
+.page-body {
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 200;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* Category pip colours */
+.cat--simple-living      { --cat-color: var(--sage); }
+.cat--books-ideas        { --cat-color: var(--slate-blue); }
+.cat--learning-making    { --cat-color: var(--clay); }
+.cat--systems-thinking   { --cat-color: var(--violet-muted); }
+.cat--places-experiences { --cat-color: var(--ochre); }
+.cat--health-wellbeing   { --cat-color: var(--dusty-rose); }
+

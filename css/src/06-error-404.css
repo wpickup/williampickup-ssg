@@ -1,0 +1,21 @@
+/* ── 404 ────────────────────────────────────────────────────────────────────── */
+.error-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter-wide);
+}
+.error-page__code {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-light);
+  margin-bottom: 1rem;
+}
+.error-page__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1.5rem;
+}
+.error-page__body { font-size: 1.05rem; line-height: 1.75; color: var(--ink-light); }
+.error-page__body a { color: var(--ink); }
+.error-page__body a:hover { color: var(--accent); }
+

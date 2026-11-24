@@ -1,0 +1,107 @@
+/* POST PAGE
+   --post-gutter and --post-max-w defined in site.css tokens
+   Shared by .post-page and .post-nav so a change to either token
+   updates both automatically */
+
+.post-page {
+  max-width: var(--post-max-w);
+  margin: 0 auto;
+  padding: 0 var(--post-gutter) clamp(4rem, 8vw, 7rem);
+}
+
+/* Post header */
+.post-header {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-xl-wide);
+}
+
+.post-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.post-header__cat {
+  font-size: 0.67rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cat-color, var(--ink-light));
+  white-space: nowrap;
+}
+
+.post-header__date-cats,
+.post-header__topics {
+  font-size: 0.67rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--ink-light);
+}
+
+.post-header__date-cats a {
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--border-mid);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* Topic links use ink-mid so they stand out from surrounding ink-light text */
+.post-header__topics a {
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--border-mid);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.post-header__date-cats a:hover,
+.post-header__topics a:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.post-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.post-header__lede {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  max-width: 52ch;
+}
+
+/* Featured image */
+.post-hero-image {
+  margin-bottom: var(--space-xl-wide);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+.post-hero-image img,
+.post-body .photo-pair figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.post-hero-image figcaption {
+  padding-top: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.07em;
+  color: var(--ink-light);
+  font-style: italic;
+}
+

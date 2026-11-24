@@ -1,0 +1,56 @@
+/* ── Colophon + generic pages (page.html.erb) ─────────────────────────────── */
+.colophon-body,
+.page-prose {
+  max-width: 42rem;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+.colophon-body h2,
+.page-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin: 3rem 0 0.75rem;
+}
+.colophon-body p,
+.page-prose p,
+.colophon-body ul,
+.page-prose ul {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-top: 0.75rem;
+}
+.colophon-body ul,
+.page-prose ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.colophon-body a,
+.page-prose a {
+  color: var(--ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  text-decoration: none;
+}
+.colophon-body a:hover,
+.page-prose a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.colophon-meta {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+.colophon-meta a {
+  color: var(--ink-light);
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-light) 40%, transparent);
+  text-decoration: none;
+}
+.colophon-meta a:hover { color: var(--accent); border-color: var(--accent); }
+

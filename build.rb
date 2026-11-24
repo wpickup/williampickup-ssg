@@ -540,6 +540,21 @@ end
 
 # ── Build ─────────────────────────────────────────────────────────────────────
 
+# CSS source fragments live in css/src/NN-name.css. They are concatenated, in
+# filename order (the numeric prefix is the cascade order), into
+# <out>/css/site.css, and the fragments themselves are not published. With no
+# css/src/ directory this does nothing and the copied css/site.css is used.
+def bundle_css
+  parts = Dir.glob(File.join(SRC_DIR, 'css', 'src', '*.css')).sort
+  return if parts.empty?
+
+  out_css = File.join(OUT_DIR, 'css')
+  FileUtils.rm_rf(File.join(out_css, 'src'))
+  File.write(File.join(out_css, 'site.css'),
+             parts.map { |p| File.read(p, encoding: 'utf-8') }.join)
+  puts "  css/site.css <- #{parts.length} files in css/src/"
+end
+
 def build
   puts "Building site → #{OUT_DIR}"
   FileUtils.rm_rf(OUT_DIR)
@@ -853,6 +868,7 @@ def build
     FileUtils.cp_r(src, dest)
     puts "  #{File.basename(src)}/"
   end
+  bundle_css
 
   puts "\nDone. #{posts.length} posts · #{notes.length} notes · #{photos.length} photos · #{books.length} books · #{years.length} archive years · #{topic_groups.length} topics · #{cat_groups.length} categories"
 end

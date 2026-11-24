@@ -1,0 +1,68 @@
+/* ── RESET & BASE ───────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+@media (max-width: 560px) {
+  html { font-size: 18px; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+a:hover {
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.site-header a, .site-footer a, .main-nav a, .nav-toggle,
+.filter-btn, .post-nav a, .post-back,
+.contact-link, .site-title, .page-hero a, .post-header__meta a,
+.blog-topics a, .post-tags a, .archive-year-link {
+  text-decoration: none;
+}
+
+ul { list-style: none; }
+
+/* The UA's [hidden] rule loses to any author display value (e.g.
+   .post-card { display: flex }), so make it win. */
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.container {
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+

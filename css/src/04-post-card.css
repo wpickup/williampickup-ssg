@@ -1,0 +1,112 @@
+/* POST CARD — unified vertical card component
+   Used in: blog list, featured posts, home page.
+   Context overrides below control per-area differences. */
+.post-card {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.post-card a { text-decoration: none; }
+
+.post-card__image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  background: var(--accent-pale);
+  margin-bottom: 0.85rem;
+}
+
+.post-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--img-transition);
+  filter: var(--img-filter);
+}
+
+.post-card:hover .post-card__image img {
+  transform: var(--img-hover-scale);
+  filter: saturate(1);
+}
+
+.post-card__body,
+.gallery-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.post-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.post-card__cat { color: var(--cat-color, var(--ink-light)); }
+
+.post-card__date {
+  color: var(--ink-light);
+  font-weight: 300;
+}
+
+.post-card__date::before {
+  content: '—';
+  margin-right: 0.4rem;
+  color: var(--border-mid);
+}
+
+.post-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.post-card:hover .post-card__title { color: var(--accent); }
+
+.post-card__excerpt {
+  font-size: 0.925rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Posts without images: accent left border */
+.post-card:not(:has(.post-card__image)) .post-card__body {
+  border-left: 2px solid var(--cat-color, var(--ink-light));
+  padding-left: 1rem;
+}
+
+/* Separator — dotted bottom edge on every blog list card.
+   Subtle in multi-column grid, clear divider when stacked. */
+.blog-list .post-card {
+  padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-bottom: 1px dotted var(--border);
+}
+
+/* Blog list context
+   auto-fill grid: columns are at least 280px, fills available space.
+   Naturally collapses 3-col > 2-col > 1-col as viewport narrows.
+   No explicit breakpoints needed for column count. */
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: clamp(var(--gap), 3vw, 2.5rem);
+  padding: 0 var(--gutter-wide) calc(var(--gap) * 6);
+  max-width: 1100px;
+  margin: 0 auto;
+  list-style: none;
+  align-items: start;
+}
+

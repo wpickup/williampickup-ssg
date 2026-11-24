@@ -1,0 +1,32 @@
+/* TAG FILTER */
+.tag-filter-notice {
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.02em;
+}
+
+.tag-filter-clear {
+  background: none;
+  border: 1px solid var(--border-mid);
+  border-radius: 2px;
+  color: var(--ink-mid);
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tag-filter-clear:hover {
+  border-color: var(--border-mid);
+  color: var(--ink);
+}
+
+
+/* Responsive */
+/* blog-list columns handled by auto-fill minmax — no breakpoints needed */
+@media (max-width: 600px) {
+  .featured-posts__grid { grid-template-columns: 1fr; }
+}
+

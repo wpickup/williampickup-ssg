@@ -1,0 +1,20 @@
+/* PAGE CROSSLINKS */
+.page-crosslink {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 42rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-mid);
+}
+
+.page-crosslink a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.page-crosslink a:hover {
+  color: var(--accent);
+}
+

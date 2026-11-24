@@ -1,0 +1,7 @@
+/* ARCHIVE */
+.archive-content {
+  padding-top: var(--space-lg);
+  padding-bottom: calc(var(--gap) * 4);
+  max-width: 42rem;  /* narrower than standard — overrides .container max-width */
+}
+

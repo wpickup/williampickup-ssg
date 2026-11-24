@@ -1,0 +1,15 @@
+/* ── Draft banner ─────────────────────────────────────────────────────────── */
+.draft-banner {
+  background: #f59e0b;
+  color: #1c1917;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+

@@ -1,0 +1,63 @@
+/* ── Note cards ────────────────────────────────────────────────────────────── */
+.note-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem 2rem;
+  padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-bottom: 1px dotted var(--border);
+  align-items: start;
+}
+.note-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.2rem;
+}
+.note-card__label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.15em 0.5em;
+  display: inline-block;
+  width: fit-content;
+}
+.note-card__date {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--ink-light);
+}
+.note-card__title,
+.notes-list__title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+}
+.note-card__title a,
+.notes-list__title a { text-decoration: none; color: var(--ink); }
+.note-card__title a:hover,
+.notes-list__title a:hover { color: var(--accent); }
+.note-card__body p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.note-card__body p:last-of-type { margin-bottom: 0.5rem; }
+.note-card__permalink,
+.notes-list__permalink {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--ink-light);
+  text-decoration: none;
+}
+.note-card__permalink:hover,
+.notes-list__permalink:hover { color: var(--accent); }
+@media (max-width: 520px) {
+  .note-card {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+

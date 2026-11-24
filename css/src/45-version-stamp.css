@@ -1,0 +1,13 @@
+/* ── Version stamp ────────────────────────────────────────────────────────── */
+.footer-version {
+  color: var(--ink-light);
+  text-decoration: none;
+  font-size: inherit;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-light) 40%, transparent);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.footer-version:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
