@@ -1,0 +1,18 @@
+/* BREADCRUMB — used on category, topic, series and gallery pages */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a { color: var(--ink-light); transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb__sep { color: var(--border-mid); }
+.breadcrumb__current { color: var(--ink); }

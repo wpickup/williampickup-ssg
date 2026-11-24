@@ -24,9 +24,3 @@
 }
 
 
-/* Responsive */
-/* blog-list columns handled by auto-fill minmax — no breakpoints needed */
-@media (max-width: 600px) {
-  .featured-posts__grid { grid-template-columns: 1fr; }
-}
-
