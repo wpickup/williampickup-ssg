@@ -16,6 +16,7 @@
   <meta property="article:author" content="<%= SITE_URL %>/bio.html">
 <%- end -%>
   <link rel="canonical" href="<%= canonical_url %>">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="<%= root %>css/site.css">
 <%- Array(defined?(extra_css) ? extra_css : nil).each do |sheet| -%>
   <link rel="stylesheet" href="<%= root %>css/<%= sheet %>">

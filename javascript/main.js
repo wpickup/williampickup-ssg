@@ -153,7 +153,7 @@
 
   /* ── Hide featured posts from main blog list ── */
   document.querySelectorAll('.blog-list [data-featured="true"]').forEach(el => {
-    el.style.display = 'none';
+    el.hidden = true;
   });
 
   /* ── Tag filter via URL hash ── */
@@ -171,7 +171,7 @@
     let count = 0;
     getListItems().forEach(el => {
       const match = parseTags(el.dataset.tags).includes(tag);
-      el.style.display = match ? '' : 'none';
+      el.hidden = !match;
       if (match) count++;
     });
     const notice  = document.getElementById('tagFilterNotice');
@@ -185,7 +185,7 @@
   }
 
   function clearTagFilter() {
-    getListItems().forEach(el => { el.style.display = ''; });
+    getListItems().forEach(el => { el.hidden = false; });
     const notice = document.getElementById('tagFilterNotice');
     if (notice) notice.hidden = true;
     history.replaceState(null, '', location.pathname);
@@ -197,8 +197,8 @@
   }
 
   /* ── Blog / portfolio filter buttons ── */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const filterable = document.querySelectorAll('[data-category]');
+  const filterBtns = document.querySelectorAll('.blog-filters .filter-btn');
+  const filterable = document.querySelectorAll('.blog-list [data-category]');
   if (filterBtns.length && filterable.length) {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -210,11 +210,7 @@
           if (item.dataset.featured === 'true') return;
           const categories = item.dataset.category.split(';');
           const show = filter === 'all' || categories.includes(filter);
-          item.style.transition    = 'opacity 0.3s ease';
-          item.style.opacity       = show ? '1' : '0';
-          item.style.pointerEvents = show ? '' : 'none';
-          item.style.visibility    = show ? '' : 'hidden';
-          item.style.position      = show ? '' : 'absolute';
+          item.hidden = !show;
         });
       });
     });

@@ -25,6 +25,7 @@
   <div class="draft-banner">Draft — not published</div>
 <%- end -%>
   <div class="page-body">
+    <main id="main-content">
     <article class="<%= journey.css_classes %>">
       <div class="post-page">
         <header class="post-header">
@@ -57,6 +58,7 @@
         </footer>
       </div>
     </article>
+    </main>
 
 <%= renderer.partial('footer', root: root, current: 'journeys') %>
   </div>

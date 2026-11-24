@@ -48,6 +48,7 @@
   <div class="draft-banner">Draft — not published</div>
 <%- end -%>
   <div class="page-body">
+    <main id="main-content">
     <article class="<%= post.css_classes %>">
       <span class="p-author h-card" hidden><a class="p-name u-url" href="<%= SITE_URL %>"><%= AUTHOR_NAME %></a></span>
 
@@ -124,6 +125,7 @@
       </a>
 <%- end -%>
     </nav>
+    </main>
 
 <%= renderer.partial('footer', root: root, current: 'writing') %>
   </div>
