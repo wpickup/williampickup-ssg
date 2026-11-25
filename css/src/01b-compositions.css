@@ -1,0 +1,14 @@
+/* ── Compositions ──────────────────────────────────────────────────────────────
+   Layout classes: they arrange their children and nothing else. Spacing and
+   sizing come from custom properties set on the element or its block.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Grid — as many columns as fit, each at least --grid-min wide. Collapses from
+   many columns to one with no breakpoints.
+     --grid-min   minimum column width     (default 280px)
+     --grid-gap   space between items      (default var(--space-md)) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 280px), 100%), 1fr));
+  gap: var(--grid-gap, var(--space-md));
+}

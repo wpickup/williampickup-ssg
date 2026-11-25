@@ -62,11 +62,8 @@
   text-transform: uppercase;
 }
 
-/* GALLERY INDEX — CARDS */
+/* GALLERY INDEX — CARDS (a .grid) */
 .gallery-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: var(--space-md);
   padding-top: 1.5rem;
   padding-bottom: calc(var(--gap) * 4);
 }

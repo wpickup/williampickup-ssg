@@ -34,7 +34,7 @@
 
       <!-- Oldest-first, unlike blog.html's reverse-chron list — a series
            reads as a sequence (Part 1, 2, 3…), not a feed of updates. -->
-      <ol class="blog-list" aria-label="Posts in <%= h(series_title) %>">
+      <ol class="blog-list grid" aria-label="Posts in <%= h(series_title) %>">
 <%- posts.each do |post| -%>
         <%= renderer.partial('post_card', post: post, root: root) %>
 <%- end -%>

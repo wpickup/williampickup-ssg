@@ -20,9 +20,7 @@
 .home-posts__all:hover { color: var(--accent); gap: 0.65rem; }
 
 .home-posts__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: var(--space-md);
+  --grid-min: 260px;
   list-style: none;
 }
 

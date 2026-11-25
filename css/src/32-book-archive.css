@@ -32,9 +32,7 @@
 }
 
 .book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
-  gap: var(--space-md);
+  --grid-min: 160px;
   list-style: none;
 }
 

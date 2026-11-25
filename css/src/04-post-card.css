@@ -96,13 +96,10 @@
 }
 
 /* Blog list context
-   auto-fill grid: columns are at least 280px, fills available space.
-   Naturally collapses 3-col > 2-col > 1-col as viewport narrows.
-   No explicit breakpoints needed for column count. */
+   A .grid (see 01b-compositions.css): columns are at least 280px, fills
+   available space. Collapses 3-col > 2-col > 1-col as the viewport narrows. */
 .blog-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: clamp(var(--gap), 3vw, 2.5rem);
+  --grid-gap: clamp(var(--gap), 3vw, 2.5rem);
   padding: 0 var(--gutter-wide) calc(var(--gap) * 6);
   max-width: 1100px;
   margin: 0 auto;

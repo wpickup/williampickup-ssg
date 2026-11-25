@@ -36,7 +36,7 @@
 <%- unless reading_books.empty? -%>
         <section class="book-archive__section">
           <h2 class="book-archive__year">Currently reading</h2>
-          <ul class="book-grid">
+          <ul class="book-grid grid">
 <%- reading_books.each do |book| -%>
             <%= renderer.partial('book_entry', book: book, root: root) %>
 <%- end -%>
@@ -46,7 +46,7 @@
 <%- unless read_books.empty? -%>
         <section class="book-archive__section">
           <h2 class="book-archive__year">Read</h2>
-          <ul class="book-grid">
+          <ul class="book-grid grid">
 <%- read_books.each do |book| -%>
             <%= renderer.partial('book_entry', book: book, root: root) %>
 <%- end -%>

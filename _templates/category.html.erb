@@ -29,7 +29,7 @@
         <p class="page-hero__meta"><%= posts.length %> posts</p>
       </header>
 
-      <ol class="blog-list" reversed aria-label="Posts in <%= h(category) %>">
+      <ol class="blog-list grid" reversed aria-label="Posts in <%= h(category) %>">
 <%- posts.each do |post| -%>
         <%= renderer.partial('post_card', post: post, root: root) %>
 <%- end -%>
