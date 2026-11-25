@@ -40,15 +40,10 @@
   max-height: 80vh;
 }
 
-/* Legacy float utilities */
+/* Float utility */
 .post-body figure.figure--float-left {
   float: left;
   margin: 0.35em 2rem 1.25em 0;
-}
-
-.post-body figure.figure--float-right {
-  float: right;
-  margin: 0.35em 0 1.25em 2rem;
 }
 
 .post-body h2,

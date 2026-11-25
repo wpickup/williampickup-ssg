@@ -6,7 +6,6 @@
   margin-bottom: 2rem;
   border-radius: 2px;
 }
-.layout--dispatch .post-header__date,
 .layout--dispatch .dt-published {
   font-size: 0.9rem;
   text-transform: uppercase;
