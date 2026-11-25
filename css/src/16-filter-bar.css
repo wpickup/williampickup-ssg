@@ -18,9 +18,9 @@
 
 .filter-btn {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
   background: none;
@@ -70,9 +70,9 @@
 .writing-paths__eyebrow {
   margin: 0 0 1rem;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
 }

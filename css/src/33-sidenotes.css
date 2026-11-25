@@ -155,10 +155,10 @@
 
 .epigraph footer {
   margin-top: 0.75em;
-  font-size: 0.7rem;
+  font-size: var(--label-md);
   font-style: normal;
   font-weight: 400;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
 }

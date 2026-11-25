@@ -34,9 +34,9 @@
 }
 
 .footer-nav a {
-  font-size: 0.7rem;
+  font-size: var(--label-md);
   font-weight: 300;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-md-tracking);
   color: var(--ink-light);
   text-transform: uppercase;
   transition: color 0.2s;
@@ -44,9 +44,9 @@
 .footer-nav a:hover { color: var(--ink); }
 
 .footer-copy {
-  font-size: 0.7rem;
+  font-size: var(--label-md);
   font-weight: 300;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-md-tracking);
   color: var(--ink-light);
   text-transform: uppercase;
 }

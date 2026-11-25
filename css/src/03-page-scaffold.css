@@ -11,8 +11,8 @@
   padding: 0.5rem 1rem;
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: var(--label-lg);
+  letter-spacing: var(--label-lg-tracking);
   text-transform: uppercase;
   z-index: 200;
   transition: top 0.2s;

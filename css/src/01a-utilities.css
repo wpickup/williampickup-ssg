@@ -1,0 +1,21 @@
+/* ── Utilities ─────────────────────────────────────────────────────────────────
+   Single-purpose classes for use in templates and markdown content.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Small uppercase, letter-spaced text (nav, meta, eyebrows, captions).
+   Medium is the default step; add --sm or --lg for the others. Size and
+   tracking come from the --label-* tokens in 00-tokens.css. Colour and weight
+   are left to the element. */
+.text-label {
+  font-size: var(--label-md);
+  letter-spacing: var(--label-md-tracking);
+  text-transform: uppercase;
+}
+.text-label--sm {
+  font-size: var(--label-sm);
+  letter-spacing: var(--label-sm-tracking);
+}
+.text-label--lg {
+  font-size: var(--label-lg);
+  letter-spacing: var(--label-lg-tracking);
+}

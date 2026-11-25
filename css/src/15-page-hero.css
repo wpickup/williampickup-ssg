@@ -7,9 +7,9 @@
 }
 
 .page-hero__eyebrow {
-  font-size: 0.72rem;
+  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
   margin-bottom: 0.75rem;
@@ -39,9 +39,9 @@
 
 .page-hero__meta {
   margin-top: 1rem;
-  font-size: 0.72rem;
+  font-size: var(--label-md);
   font-weight: 300;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
 }

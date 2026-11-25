@@ -15,8 +15,8 @@
 }
 
 .layout--photo-essay .post-body > .part-label {
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-lg);
+  letter-spacing: var(--label-lg-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
   margin-top: 3.5rem;

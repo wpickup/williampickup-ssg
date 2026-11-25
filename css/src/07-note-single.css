@@ -21,9 +21,9 @@
 }
 .note-single__label {
   font-family: var(--font-body);
-  font-size: 0.65rem;
+  font-size: var(--label-sm);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--label-sm-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
   background: var(--surface-raised);

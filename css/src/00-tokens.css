@@ -136,5 +136,14 @@
   --space-xl-wide: clamp(2.5rem, 5vw, 4rem);
   --space-2xl:     clamp(2rem, 5vw, 4rem);
   --gutter-wide:   clamp(var(--gutter), 6vw, 5rem);
+
+  /* ── Label type steps — small uppercase, letter-spaced text (nav, meta,
+     eyebrows, captions). Three steps; see .text-label for the utility. */
+  --label-sm:            0.65rem;
+  --label-sm-tracking:   0.12em;
+  --label-md:            0.72rem;
+  --label-md-tracking:   0.1em;
+  --label-lg:            0.78rem;
+  --label-lg-tracking:   0.12em;
 }
 

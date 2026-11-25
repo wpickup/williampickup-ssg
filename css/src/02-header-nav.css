@@ -40,9 +40,9 @@
 
 .main-nav a {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--label-lg);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-lg-tracking);
   text-transform: uppercase;
   color: var(--ink-mid);
   transition: color 0.2s;

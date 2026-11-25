@@ -72,9 +72,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: var(--label-lg);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-lg-tracking);
   text-transform: uppercase;
   color: var(--ink);
   border-bottom: 1px solid var(--ink);

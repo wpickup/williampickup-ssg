@@ -41,7 +41,7 @@
 .book-entry-page__footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 
 .book-back {
-  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+  font-size: var(--label-md); font-weight: 400; letter-spacing: var(--label-md-tracking); text-transform: uppercase;
   color: var(--ink-light); transition: color 0.2s; text-decoration: none;
 }
 .book-back:hover { color: var(--accent); }
@@ -55,9 +55,9 @@
 }
 
 .book-find-links__label {
-  font-size: 0.65rem;
+  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-sm-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
 }

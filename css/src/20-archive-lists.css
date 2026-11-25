@@ -24,8 +24,8 @@
 .archive-year-link:hover { color: var(--accent); }
 
 .archive-year-count {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: var(--label-md);
+  letter-spacing: var(--label-md-tracking);
   text-transform: uppercase;
   color: var(--ink-light);
 }
