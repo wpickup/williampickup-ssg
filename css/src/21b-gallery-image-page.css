@@ -1,0 +1,84 @@
+/* GALLERY IMAGE PAGE */
+.gallery-image-page {
+  padding-top: var(--space-2xl);
+  padding-bottom: calc(var(--gap) * 4);
+}
+
+.gallery-image-page__figure {
+  margin: 0 0 var(--space-md);
+  overflow: hidden;
+  background: var(--accent-pale);
+}
+
+.gallery-image-page__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 52ch;
+}
+
+.gallery-image-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.gallery-image-page__text {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-mid);
+  margin-top: 0.5rem;
+}
+
+.gallery-image-page__back {
+  font-size: var(--label-sm);
+  font-weight: 400;
+  letter-spacing: var(--label-sm-tracking);
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s, gap 0.2s;
+  margin-top: 0.5rem;
+}
+.gallery-image-page__back::before { content: '\2190'; }
+.gallery-image-page__back:hover { color: var(--accent); gap: 0.65rem; }
+
+/* EXIF DATA BLOCK */
+.gallery-image-page__exif {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 1rem;
+}
+
+.exif-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.exif-row:first-child { border-top: 1px solid var(--border); }
+
+.exif-row dt {
+  font-weight: 400;
+  letter-spacing: var(--label-sm-tracking);
+  text-transform: uppercase;
+  font-size: var(--label-sm);
+  color: var(--ink-light);
+  white-space: nowrap;
+  min-width: 5rem;
+  flex-shrink: 0;
+}
+
+.exif-row dd {
+  font-weight: 300;
+  color: var(--ink-mid);
+}

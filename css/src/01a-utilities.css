@@ -19,3 +19,13 @@
   font-size: var(--label-lg);
   letter-spacing: var(--label-lg-tracking);
 }
+
+/* Small caps for acronyms/initialisms (applied at build time — see
+   apply_smallcaps in build.rb). Faux small caps via size + tracking rather
+   than font-variant-caps, since the self-hosted font subsets don't include
+   the OpenType small-caps feature. Global: acronyms can appear in any
+   content_html-rendered page (posts, notes, bio, colophon, blogroll). */
+.acr {
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+}

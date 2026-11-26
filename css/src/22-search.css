@@ -1,8 +1,8 @@
 /* ── SEARCH PAGE ────────────────────────── */
 .search-page {
-  padding-top: clamp(1.5rem, 4vw, 3rem);
-  padding-bottom: calc(var(--gap) * 4);
-  max-width: 860px;
+  max-width: 48rem;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
 }
 
 /* Pagefind UI — override default theme to match site palette */

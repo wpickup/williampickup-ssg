@@ -1,0 +1,31 @@
+/* FILTER BUTTON — shared by the blog filter bar and the blogroll filters */
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: var(--label-md);
+  font-weight: 400;
+  letter-spacing: var(--label-md-tracking);
+  text-transform: uppercase;
+  color: var(--ink-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s var(--ease-out);
+}
+
+.filter-btn:hover,
+.filter-btn.active { color: var(--ink); }
+.filter-btn.active::after,
+.filter-btn:hover::after { width: 100%; }

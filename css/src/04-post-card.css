@@ -30,8 +30,7 @@
   filter: saturate(1);
 }
 
-.post-card__body,
-.gallery-card__info {
+.post-card__body {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;

@@ -36,8 +36,7 @@
   color: var(--ink);
 }
 
-.bio-text p,
-.book-entry-page__note p {
+.bio-text p {
   font-size: 1rem;
   font-weight: 300;
   line-height: 1.8;

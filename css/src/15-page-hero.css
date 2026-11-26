@@ -46,3 +46,18 @@
   color: var(--ink-light);
 }
 
+.page-hero__intro {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-mid);
+}
+
+@media (max-width: 720px) {
+  .page-hero__intro {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+  }
+}
+

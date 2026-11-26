@@ -35,6 +35,14 @@
 .book-entry-page__isbn { font-size: 0.7rem; font-weight: 300; letter-spacing: 0.08em; color: var(--ink-light); margin: 0.5rem 0 0; }
 
 .book-entry-page__note { border-top: 1px solid var(--border); padding-top: clamp(1.5rem, 3vw, 2rem); }
+.book-entry-page__note p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-mid);
+  margin-bottom: 1.25rem;
+  max-width: 62ch;
+}
 .book-entry-page__note p:last-child { margin-bottom: 0; }
 .book-entry-page__note a { color: var(--ink-mid); text-decoration: underline; text-underline-offset: 3px; }
 

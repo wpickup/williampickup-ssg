@@ -1,0 +1,52 @@
+/* GALLERY ITEMS
+   Photo tiles shared by the gallery highlights page and the home page hero.
+   Uses .container from 01-reset-base for margins */
+
+.gallery-item { cursor: pointer; min-width: 0; }
+.gallery-item--wide { grid-column: 1 / -1; }
+
+.gallery-item .image-wrap {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--accent-pale);
+}
+
+.gallery-item img,
+.gallery-card__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: var(--img-transition);
+  filter: var(--img-filter);
+}
+
+/* Wide hero: cinematic crop.
+   object-position controls which part of the photo shows —
+   adjust per image if needed (e.g. "center bottom" for ground-level shots). */
+.gallery-item--wide .image-wrap {
+  aspect-ratio: 21/9;
+  overflow: hidden;
+}
+
+.gallery-item--wide img {
+  height: 100%;
+  object-position: center center;
+  filter: none;
+}
+
+.gallery-item:hover img {
+  transform: var(--img-hover-scale);
+  filter: saturate(1);
+}
+
+.gallery-item figcaption {
+  padding-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--label-md);
+  font-weight: 300;
+  letter-spacing: var(--label-md-tracking);
+  color: var(--ink-light);
+  text-transform: uppercase;
+}

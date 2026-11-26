@@ -45,16 +45,6 @@
 .post-body strong { font-weight: 500; color: var(--ink); }
 .post-body em { font-style: italic; }
 
-/* Small caps for acronyms/initialisms (applied at build time — see
-   apply_smallcaps in build.rb). Faux small caps via size + tracking rather
-   than font-variant-caps, since the self-hosted font subsets don't include
-   the OpenType small-caps feature. Global: acronyms can appear in any
-   content_html-rendered page (posts, notes, bio, colophon, blogroll). */
-.acr {
-  font-size: 0.82em;
-  letter-spacing: 0.02em;
-}
-
 .post-body a {
   color: var(--ink);
   text-decoration: none;
@@ -62,44 +52,6 @@
   transition: color 0.2s, border-color 0.2s;
 }
 .post-body a:hover { color: var(--accent); border-color: var(--accent); }
-
-/* External links get a small directional marker so readers know before
-   clicking that a link leaves the site. Scoped to prose content only —
-   nav, footer, and card links stay unmarked. */
-.prose a[href^="http"]:not([href*="williampickup.org"])::after,
-.bio-body a[href^="http"]:not([href*="williampickup.org"])::after {
-  content: "\2197";
-  display: inline-block;
-  margin-left: 0.15em;
-  font-size: 0.75em;
-  transform: translateY(-0.05em);
-}
-
-.prose blockquote {
-  margin: 2.5em 0;
-  padding: 0 0 0 var(--space-md);
-  border-left: 2px solid var(--accent);
-}
-
-.prose blockquote p {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--ink);
-  margin-top: 0;
-}
-
-.prose blockquote cite {
-  display: block;
-  margin-top: 0.75em;
-  font-size: var(--label-md);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
-  color: var(--ink-light);
-}
 
 .post-body ul, .post-body ol { padding-left: 1.5em; }
 .post-body ul { list-style: disc; }

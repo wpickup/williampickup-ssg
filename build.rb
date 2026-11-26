@@ -403,6 +403,7 @@ class Renderer
   end
 
   def render(template_name, locals = {})
+    @template = template_name.to_s
     path     = File.join(TEMPLATES_DIR, "#{template_name}.html.erb")
     template = ERB.new(File.read(path), trim_mode: '-')
     b        = make_binding(locals)
@@ -410,10 +411,37 @@ class Renderer
   end
 
   def partial(name, locals = {})
+    locals = locals.merge(extra_css: page_stylesheets(locals[:extra_css])) if name.to_s == 'head'
     path     = File.join(PARTIALS_DIR, "_#{name}.html.erb")
     template = ERB.new(File.read(path), trim_mode: '-')
     b        = make_binding(locals)
     template.result(b)
+  end
+
+  # Stylesheets for the page being rendered, after site.css: the template's
+  # bundles (PAGE_BUNDLES), then any passed in explicitly. Called for the head
+  # partial, so templates only pass content-dependent extras.
+  def page_stylesheets(extra = nil)
+    base = PAGE_BUNDLES.fetch(@template) do
+      warn "  no PAGE_BUNDLES entry for template '#{@template}'"
+      []
+    end
+    (base + Array(extra)).uniq
+  end
+
+  SIDENOTE_MARKUP = /class="[^"]*\b(?:sidenote|marginnote|newthought|epigraph)\b/
+  CONTENT_LAYOUTS = %w[editorial feature photo-essay dispatch].freeze
+
+  # Extra stylesheets a post or journey needs because of what it contains:
+  # code blocks, sidenote markup, or a magazine layout set in front matter.
+  def content_css(entry)
+    html = entry.content_html.to_s
+    css  = []
+    css << 'code.css' if has_code_blocks?(html)
+    css << 'sidenotes.css' if (entry.respond_to?(:has_sidenotes) && entry.has_sidenotes) || html.match?(SIDENOTE_MARKUP)
+    layout = entry.layout.to_s
+    css << "layout-#{layout}.css" if CONTENT_LAYOUTS.include?(layout)
+    css
   end
 
   def h(str) = CGI.escapeHTML(str.to_s)
@@ -540,19 +568,92 @@ end
 
 # ── Build ─────────────────────────────────────────────────────────────────────
 
-# CSS source fragments live in css/src/NN-name.css. They are concatenated, in
-# filename order (the numeric prefix is the cascade order), into
-# <out>/css/site.css, and the fragments themselves are not published. With no
-# css/src/ directory this does nothing and the copied css/site.css is used.
-def bundle_css
-  parts = Dir.glob(File.join(SRC_DIR, 'css', 'src', '*.css')).sort
-  return if parts.empty?
+# ── CSS bundles ─────────────────────────────────────────────────────────────
+# CSS source lives in css/src/ as small fragments (NN-name.css). Each bundle
+# below is the concatenation of its fragments, in the order listed, written to
+# <out>/css/<bundle>. A fragment may appear in more than one bundle. The
+# fragments themselves are not published.
+#
+# site.css is the core and loads on every page. The others are added per page
+# type (PAGE_BUNDLES) or per piece of content (Renderer#content_css).
+CSS_BUNDLES = {
+  'site.css'               => %w[00-tokens 01-reset-base 01a-utilities 01b-compositions
+                                 02-header-nav 03-page-scaffold 08-motion 15-page-hero
+                                 16a-filter-btn 18-site-footer 19-breadcrumb 23-theme-light
+                                 24-theme-toggle 37-page-crosslinks 43-draft-banner
+                                 45-version-stamp],
+  'cards.css'              => %w[04-post-card],
+  'blog.css'               => %w[09-tag-filter 16-filter-bar],
+  'prose.css'              => %w[11b-prose 13-quotebacks],
+  'article.css'            => %w[10-post-header 11-post-body 12-post-media
+                                 14-post-footer-nav 44-editorial-markup],
+  'webmentions.css'        => %w[29-webmentions],
+  'code.css'               => %w[28-prism],
+  'sidenotes.css'          => %w[33-sidenotes],
+  'layout-editorial.css'   => %w[38-layout-editorial],
+  'layout-feature.css'     => %w[39-layout-feature],
+  'layout-photo-essay.css' => %w[40-layout-photo-essay],
+  'layout-dispatch.css'    => %w[41-layout-dispatch],
+  'notes.css'              => %w[05-notes-list-text 07-note-single 35-notes-listing],
+  'home.css'               => %w[21-gallery-items 34-home-masthead 36-home-posts-sidebar
+                                 47-location-ticker 48-listening-to],
+  'gallery.css'            => %w[21-gallery-items 21a-gallery-cards 21b-gallery-image-page],
+  'reading.css'            => %w[26-now-page 27-books 32-book-archive],
+  'bio.css'                => %w[25-bio-page 42-bio-photo],
+  'pages.css'              => %w[06-error-404 17-archive-content 20-archive-lists
+                                 22-search 46-colophon-pages]
+}.freeze
 
+# Stylesheets each template loads after site.css, in order. Content-dependent
+# ones (code, sidenotes, layouts) are added by Renderer#content_css.
+PAGE_BUNDLES = {
+  'home'               => %w[cards.css home.css],
+  'blog'               => %w[cards.css blog.css],
+  'category'           => %w[cards.css],
+  'topic'              => %w[cards.css],
+  'series'             => %w[cards.css],
+  'journeys'           => %w[cards.css],
+  'post'               => %w[prose.css article.css webmentions.css],
+  'journey'            => %w[prose.css article.css],
+  'note'               => %w[prose.css notes.css],
+  'notes'              => %w[prose.css notes.css],
+  'gallery'            => %w[gallery.css],
+  'gallery_highlights' => %w[gallery.css],
+  'photo'              => %w[gallery.css],
+  'reading'            => %w[reading.css],
+  'now'                => %w[reading.css],
+  'book'               => %w[reading.css],
+  'bio'                => %w[prose.css bio.css],
+  'page'               => %w[pages.css],
+  'colophon'           => %w[pages.css],
+  '404'                => %w[pages.css],
+  'archive'            => %w[pages.css],
+  'archive_year'       => %w[pages.css],
+  'search'             => %w[pages.css],
+  'blogroll'           => []              # passes its own blogroll.css
+}.freeze
+
+def bundle_css
+  src_dir = File.join(SRC_DIR, 'css', 'src')
   out_css = File.join(OUT_DIR, 'css')
   FileUtils.rm_rf(File.join(out_css, 'src'))
-  File.write(File.join(out_css, 'site.css'),
-             parts.map { |p| File.read(p, encoding: 'utf-8') }.join)
-  puts "  css/site.css <- #{parts.length} files in css/src/"
+  FileUtils.mkdir_p(out_css)
+
+  used = []
+  CSS_BUNDLES.each do |bundle, fragments|
+    text = fragments.map do |name|
+      path = File.join(src_dir, "#{name}.css")
+      abort "CSS bundle #{bundle}: missing fragment css/src/#{name}.css" unless File.exist?(path)
+      used << name
+      File.read(path, encoding: 'utf-8')
+    end.join
+    File.write(File.join(out_css, bundle), text)
+  end
+
+  fragments = Dir.children(src_dir).grep(/\.css\z/).map { |f| f.delete_suffix('.css') }
+  unassigned = fragments - used
+  warn "  CSS fragments in no bundle: #{unassigned.sort.join(', ')}" unless unassigned.empty?
+  puts "  css/ <- #{CSS_BUNDLES.length} bundles from #{fragments.length} fragments"
 end
 
 def build
