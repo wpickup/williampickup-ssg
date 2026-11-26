@@ -429,7 +429,7 @@ class Renderer
     (base + Array(extra)).uniq
   end
 
-  SIDENOTE_MARKUP = /class="[^"]*\b(?:sidenote|marginnote|newthought|epigraph)\b/
+  SIDENOTE_MARKUP = /class="[^"]*\b(?:sidenote|marginnote)\b/
   CONTENT_LAYOUTS = %w[editorial feature photo-essay dispatch].freeze
 
   # Extra stylesheets a post or journey needs because of what it contains:

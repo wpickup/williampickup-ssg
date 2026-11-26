@@ -2,7 +2,7 @@
 """css_usage.py (v3) — READ-ONLY. Rule-level analysis of which CSS each page
 template can actually use. Writes css_usage_report.md; changes nothing else.
 
-Usage:  python3 css_usage.py
+Usage:  python3 tools/css_usage.py     (run from the repo root; writes css_usage_report.md)
 
 A rule is "live" on a page when at least one selector in its list has every
 class it requires available on that page. A class is available on a page if:
@@ -21,7 +21,7 @@ import pathlib
 import re
 from collections import defaultdict
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent      # repo root (this file is in tools/)
 SRC = ROOT / 'css' / 'src'
 TEMPLATES = ROOT / '_templates'
 PARTIALS = ROOT / '_partials'

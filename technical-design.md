@@ -1,7 +1,7 @@
 # Technical Design — williampickup.org Static Site Generator
 
-**Version:** September 2026  
-**File:** `build.rb` (~830 lines), ERB templates, YAML data
+**Version:** November 2026  
+**File:** `build.rb` (~980 lines), ERB templates, YAML data
 
 ---
 
@@ -66,6 +66,8 @@
 - [GitHub Actions Deployment Pipeline](#github-actions-deployment-pipeline)
   - [Step by step](#step-by-step)
 - [CSS Architecture](#css-architecture)
+  - [Fragments and bundles](#fragments-and-bundles)
+  - [Compositions, utilities and prose](#compositions-utilities-and-prose)
   - [Design tokens](#design-tokens)
   - [color-mix()](#color-mix)
   - [clamp() for fluid spacing](#clamp-for-fluid-spacing)
@@ -108,10 +110,13 @@ williampickup-ssg/
 ├── _partials/                # Reusable ERB fragments (prefixed with _)
 ├── _data/                    # nav.yml, now.yml, blogroll.yml, series.yml, webmentions_sent.json
 │
-├── css/                      # Copied verbatim to output
+├── css/
+│   ├── src/                  # CSS fragments (NN-name.css) — bundled by build.rb, not copied
+│   └── blogroll.css          # Copied verbatim to output
 ├── javascript/               # Copied verbatim to output
 ├── fonts/                    # Copied verbatim to output
 ├── assets/                   # Copied verbatim to output
+├── tools/                    # css_usage.py (CSS usage report), Publit Upload.app
 │
 ├── worker/                   # Cloudflare Worker feed proxy for the blogroll (deployed separately)
 ├── .github/workflows/        # deploy.yml — CI build and GitHub Pages deploy
@@ -421,6 +426,7 @@ The `Renderer` is constructed once at the start of `build()` (`Renderer.new(post
 
 ```ruby
 def render(template_name, locals = {})
+  @template = template_name.to_s
   path     = File.join(TEMPLATES_DIR, "#{template_name}.html.erb")
   template = ERB.new(File.read(path), trim_mode: '-')
   b        = make_binding(locals)
@@ -428,6 +434,7 @@ def render(template_name, locals = {})
 end
 
 def partial(name, locals = {})
+  locals = locals.merge(extra_css: page_stylesheets(locals[:extra_css])) if name.to_s == 'head'
   path     = File.join(PARTIALS_DIR, "_#{name}.html.erb")
   template = ERB.new(File.read(path), trim_mode: '-')
   b        = make_binding(locals)
@@ -440,6 +447,8 @@ These two methods are nearly identical in structure, differing only in which dir
 `ERB.new(source, trim_mode: '-')` is the core template compilation step. The `trim_mode: '-'` option enables **dash trimming**: any ERB tag that ends with `-%>` will consume the newline that follows it in the template source, preventing blank lines from appearing in the rendered output. This is particularly important in loops — without it, each iteration of a post list would emit extra blank lines between list items.
 
 `template.result(b)` evaluates the compiled template using binding `b` and returns the result as a string.
+
+Two lines go beyond the basics. `render` records the template name in `@template`, and `partial` uses it when it is asked for the `head` partial: it merges a computed `extra_css` list into the locals, so every page's `<head>` links the right stylesheets without each template having to say so (see [Fragments and bundles](#fragments-and-bundles)). The name is instance state rather than a parameter because the head partial is rendered from inside the template that `render` is already running.
 
 ### make_binding
 
@@ -484,6 +493,10 @@ def publit_width(url, w) = url.sub(%r{(publit\.io/file/)}, "\\1w_#{w}/")
 `page_built?(slug)` reports whether a static page is part of this build. `load_pages` has already dropped draft pages from a production build, so this is false for a draft page. The footer partial uses it to link the build stamp to `colophon.html` only when that page exists, rather than linking to a 404.
 
 `breadcrumb_ld(items)` returns a `<script type="application/ld+json">` tag containing a schema.org `BreadcrumbList`, built from an ordered array of `[name, url]` pairs. The last pair (the current page) passes `nil` as its URL, matching the unlinked last crumb in the visible breadcrumb. `each_with_index.map do |(name, url), i|` uses **block parameter destructuring**: the parentheses unpack each two-element pair into `name` and `url`, and `i` is the index. Topic, category, series, journey, photo and gallery-highlights templates call it.
+
+`page_stylesheets(extra = nil)` returns the list of stylesheets, after `site.css`, that the page being rendered should link: the `PAGE_BUNDLES` entry for `@template`, followed by anything the template passed as `extra_css`, with duplicates removed (`uniq` keeps the first occurrence, so order is preserved). A template with no entry gets a warning and an empty list. `Hash#fetch` with a block is the idiom: the block runs only when the key is missing.
+
+`content_css(entry)` decides which extra stylesheets a post or journey needs because of what it contains. It adds `code.css` if `has_code_blocks?` finds a language-tagged block, `sidenotes.css` if the entry has the `has_sidenotes` flag (checked with `respond_to?`, since `Journey` has no such field) or its HTML matches `SIDENOTE_MARKUP` (a regex for `sidenote` or `marginnote` inside a `class` attribute, which catches a post that uses a margin note without the flag), and `layout-<name>.css` when `layout` is one of `CONTENT_LAYOUTS`. `post.html.erb` and `journey.html.erb` pass the result as `extra_css`.
 
 ---
 
@@ -580,6 +593,8 @@ The `_head.html.erb` partial includes a mechanism for optional extra stylesheets
 
 `defined?(extra_css)` is a Ruby keyword that returns a string describing what `extra_css` is (`"local-variable"`, `"constant"`, etc.) if it exists in scope, or `nil` if it does not. This is necessary because the partial is used in many templates, most of which do not pass `extra_css` as a local. If the code simply referenced `extra_css` without the `defined?` guard, it would raise a `NameError` in templates that do not define it. The ternary wraps the check, and `Array(nil)` produces an empty array, so the loop body never executes when no extra CSS was requested.
 
+In practice the guard is now a safety net. `Renderer#partial` always supplies `extra_css` for the head partial, built from the template's `PAGE_BUNDLES` entry plus whatever the template passed itself: the blogroll passes `['blogroll.css']`, and posts and journeys pass `renderer.content_css(post)`. The partial's own link to `css/site.css` comes first, so the core is always loaded before any bundle.
+
 ---
 
 ## The Build Function
@@ -594,7 +609,7 @@ The `_head.html.erb` partial includes a mechanism for optional extra stylesheets
 5. Render all index and listing pages (blog, notes, gallery, reading, now,
    journeys, home, archive, topics, categories, series, static pages, 404)
 6. Render feeds, sitemap, robots.txt, llms.txt, .well-known/security.txt, manifest.json
-7. Copy static assets
+7. Copy static assets, then bundle the CSS (bundle_css)
 ```
 
 ### Content loading
@@ -727,13 +742,12 @@ The space before `aria-current` is significant — it is inside the string liter
 -%>
 <li class="post-card<%= " cat--#{primary_topic}" if primary_topic %>"
     data-category="<%= all_topics_str %>"
-    data-tags="<%= all_tags_str %>"
-    data-featured="<%= post.featured %>">
+    data-tags="<%= all_tags_str %>">
 ```
 
-The `data-category`, `data-tags`, and `data-featured` attributes are **data attributes** read by `main.js` to implement client-side filtering. The semicolon-joined strings (`post.topics.join(';')`) are a simple encoding that JavaScript can split on to get an array of values.
+The `data-category` and `data-tags` attributes are **data attributes** read by `main.js` to implement client-side filtering. The semicolon-joined strings (`post.topics.join(';')`) are a simple encoding that JavaScript can split on to get an array of values.
 
-The featured flag matters on `/blog.html`: `main.js` hides `data-featured="true"` cards in `.blog-list`, because featured posts are listed in the home page's "Start here" card instead.
+Filtering hides cards with the `hidden` attribute, not inline styles. That works on cards that set `display: flex` only because the reset stylesheet has a global `[hidden] { display: none !important }` rule; without it an author `display` value would override the browser's own `[hidden]` rule. Featured posts get no special treatment in the blog list: they appear like any other post, as well as in the home page's "Start here" card.
 
 `" cat--#{primary_topic}" if primary_topic` uses string interpolation inside a conditional — the entire interpolated string (including the leading space) is only produced if `primary_topic` is truthy. When it is `nil`, the expression returns `nil`, and `<%= nil %>` emits an empty string.
 
@@ -753,6 +767,8 @@ end
 `next unless Dir.exist?(src)` is a **guard clause in a loop** — `next` skips to the next iteration immediately. This tolerates missing directories without an error. `FileUtils.rm_rf(dest)` removes the destination directory if it already exists (from a previous build), and `FileUtils.cp_r(src, dest)` copies the entire source directory tree recursively. The `r` in both method names stands for "recursive".
 
 `File.basename(src)` extracts just the final component of the path (e.g. `css` from `/path/to/williampickup-ssg/css`), which is the subdirectory name that should appear in the output.
+
+`css/` goes through the same copy, so `css/src/` is copied into the output too. `bundle_css` runs straight afterwards: it deletes that copied `src/` folder and writes the real stylesheets, one file per entry in `CSS_BUNDLES` (see [Fragments and bundles](#fragments-and-bundles)). `css/blogroll.css` isn't touched, so it stays in the output exactly as copied.
 
 ---
 
@@ -1287,7 +1303,96 @@ One consequence: that bot commit lands on `main` after your push, so pull before
 
 ## CSS Architecture
 
-`site.css` is a single file of roughly 3,650 lines. The blogroll page also loads `blogroll.css` (~200 lines) via the head partial's `extra_css`. It is structured in a consistent layered order: font declarations, design tokens, reset and base styles, layout primitives, component styles, and theme overrides. The layering is not enforced by tooling — it is maintained by convention.
+The site's CSS is written as small fragments and assembled into several stylesheets at build time. The layering inside it is unchanged — font declarations, design tokens, reset and base styles, layout primitives, component styles, theme overrides — but each layer is now a numbered file in `css/src/`, and the page-type split is expressed in two tables in `build.rb`. Nothing beyond that is enforced by tooling: the numbering and the tables are the convention.
+
+### Fragments and bundles
+
+`css/src/` holds about fifty fragments named `NN-name.css` (`00-tokens`, `04-post-card`, `29-webmentions`, …). They are not served. Two constants in `build.rb` decide how they are assembled:
+
+```ruby
+CSS_BUNDLES = {
+  'site.css'    => %w[00-tokens 01-reset-base 01a-utilities 01b-compositions
+                      02-header-nav 03-page-scaffold 08-motion 15-page-hero ...],
+  'cards.css'   => %w[04-post-card],
+  'article.css' => %w[10-post-header 11-post-body 12-post-media
+                      14-post-footer-nav 44-editorial-markup],
+  'home.css'    => %w[21-gallery-items 34-home-masthead 36-home-posts-sidebar ...],
+  'gallery.css' => %w[21-gallery-items 21a-gallery-cards 21b-gallery-image-page],
+  # ... one entry per output stylesheet
+}.freeze
+
+PAGE_BUNDLES = {
+  'home'    => %w[cards.css home.css],
+  'blog'    => %w[cards.css blog.css],
+  'post'    => %w[prose.css article.css webmentions.css],
+  'journey' => %w[prose.css article.css],
+  'gallery' => %w[gallery.css],
+  # ... one entry per template
+}.freeze
+```
+
+`CSS_BUNDLES` maps an output file to the fragments that make it up, in order. A fragment can appear in more than one bundle (`21-gallery-items` is in both `home.css` and `gallery.css`), which duplicates its bytes in the output but keeps one source of truth. `PAGE_BUNDLES` maps a template to the bundles it loads after `site.css`.
+
+`bundle_css` does the assembly after the static copy:
+
+```ruby
+CSS_BUNDLES.each do |bundle, fragments|
+  text = fragments.map do |name|
+    path = File.join(src_dir, "#{name}.css")
+    abort "CSS bundle #{bundle}: missing fragment css/src/#{name}.css" unless File.exist?(path)
+    used << name
+    File.read(path, encoding: 'utf-8')
+  end.join
+  File.write(File.join(out_css, bundle), text)
+end
+
+unassigned = fragments - used
+warn "  CSS fragments in no bundle: ..." unless unassigned.empty?
+```
+
+`fragments.map { ... }.join` turns each name into that file's text and concatenates the lot; `used << name` records what was consumed as a side effect. A bundle that names a missing fragment stops the build with `abort`. The last two lines use array subtraction (`Array#-`) to find fragments that no bundle claims, which is almost always a forgotten entry, so it warns instead of staying silent.
+
+Three kinds of bundle exist:
+
+- **The core**, `site.css`, loads on every page: tokens, reset, header, footer, page hero, breadcrumb, themes, motion and the shared utilities.
+- **Page-type bundles** (`cards.css`, `home.css`, `gallery.css`, `reading.css`, …) are chosen by `PAGE_BUNDLES`, which `Renderer#page_stylesheets` consults whenever the head partial is rendered.
+- **Content bundles** (`code.css`, `sidenotes.css`, `layout-editorial.css`, `layout-feature.css`, `layout-photo-essay.css`, `layout-dispatch.css`) are chosen by `Renderer#content_css` from what a particular post or journey contains.
+
+The point of all this is that a page loads only the CSS it can use. A list page needs the core plus cards; a post that has no code, no sidenotes and no special layout skips three or four further stylesheets; none of the published posts currently uses a magazine layout (only drafts and one journey do), so the editorial, feature and dispatch CSS isn't sent to any published page. GitHub Pages already compresses text, so the saving on the wire is modest. The larger gains are less CSS for the browser to parse and match on every page, and a stylesheet per concern that is easy to find.
+
+**Cascade across bundles.** Within a bundle, fragment order is the old source order. Across bundles it is link order: `site.css`, then the page bundles in `PAGE_BUNDLES` order, then the content bundles. Two rules of equal specificity that now sit in different bundles therefore resolve by that link order, not by the fragment numbers. When the stylesheet was first split, every fragment moved into the core was checked for classes it shares with earlier fragments, and there were none. If you move a fragment between bundles, run `tools/css_usage.py` and check for selectors the two bundles share.
+
+**Third-party stylesheets.** The Prism theme (on posts with code) and Pagefind's UI (on the search page) are linked after the site's own CSS, so rules that override them depend on selector specificity and, for Pagefind, `!important`. For that reason the site CSS doesn't use `@layer`: an unlayered third-party sheet would beat every layered site rule.
+
+**`tools/css_usage.py`** is a read-only report. It reads every fragment into rules, collects the classes each template and partial uses (following `renderer.partial(...)` calls), the classes JS and `build.rb` refer to, and the classes used in markdown content (raw `class="…"`, kramdown `{: .class}` lists, and `layout`/`has_sidenotes` front matter). It then reports, for each rule, which templates it is live on. A rule is live on a page only if every class in at least one of its selectors can appear there. The report also lists classes found nowhere, which are candidates for deletion. It over-counts rather than under-counts, so a bundle may carry a little more than it needs but should never lose a style a page uses.
+
+### Compositions, utilities and prose
+
+Three small pieces are shared across bundles. They live in the core (`01a-utilities.css`, `01b-compositions.css`) or, for prose, in the prose bundle.
+
+**`.grid`** is the one grid composition:
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 280px), 100%), 1fr));
+  gap: var(--grid-gap, var(--space-md));
+}
+```
+
+`repeat(auto-fill, minmax(…, 1fr))` makes as many columns as fit, each at least `--grid-min` wide, so the grid goes from several columns to one as space shrinks with no media query. `min(var(--grid-min, 280px), 100%)` stops a column's minimum from exceeding a very narrow container. The two custom properties have fallbacks, so `<ol class="grid">` works on its own, and a block overrides them in its own rule (`.book-grid { --grid-min: 160px }`, `.blog-list { --grid-gap: clamp(…) }`) instead of repeating the grid declaration. The blog, topic, category, series and journey lists, the gallery cards, the book grids and the home page's recent writing all use it.
+
+**`.text-label`** is a small uppercase, letter-spaced label. Three sizes come from tokens in `00-tokens.css`:
+
+```css
+--label-sm: 0.65rem;  --label-sm-tracking: 0.12em;
+--label-md: 0.72rem;  --label-md-tracking: 0.1em;
+--label-lg: 0.78rem;  --label-lg-tracking: 0.12em;
+```
+
+`.text-label` uses the medium step; `.text-label--sm` and `.text-label--lg` override it. Colour and weight stay with the element. Existing label-style rules in the fragments refer to the same tokens, so the small uppercase labels (nav, metadata, captions, filters) share these three sizes. Larger uppercase headings are deliberately left on their own sizes.
+
+**`.prose`** is a class that every block of rendered markdown carries (`.post-body`, `.note-single__body`, `.notes-list__body`, in addition to their own classes). Shared rules — blockquotes, quotebacks, highlight and strikethrough, pull quotes, epigraphs, the external-link marker — target `.prose` once instead of listing each wrapper. `main.js` uses it too, selecting `.prose blockquote:not(.quoteback)` to promote attributed blockquotes. `.acr`, the small-caps span that `apply_smallcaps` adds, sits in the utilities fragment because acronyms can appear on any page that renders markdown.
 
 ### Design tokens
 
@@ -1434,7 +1539,7 @@ Each of the six topics has a named colour. Five come from a dedicated category p
 --clay:         #c07a4a;  /* learning-making (also the site accent) */
 ```
 
-These are applied via the `cat--{topic-id}` class the builder adds to each post card and post article:
+These are applied via the `cat--{topic-id}` class the builder adds to each post card and post article (the rules are in `css/src/03-page-scaffold.css`, part of the core stylesheet):
 
 ```css
 .cat--simple-living      { --cat-color: var(--sage); }

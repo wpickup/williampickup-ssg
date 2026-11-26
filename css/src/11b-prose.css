@@ -40,3 +40,65 @@
   text-transform: uppercase;
   color: var(--ink-light);
 }
+
+/* Highlighted text: ==text== becomes <mark> in build.rb's md_to_html */
+.prose mark {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+  padding: 0.05em 0.2em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Rhetorical strikethrough: ~~text~~ in markdown → <del> */
+.prose del {
+  opacity: 0.4;
+  text-decoration: line-through;
+  text-decoration-color: var(--ink);
+}
+
+/* Pull quote: <p class="pullquote"> */
+.prose .pullquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  max-width: 28ch;
+  margin: 3.5rem auto;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Small caps for opening words of a section */
+.newthought {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Epigraph: opening quote */
+.epigraph {
+  margin: 2.5em 0;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--accent);
+}
+
+.epigraph p {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+.epigraph footer {
+  margin-top: 0.75em;
+  font-size: var(--label-md);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: var(--label-md-tracking);
+  text-transform: uppercase;
+  color: var(--ink-light);
+}

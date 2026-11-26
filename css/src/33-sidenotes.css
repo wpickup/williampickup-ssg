@@ -129,40 +129,6 @@
   border-color: var(--accent);
 }
 
-/* ── Tufte extras ── */
-
-/* Small caps for opening words of a section */
-.newthought {
-  font-variant: small-caps;
-  letter-spacing: 0.04em;
-}
-
-/* Epigraph: opening quote */
-.epigraph {
-  margin: 2.5em 0;
-  padding-left: var(--space-md);
-  border-left: 2px solid var(--accent);
-}
-
-.epigraph p {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--ink);
-  margin: 0;
-}
-
-.epigraph footer {
-  margin-top: 0.75em;
-  font-size: var(--label-md);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
-  color: var(--ink-light);
-}
-
 /* ── Print: show all sidenotes ── */
 @media print {
   .sidenote-content {

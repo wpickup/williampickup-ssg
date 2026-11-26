@@ -45,6 +45,7 @@ A single reference for writing content and operating the generator: front matter
 28. [Feeds, sitemap, and robots.txt](#feeds-sitemap-and-robotstxt)
 29. [Search](#search)
 30. [Templates and CSS](#templates-and-css)
+    - [How the CSS is organised](#how-the-css-is-organised)
 31. [Authoring tools](#authoring-tools)
     - [Nova tasks](#nova-tasks)
     - [Taxonomy cheatsheet](#taxonomy-cheatsheet)
@@ -94,7 +95,8 @@ williampickup-ssg/
 ├── _templates/      ERB page templates
 ├── _partials/       ERB partials (head, header, footer, post/note/journey cards, book entry)
 ├── _out/            Generated site (git-ignored, do not edit directly)
-├── css/, javascript/, fonts/, assets/   Static assets, copied into output as-is
+├── css/             Stylesheets: css/src/ fragments are bundled at build time; blogroll.css is copied as-is (see "Templates and CSS")
+├── javascript/, fonts/, assets/   Static assets, copied into output as-is
 ├── tools/           Authoring tools associated with the site (see "Authoring tools")
 ├── worker/          Cloudflare Worker feed proxy used by the blogroll (see worker/README.md)
 ├── .github/workflows/deploy.yml   CI build + deploy to GitHub Pages (see "Deploying")
@@ -109,7 +111,7 @@ williampickup-ssg/
 └── start-ruby-language-servers.sh   Starts ruby-lsp / rubocop / erb_lint language servers for the editor
 ```
 
-CSS, JavaScript, fonts, and images all live inside this repo — edit them here, not anywhere under `~/Sites`. `build.rb` copies `css/`, `javascript/`, `fonts/`, and `assets/` into the output directory verbatim on every build.
+CSS, JavaScript, fonts, and images all live inside this repo — edit them here, not anywhere under `~/Sites`. `build.rb` copies `javascript/`, `fonts/`, and `assets/` into the output directory verbatim on every build. The stylesheets are different: `build.rb` assembles them from the small fragments in `css/src/` (only `css/blogroll.css` is copied as-is) — see [Templates and CSS](#templates-and-css).
 
 ---
 
@@ -177,9 +179,10 @@ use_featured_image: true    # Show image as hero at top of post page (default: f
 ```yaml
 layout: standard            # standard · editorial · feature · dispatch · photo-essay
                              # (omit for standard — it is the default)
-accent: dark                # Reserved for a future per-post colour override — not yet wired to any CSS; leave blank
-has_sidenotes: true          # Required if the post contains sidenote markup — see "Sidenotes and margin notes"
+has_sidenotes: true          # Required if the post contains numbered sidenotes — see "Sidenotes and margin notes"
 ```
+
+An old `accent:` field is no longer read; delete it from any front matter that still has it.
 
 ### Classification
 
@@ -196,7 +199,7 @@ series: nullarbor-road-trip  # Optional — groups this post with others sharing
 ### Status
 
 ```yaml
-featured: true    # Listed in the home page's "Start here" sidebar card (up to 6); hidden from the /blog.html listing
+featured: true    # Listed in the home page's "Start here" sidebar card (up to 6); still appears in the /blog.html listing like any other post
 draft: true       # Rarely needed — see "Drafts" below
 ```
 
@@ -253,7 +256,7 @@ A post can belong to more than one topic — list all that apply; the **first on
 | `systems-thinking` | Systems Thinking | Violet |
 | `health-wellbeing` | Health and Wellbeing | Dusty rose |
 
-The keys and labels come from `TOPIC_LABELS` in `build.rb`; the colours from the `.cat--*` rules in `css/site.css`. An unknown topic key still builds (its label is humanised from the key and it gets a topic page), but gets no card colour. Run the **Taxonomy Cheatsheet** Nova task to see which categories and tags are already in use — see [Taxonomy cheatsheet](#taxonomy-cheatsheet).
+The keys and labels come from `TOPIC_LABELS` in `build.rb`; the colours from the `.cat--*` rules in `css/src/03-page-scaffold.css`. An unknown topic key still builds (its label is humanised from the key and it gets a topic page), but gets no card colour. Run the **Taxonomy Cheatsheet** Nova task to see which categories and tags are already in use — see [Taxonomy cheatsheet](#taxonomy-cheatsheet).
 
 ---
 
@@ -310,6 +313,8 @@ Set with `layout:` in front matter. Default is `standard` (omit the field).
 **`dispatch`** — Narrower, newsletter-style column (`--post-max-w: 640px`). Date is prominent. Good for short link-posts, brief observations, or things written quickly.
 
 **`photo-essay`** — A centred editorial narrative for image-led writing. Prose stays in a restrained central column, while selected figures can widen, pair, or break out for emphasis. See [Photo essay layout](#photo-essay-layout).
+
+Each magazine layout (`editorial`, `feature`, `dispatch`, `photo-essay`) has its own stylesheet, loaded only by a post or journey that sets that `layout:` — see [Templates and CSS](#templates-and-css).
 
 ---
 
@@ -389,7 +394,7 @@ On page load, JS detects any matching blockquote inside a post, a single note, o
 
 with the citation styled distinctly from a plain `— Author Name` blockquote. If the blockquote's last paragraph doesn't start with a dash, or has no link, it's left as an ordinary blockquote.
 
-`post.html.erb` also loads the external [Quotebacks.org](https://quotebacks.org) widget script, and `site.css` has a `quoteback-component` CSS hook for it — this supports embedding a `<quoteback-component>` custom element generated by that tool's browser extension, as an alternative to writing the blockquote convention above by hand. No post currently uses it; the auto-promoted blockquote is the tested, primary path.
+`post.html.erb` also loads the external [Quotebacks.org](https://quotebacks.org) widget script, and the shared prose stylesheet (`css/src/13-quotebacks.css`) has a `quoteback-component` CSS hook for it — this supports embedding a `<quoteback-component>` custom element generated by that tool's browser extension, as an alternative to writing the blockquote convention above by hand. No post currently uses it; the auto-promoted blockquote is the tested, primary path.
 
 ### Code blocks
 
@@ -405,7 +410,7 @@ end
 
 Both ```` ``` ```` (GitHub-style) and `~~~` (Kramdown-style) fences work, with or without a language. The language becomes a `language-ruby` class on the `<code>` element. Code is set aside before the `==highlight==`/`~~strikethrough~~` handling runs, so `==` and `~~` inside a code block or an inline `` `code span` `` are left alone. Indented (four-space) code blocks also work but can't carry a language.
 
-Prism's stylesheet and scripts (from cdnjs, via `_partials/_prism.html.erb`) are only added to posts and journeys whose body contains a language-tagged block, so other pages don't load them. Prism's autoloader fetches each language's grammar on demand, so any language Prism supports works without extra setup.
+Prism's stylesheet and scripts (from cdnjs, via `_partials/_prism.html.erb`) are only added to posts and journeys whose body contains a language-tagged block, so other pages don't load them. The site's own code-block styling (`code.css`) loads under the same condition. Prism's autoloader fetches each language's grammar on demand, so any language Prism supports works without extra setup.
 
 ### Epigraphs and new-thought
 
@@ -445,7 +450,7 @@ Plain image with caption (standard width):
 | `figure--half` | Half-width (used in photo-essay grid) |
 | `figure--portrait` | Portrait crop (used in photo-essay grid) |
 | `figure--float-left` | Floats left, text wraps (collapses on mobile) |
-| `figure--float-right` | Floats right, text wraps (collapses on mobile) |
+| `figure--float-right` | `layout: editorial` only — floats into the right margin (see [Editorial grid layout](#editorial-grid-layout)) |
 | `figure--video` | Responsive iframe/video embed |
 
 Combine modifiers: `class="figure--small figure--float-left"`
@@ -505,7 +510,7 @@ Use this sparingly. It works best for details, pauses, signage, interiors, pract
 
 Two separate systems for putting content in a margin — pick based on layout and purpose, not interchangeably (see the comparison table under [Editorial grid layout](#editorial-grid-layout) if the post uses `layout: editorial`).
 
-**Sidenotes** — numbered, footnote-style, works in any layout at any width. Requires `has_sidenotes: true` in front matter. Each sidenote needs a unique checkbox `id` per post (`sn1`, `sn2`, …):
+**Sidenotes** — numbered, footnote-style, works in any layout at any width. Requires `has_sidenotes: true` in front matter, which turns on the numbering and gives the page extra width for the margin column; the sidenote stylesheet itself loads automatically whenever the post contains sidenote or margin-note markup. Each sidenote needs a unique checkbox `id` per post (`sn1`, `sn2`, …):
 
 ```html
 <span class="sidenote sidenote-numbered">
@@ -724,7 +729,7 @@ Create a new draft note with the **New Note** Nova task — it writes straight i
 
 ### Formatting available in notes
 
-Notes render into a different HTML wrapper (`.note-single__body` / `.notes-list__body`) than posts (`.post-body`), and most of [Body markup](#body-markup)'s formatting is scoped specifically to that `.post-body` class — so not everything documented there works in a note.
+Notes render into a different HTML wrapper (`.note-single__body` / `.notes-list__body`) than posts (`.post-body`). The formatting that posts and notes share (blockquotes, quotebacks, highlights, pull quotes, epigraphs, new-thought) lives in the `.prose` stylesheet, which notes load; the rest of [Body markup](#body-markup) is scoped to `.post-body` and the post stylesheet, so not everything documented there works in a note.
 
 **Works in notes:** standard Markdown, `==highlighted==`/`~~strikethrough~~`, [quotebacks](#quotebacks), [pull quotes](#pull-quotes-part-labels-pilcrow), epigraphs, new-thought, the pilcrow, and [scroll-reveal](#scroll-reveal-animations) (`reveal`, `reveal--*`).
 
@@ -974,7 +979,7 @@ CI (the GitHub Actions deploy workflow) never sets this — it always uses the d
 
 ### Search index (Pagefind)
 
-`build.rb` does not build the Pagefind search index — the CSS theming for the search UI (`#search`, `.pagefind-ui__*` in `site.css`, and `_templates/search.html.erb`) is wired up, but indexing is a separate step, run from the project root (so Pagefind picks up `pagefind.yml`):
+`build.rb` does not build the Pagefind search index — the CSS theming for the search UI (`#search`, `.pagefind-ui__*` in `css/src/22-search.css`, and `_templates/search.html.erb`) is wired up, but indexing is a separate step, run from the project root (so Pagefind picks up `pagefind.yml`):
 
 ```bash
 npx --yes pagefind --site _out
@@ -1121,17 +1126,65 @@ Indexing options live in `pagefind.yml` in the project root, which Pagefind read
 
 - **Templates** live in `_templates/` as `.html.erb` files, one per page type (or per generated group, like `topic.html.erb` for every topic archive page)
 - **Partials** (head, header, footer, post card, note card, journey card, book entry) live in `_partials/`
-- **CSS** is at `css/site.css` in this repo — edit here, rebuild to see changes. The blogroll page also loads `css/blogroll.css`, via the head partial's `extra_css` option.
+- **CSS** lives in `css/src/` as small fragments that `build.rb` assembles into several stylesheets, one core file plus bundles that each page loads as needed. Edit a fragment and rebuild to see changes — see [How the CSS is organised](#how-the-css-is-organised) below. `css/blogroll.css` is the one stylesheet kept as a single file; the blogroll page loads it via the head partial's `extra_css` option.
 - **JavaScript**: `javascript/main.js` handles the theme toggle, mobile nav, scroll-reveal, quotebacks, blog filtering, webmentions and the home page status lines. `javascript/blogroll.js` handles blogroll filtering and latest-post lookups.
 - **Structured data**: the home page embeds `WebSite`/`Person` JSON-LD. Topic, category, series, journey, photo and gallery-highlights pages emit `BreadcrumbList` JSON-LD through `renderer.breadcrumb_ld([[name, url], …])`; pass `nil` as the URL for the current page.
 
 After editing a template or CSS file, just run `ruby build.rb` again.
+
+### How the CSS is organised
+
+The source is a set of small fragments in `css/src/`, named `NN-name.css` (`00-tokens`, `04-post-card`, `29-webmentions`, …). The number groups related rules and is the order they are joined in. `build.rb` concatenates them into bundles and writes each bundle to `_out/css/`; the fragments themselves are not published.
+
+Every page loads `site.css` (the core), then the bundles for its page type, then any bundles its content needs:
+
+| Bundle | Holds | Loaded by |
+|---|---|---|
+| `site.css` | tokens, reset, header, footer, page hero, breadcrumb, themes, motion, `.grid`, `.text-label` | every page |
+| `cards.css` | post cards | home, blog, topic, category, series, journeys |
+| `blog.css` | blog filter bar, tag filter, writing paths | blog |
+| `prose.css` | markup shared by every rendered markdown body: blockquotes, quotebacks, `<mark>`/`<del>`, pull quotes, epigraphs, new-thought | post, journey, note, notes, bio |
+| `article.css` | post header, body, figures, footer and prev/next, part labels | post, journey |
+| `webmentions.css` | webmentions | post |
+| `notes.css` | notes and the notes list | note, notes |
+| `home.css` | masthead, sidebar, location ticker, "Listening to" | home |
+| `gallery.css` | gallery cards, photo tiles, photo page | gallery, gallery highlights, photo |
+| `reading.css` | books and the /now page | reading, book, now |
+| `bio.css` | bio and bio photo | bio |
+| `pages.css` | 404, archive, search, colophon and plain pages | those templates |
+| `code.css` | code-block styling | a post or journey with a fenced code block |
+| `sidenotes.css` | sidenotes and margin notes | a post or journey containing that markup |
+| `layout-editorial.css`, `layout-feature.css`, `layout-photo-essay.css`, `layout-dispatch.css` | the magazine layouts | a post or journey with that `layout:` |
+| `blogroll.css` | blogroll | blogroll (a plain file, not built from fragments) |
+
+Two tables at the top of `build.rb` control this: `CSS_BUNDLES` lists the fragments in each bundle, and `PAGE_BUNDLES` lists the bundles each template loads. `Renderer#content_css` adds the content-dependent ones (code, sidenotes, layout) for posts and journeys; the templates pass them to the head partial through `extra_css`.
+
+**Changing a rule:** find its fragment, edit it, rebuild.
+
+**Adding a fragment:** create `css/src/NN-name.css` and add its name to the right bundle(s) in `CSS_BUNDLES`. A fragment can be in more than one bundle (`21-gallery-items` is in both `home.css` and `gallery.css`). The build aborts if a bundle names a fragment that doesn't exist, and warns about any fragment that is in no bundle.
+
+**Adding a template:** add it to `PAGE_BUNDLES`. The build warns if a template has no entry, and the page would load only `site.css`.
+
+**Where a rule belongs:** in the narrowest bundle that every page using that class loads. If two page types use it, put its fragment in both bundles, or in `site.css` if it's nearly everywhere.
+
+**Cascade:** bundles load in the order above, so don't rely on source order between two bundles when selectors have equal specificity. Third-party CSS (the Prism theme on posts, Pagefind on the search page) loads after the site's own, so rules that override it need higher specificity or `!important`.
+
+**Shared building blocks** — small classes and tokens that templates and markdown can use:
+
+- `.grid` — an auto-fill grid with no breakpoints. Set `--grid-min` (minimum column width, default 280px) and `--grid-gap` on the element or in its own rule. Used by the post lists, gallery cards, book grids and the home page.
+- `.text-label` — small uppercase, letter-spaced text, with `.text-label--sm` and `.text-label--lg` for the other two sizes. Sizes and tracking come from the `--label-sm`, `--label-md` and `--label-lg` tokens (each with a `-tracking` companion) in `00-tokens.css`, which most label-style rules already use directly.
+- `.prose` — added to every rendered markdown body (`.post-body`, `.note-single__body`, `.notes-list__body`) so they share their blockquote, quoteback, highlight and pull-quote styling.
+- `.acr` — the small-caps acronym span that `md_to_html` adds automatically.
+
+`tools/css_usage.py` is a read-only report of which fragments each template and content folder actually uses. Run it from the repo root (`python3 tools/css_usage.py`) after a CSS or template change to check nothing has lost a stylesheet it needs; it writes `css_usage_report.md`, which is git-ignored.
 
 ---
 
 ## Authoring tools
 
 `tools/Publit Upload.app` — a droplet app for uploading images to publit.io; drag an image onto it, get back a URL to paste into a post's `image_url` front matter. Lives in the repo (not just on the Desktop) since it's specific to this site's authoring workflow — a Finder alias on the Desktop points into `tools/` for convenient access.
+
+`tools/css_usage.py` — a read-only report on which CSS each page uses; see [How the CSS is organised](#how-the-css-is-organised).
 
 ### Nova tasks
 
@@ -1176,7 +1229,7 @@ Check it before inventing a new category or tag.
 
 **Build footer stamp** — every page footer shows a UTC build timestamp and short git commit SHA (`built 21 Jun '26, 03:53 UTC  e39d8bf`), generated in `build.rb` from `git rev-parse --short HEAD`. It's useful for confirming that a deploy reflects what was pushed. The "built …" text links to `colophon.html` only when the colophon page is part of the build (`renderer.page_built?('colophon')`); while the colophon is a draft it's plain text in production, so it never links to a 404. The SHA links to that commit on GitHub (`REPO_URL` in `build.rb`). In a local build of a commit you haven't pushed yet, that link will 404 until you push; published builds always come from CI, so their commit is always on GitHub.
 
-**Adding a new template** — `_partials/_head.html.erb` is just the contents of `<head>`: `<meta>` and `<link>` tags only, no `<html>` wrapper. Every template is responsible for writing `<!DOCTYPE html><html lang="en"><head>` itself, rendering the `head` partial inside it, then closing `</head>` before `<body>`. Consistent across every existing template (copy the pattern from any file in `_templates/`), but manual — forgetting to close `</head>` before `<body>` in a new template is a silent bug, not something the builder catches.
+**Adding a new template** — `_partials/_head.html.erb` is just the contents of `<head>`: `<meta>` and `<link>` tags only, no `<html>` wrapper. Every template is responsible for writing `<!DOCTYPE html><html lang="en"><head>` itself, rendering the `head` partial inside it, then closing `</head>` before `<body>`. Consistent across every existing template (copy the pattern from any file in `_templates/`), but manual — forgetting to close `</head>` before `<body>` in a new template is a silent bug, not something the builder catches. A new template also needs an entry in `PAGE_BUNDLES` in `build.rb`, which decides which stylesheets the head partial links; without one the build warns and the page gets only the core `site.css` (see [How the CSS is organised](#how-the-css-is-organised)).
 
 **Ruby dependency** — `build.rb` requires the `kramdown` gem (the Gemfile's only dependency); run via `bundle exec ruby build.rb` (or ensure `bundle install` has been run) rather than bare `ruby build.rb` if gems aren't already on the system path. `Gemfile`/`Gemfile.lock` pin the version used in CI. `.ruby-version` pins Ruby 4.0.6 for local use; CI runs Ruby 3.3 (set in `deploy.yml`). The code runs on both, but keep that gap in mind if you use newer Ruby syntax.
 
