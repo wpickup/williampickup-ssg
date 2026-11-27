@@ -44,7 +44,7 @@
 <%- end -%>
           </a>
 <%- if photo.title -%>
-          <figcaption><%= h(photo.title) %><%- if photo.date -%> &mdash; <%= photo.date.strftime('%B %Y') %><%- end -%></figcaption>
+          <figcaption class="text-label"><%= h(photo.title) %><%- if photo.date -%> &mdash; <%= photo.date.strftime('%B %Y') %><%- end -%></figcaption>
 <%- end -%>
         </figure>
 <%- end -%>

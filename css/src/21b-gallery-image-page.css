@@ -66,9 +66,6 @@
 
 .exif-row dt {
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
-  font-size: var(--label-sm);
   color: var(--ink-light);
   white-space: nowrap;
   min-width: 5rem;

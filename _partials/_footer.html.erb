@@ -5,15 +5,15 @@
     fs  = renderer.nav_data['footer_secondary'] || [] -%>
         <div class="footer-nav__group">
 <%- fp.each do |item| -%>
-          <a href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
+          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
 <%- end -%>
         </div>
         <div class="footer-nav__group">
 <%- fs.each do |item| -%>
 <%- if item['email'] -%>
-          <a href="<%= item['href'] %>"><%= item['label'] %></a>
+          <a class="text-label" href="<%= item['href'] %>"><%= item['label'] %></a>
 <%- else -%>
-          <a href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
+          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
 <%- end -%>
 <%- end -%>
         </div>

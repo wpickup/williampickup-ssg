@@ -67,19 +67,19 @@
           <dl class="gallery-image-page__exif">
 <%- if photo.date -%>
             <div class="exif-row">
-              <dt>Date</dt>
+              <dt class="text-label text-label--sm">Date</dt>
               <dd><time datetime="<%= photo.date_iso %>"><%= photo.date.strftime('%-d %B %Y') %></time></dd>
             </div>
 <%- end -%>
 <%- if photo.location -%>
             <div class="exif-row">
-              <dt>Location</dt>
+              <dt class="text-label text-label--sm">Location</dt>
               <dd><%= h(photo.location) %></dd>
             </div>
 <%- end -%>
 <%- if photo.camera -%>
             <div class="exif-row">
-              <dt>Camera</dt>
+              <dt class="text-label text-label--sm">Camera</dt>
               <dd><%= h(photo.camera) %></dd>
             </div>
 <%- end -%>

@@ -61,7 +61,7 @@
             <img src="<%= hero_photo.image_url %>" alt="<%= h(hero_photo.image_alt.to_s) %>" loading="lazy">
           </a>
 <%- if hero_photo.caption -%>
-          <figcaption><%= h(hero_photo.caption) %></figcaption>
+          <figcaption class="text-label"><%= h(hero_photo.caption) %></figcaption>
 <%- end -%>
         </figure>
       </section>

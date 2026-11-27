@@ -1172,7 +1172,7 @@ Two tables at the top of `build.rb` control this: `CSS_BUNDLES` lists the fragme
 **Shared building blocks** — small classes and tokens that templates and markdown can use:
 
 - `.grid` — an auto-fill grid with no breakpoints. Set `--grid-min` (minimum column width, default 280px) and `--grid-gap` on the element or in its own rule. Used by the post lists, gallery cards, book grids and the home page.
-- `.text-label` — small uppercase, letter-spaced text, with `.text-label--sm` and `.text-label--lg` for the other two sizes. Sizes and tracking come from the `--label-sm`, `--label-md` and `--label-lg` tokens (each with a `-tracking` companion) in `00-tokens.css`, which most label-style rules already use directly.
+- `.text-label` — small uppercase, letter-spaced text, with `.text-label--sm` and `.text-label--lg` for the other two sizes. Sizes and tracking come from the `--label-sm`, `--label-md` and `--label-lg` tokens (each with a `-tracking` companion) in `00-tokens.css`. Put the class on any new label element. CSS rules for elements that can't take a class (Markdown output such as `.post-body h3` and blockquote `cite`, `.breadcrumb`, which `build.rb` also refers to) use the same tokens directly.
 - `.prose` — added to every rendered markdown body (`.post-body`, `.note-single__body`, `.notes-list__body`) so they share their blockquote, quoteback, highlight and pull-quote styling.
 - `.acr` — the small-caps acronym span that `md_to_html` adds automatically.
 - `.link-inherit` — a link that takes its colour from its surroundings, including on hover (used on the eyebrow links on the /now and archive-year pages).
