@@ -520,7 +520,7 @@ Two separate systems for putting content in a margin — pick based on layout an
 </span>
 ```
 
-On wide screens (900px+) sidenotes float into the right margin. On narrow screens they collapse to a tap-to-expand toggle. Increment the `id` for each note: `sn1`, `sn2`, `sn3`, …
+On wide screens (900px+) sidenotes float into the right margin. On narrow screens they collapse to a tap-to-expand toggle (keyboard users can tab to the number and press Space to open it). Increment the `id` for each note: `sn1`, `sn2`, `sn3`, …
 
 **Margin notes** — a simpler, unnumbered variant with no toggle, no counter, and no `has_sidenotes` requirement:
 
@@ -1175,6 +1175,7 @@ Two tables at the top of `build.rb` control this: `CSS_BUNDLES` lists the fragme
 - `.text-label` — small uppercase, letter-spaced text, with `.text-label--sm` and `.text-label--lg` for the other two sizes. Sizes and tracking come from the `--label-sm`, `--label-md` and `--label-lg` tokens (each with a `-tracking` companion) in `00-tokens.css`, which most label-style rules already use directly.
 - `.prose` — added to every rendered markdown body (`.post-body`, `.note-single__body`, `.notes-list__body`) so they share their blockquote, quoteback, highlight and pull-quote styling.
 - `.acr` — the small-caps acronym span that `md_to_html` adds automatically.
+- `.link-inherit` — a link that takes its colour from its surroundings, including on hover (used on the eyebrow links on the /now and archive-year pages).
 
 `tools/css_usage.py` is a read-only report of which fragments each template and content folder actually uses. Run it from the repo root (`python3 tools/css_usage.py`) after a CSS or template change to check nothing has lost a stylesheet it needs; it writes `css_usage_report.md`, which is git-ignored.
 
@@ -1234,6 +1235,8 @@ Check it before inventing a new category or tag.
 **Ruby dependency** — `build.rb` requires the `kramdown` gem (the Gemfile's only dependency); run via `bundle exec ruby build.rb` (or ensure `bundle install` has been run) rather than bare `ruby build.rb` if gems aren't already on the system path. `Gemfile`/`Gemfile.lock` pin the version used in CI. `.ruby-version` pins Ruby 4.0.6 for local use; CI runs Ruby 3.3 (set in `deploy.yml`). The code runs on both, but keep that gap in mind if you use newer Ruby syntax.
 
 **Small caps for acronyms** — `md_to_html` wraps runs of two or more capital letters (e.g. `NASA`, `ROUGH TYPE`) in `<span class="acr">` so they display as small caps. Text inside `<pre>`/`<code>` and inside tag attributes is left alone. This applies everywhere Markdown is rendered, including notes, journeys, pages and book notes.
+
+**List roles** — the CSS reset removes the bullets from every `<ul>`, and Safari with VoiceOver stops announcing a list as a list once its bullets are gone. After each HTML page is rendered, the builder adds `role="list"` to every `<ul>` and `<ol>` that doesn't already have a `role`, so you never need to add it by hand, in templates or in Markdown. Lists that JavaScript creates later aren't covered.
 
 **Smart quotes** — Kramdown converts straight quotes to curly quotes in all Markdown bodies.
 

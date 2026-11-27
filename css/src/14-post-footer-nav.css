@@ -16,21 +16,6 @@
   gap: 0.5rem;
 }
 
-.post-tag {
-  font-size: var(--label-sm);
-  font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
-  color: var(--ink-light);
-  border: 1px solid var(--border-mid);
-  padding: 0.3rem 0.65rem;
-  transition: color 0.2s, border-color 0.2s;
-}
-.post-tag:hover {
-  color: var(--ink);
-  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
-}
-
 .post-back {
   font-size: var(--label-md);
   font-weight: 400;

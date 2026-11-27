@@ -61,7 +61,13 @@
 .bio-text .footnotes p { font-size: 0.8rem; font-weight: 300; line-height: 1.65; color: var(--ink-light); max-width: 52ch; margin-bottom: 0; }
 
 .bio-divider { width: 2rem; height: 1px; background: var(--accent); margin: 2.5rem 0; order: 101; }
-.bio-nav { order: 102; }
+.bio-nav {
+  order: 102;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
 
 .contact-link {
   display: inline-flex;

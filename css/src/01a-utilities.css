@@ -20,6 +20,12 @@
   letter-spacing: var(--label-lg-tracking);
 }
 
+/* A link that takes its colour from its surroundings, including on hover. */
+.link-inherit,
+.link-inherit:hover {
+  color: inherit;
+}
+
 /* Small caps for acronyms/initialisms (applied at build time — see
    apply_smallcaps in build.rb). Faux small caps via size + tracking rather
    than font-variant-caps, since the self-hosted font subsets don't include

@@ -17,6 +17,7 @@
 /* ── Inline wrapper ── */
 .sidenote {
   display: inline;
+  position: relative; /* anchors the visually-hidden checkbox below */
 }
 
 /* ── Toggle: superscript marker ── */
@@ -30,9 +31,33 @@
   line-height: 0;
 }
 
-/* ── Checkbox hidden — controls open/close on mobile ── */
+/* ── Checkbox: controls open/close on mobile ──
+   Visually hidden but still focusable, so keyboard and screen-reader users can
+   open a sidenote (display:none would take it out of the tab order). Above
+   900px the notes are always open, so the checkbox is removed entirely. */
 .sidenote-checkbox {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .sidenote-checkbox {
+    display: none;
+  }
+}
+
+/* The checkbox comes first in the markup, so its focus shows on the number. */
+.sidenote-checkbox:focus-visible + .sidenote-toggle {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ── Automatic numbering ── */
