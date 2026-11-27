@@ -23,15 +23,15 @@
     <main id="main-content">
 
       <header class="page-hero container">
-        <p class="page-hero__eyebrow">Reading list</p>
+        <p class="page-hero__eyebrow text-label">Reading list</p>
         <h1 class="page-hero__title">Blogroll</h1>
         <p class="page-hero__lede"><%= h(page.description.to_s) %></p>
       </header>
 
       <nav class="blogroll-filters container" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn text-label active" data-filter="all">All</button>
 <%- filters.each do |cat| -%>
-        <button class="filter-btn" data-filter="<%= h(cat) %>"><%= h(cat.capitalize) %></button>
+        <button class="filter-btn text-label" data-filter="<%= h(cat) %>"><%= h(cat.capitalize) %></button>
 <%- end -%>
       </nav>
 

@@ -51,14 +51,14 @@
 
           <footer class="book-entry-page__footer">
             <div class="book-find-links">
-              <span class="book-find-links__label">Find this book</span>
+              <span class="book-find-links__label text-label text-label--sm">Find this book</span>
 <%- if book.isbn -%>
         
               <a href="https://bookpile.org/b/<%= book.isbn %>" class="book-find-link" target="_blank" rel="noopener">Bookpile</a>
               <a href="https://www.worldcat.org/isbn/<%= h(book.isbn) %>" class="book-find-link" target="_blank" rel="noopener">WorldCat library search</a>
 <%- end -%>
             </div>
-            <a href="<%= root %>reading.html" class="book-back">&#x2190; Reading history</a>
+            <a href="<%= root %>reading.html" class="book-back text-label">&#x2190; Reading history</a>
           </footer>
 
         </article>

@@ -40,10 +40,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
 }
 
 .post-card__cat { color: var(--cat-color, var(--ink-light)); }

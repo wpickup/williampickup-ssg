@@ -1,10 +1,7 @@
 /* FILTER BUTTON — shared by the blog filter bar and the blogroll filters */
 .filter-btn {
   font-family: var(--font-body);
-  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
   background: none;
   border: none;

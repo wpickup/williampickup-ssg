@@ -18,7 +18,7 @@
   </a>
 <%- end -%>
   <div class="post-card__body">
-    <div class="post-card__meta">
+    <div class="post-card__meta text-label text-label--sm">
       <span class="post-card__cat"><%= h(topic_lbl) %></span>
       <time class="post-card__date" datetime="<%= post.date_iso %>"><%= post.date_display %></time>
       <span class="post-card__read-time"><%= post.reading_time.sub(' read', '') %></span>

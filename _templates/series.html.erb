@@ -29,7 +29,7 @@
 <%- if series_description -%>
         <p class="page-hero__lede"><%= h(series_description) %></p>
 <%- end -%>
-        <p class="page-hero__meta"><%= posts.length %> <%= posts.length == 1 ? 'part' : 'parts' %></p>
+        <p class="page-hero__meta text-label"><%= posts.length %> <%= posts.length == 1 ? 'part' : 'parts' %></p>
       </header>
 
       <!-- Oldest-first, unlike blog.html's reverse-chron list — a series

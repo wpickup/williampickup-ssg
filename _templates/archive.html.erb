@@ -19,7 +19,7 @@
   <div class="page-body">
     <main id="main-content">
       <header class="page-hero container">
-        <p class="page-hero__eyebrow">All posts</p>
+        <p class="page-hero__eyebrow text-label">All posts</p>
         <h1 class="page-hero__title">Archive</h1>
       </header>
       <div class="archive-content container">
@@ -27,7 +27,7 @@
 <%- years.each do |year| -%>
           <li class="archive-year-item">
             <a href="<%= root %>archive/<%= year %>.html" class="archive-year-link"><%= year %></a>
-            <span class="archive-year-count"><%= posts.count { |p| p.year == year } %> posts</span>
+            <span class="archive-year-count text-label"><%= posts.count { |p| p.year == year } %> posts</span>
           </li>
 <%- end -%>
         </ul>

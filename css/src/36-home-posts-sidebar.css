@@ -10,10 +10,10 @@
   margin-bottom: calc(var(--gap) * 1.5);
 }
 
-.home-posts__label { font-size: var(--label-md); font-weight: 400; letter-spacing: var(--label-md-tracking); text-transform: uppercase; color: var(--ink-light); }
+.home-posts__label {font-weight: 400; letter-spacing: var(--label-md-tracking); text-transform: uppercase; color: var(--ink-light); }
 
 .home-posts__all {
-  font-size: var(--label-md); font-weight: 400; letter-spacing: var(--label-md-tracking); text-transform: uppercase;
+font-weight: 400; letter-spacing: var(--label-md-tracking); text-transform: uppercase;
   color: var(--ink-mid); transition: color 0.2s, gap 0.2s; display: inline-flex; align-items: center; gap: 0.4rem;
 }
 .home-posts__all::after { content: '\2192'; }
@@ -65,10 +65,7 @@
 
 .sidebar-card__label {
   display: block;
-  font-size: var(--label-sm);
   font-weight: 500;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
   margin-bottom: 0.9rem;
   transition: color 0.2s;

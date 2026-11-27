@@ -58,7 +58,7 @@
         <header class="post-header">
           <div class="post-header__meta">
 <%- if primary_topic -%>
-            <span class="post-header__cat"><a href="<%= root %>topics/<%= primary_topic %>.html"><%= h(topic_lbl) %></a></span>
+            <span class="post-header__cat text-label text-label--sm"><a href="<%= root %>topics/<%= primary_topic %>.html"><%= h(topic_lbl) %></a></span>
 <%- end -%>
             <span class="post-header__date-cats">
               <time class="dt-published" datetime="<%= post.date_iso %>"><%= post.date&.strftime('%-d %B') %> <a href="<%= root %>archive/<%= post.year %>.html"><%= post.year %></a></time><%- unless post.categories.empty? -%> &mdash; in <%= post.categories.map { |c| %(<a href="#{root}categories/#{c}.html">#{h(c)}</a>) }.join(', ') %><%- end -%>
@@ -102,7 +102,7 @@
 <%- unless post.tags.empty? -%>
           <nav class="post-tags" aria-label="Post tags"><%= post.tags.map { |t| %(<a href="#{root}blog.html##{t}">#{h(t)}</a>) }.join('') %></nav>
 <%- end -%>
-          <a href="<%= root %>blog.html" class="post-back">All writing</a>
+          <a href="<%= root %>blog.html" class="post-back text-label">All writing</a>
         </footer>
 
         <section class="webmentions" id="webmentions" hidden
@@ -115,13 +115,13 @@
     <nav class="post-nav" aria-label="Post navigation">
 <%- if prev_post -%>
       <a href="<%= root %><%= prev_post.url_path %>" class="post-nav__item post-nav__item--prev">
-        <span class="post-nav__label">&#x2190; Previous</span>
+        <span class="post-nav__label text-label text-label--sm">&#x2190; Previous</span>
         <span class="post-nav__title"><%= h(prev_post.title) %></span>
       </a>
 <%- end -%>
 <%- if next_post -%>
       <a href="<%= root %><%= next_post.url_path %>" class="post-nav__item post-nav__item--next">
-        <span class="post-nav__label">Next &#x2192;</span>
+        <span class="post-nav__label text-label text-label--sm">Next &#x2192;</span>
         <span class="post-nav__title"><%= h(next_post.title) %></span>
       </a>
 <%- end -%>

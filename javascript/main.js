@@ -300,7 +300,7 @@
         const reactions = all.filter(m => ['like-of','repost-of','bookmark-of'].includes(m['wm-property']));
         const mentions  = all.filter(m => m['wm-property'] === 'mention-of');
 
-        let html = '<p class="webmentions__heading">Webmentions <span class="webmentions__count">' + all.length + '</span></p>';
+        let html = '<p class="webmentions__heading text-label text-label--sm">Webmentions <span class="webmentions__count">' + all.length + '</span></p>';
 
         if (replies.length) {
           html += '<ol class="webmentions__replies">';
@@ -328,7 +328,7 @@
         if (reactions.length) {
           html += '<div class="webmentions__reactions">';
           const rCount = reactions.length;
-          html += '<p class="webmentions__reactions-label">' + rCount + ' ' + (rCount === 1 ? 'reaction' : 'reactions') + '</p>';
+          html += '<p class="webmentions__reactions-label text-label text-label--sm">' + rCount + ' ' + (rCount === 1 ? 'reaction' : 'reactions') + '</p>';
           html += '<ul class="webmentions__avatars">';
           reactions.forEach(m => {
             const a    = m.author || {};

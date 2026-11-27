@@ -37,10 +37,7 @@
   bottom: 0.6rem;
   right: 0.6rem;
   font-family: var(--font-body);
-  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
   background: rgba(28, 25, 22, 0.7);
   color: #f5f3ee;
   padding: 0.2rem 0.55rem;
@@ -72,10 +69,7 @@
 }
 
 .gallery-card__link {
-  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
   color: var(--ink-mid);
   transition: color 0.2s;
 }
@@ -105,10 +99,7 @@
 .gallery-section-head__eyebrow {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
 }
 

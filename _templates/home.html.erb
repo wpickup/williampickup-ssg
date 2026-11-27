@@ -72,8 +72,8 @@
         <div class="sidebar-layout__main">
           <section class="home-posts" aria-label="Recent writing">
             <div class="home-posts__header">
-              <span class="home-posts__label">Recent writing</span>
-              <a href="<%= root %>blog.html" class="home-posts__all">All writing</a>
+              <span class="home-posts__label text-label">Recent writing</span>
+              <a href="<%= root %>blog.html" class="home-posts__all text-label">All writing</a>
             </div>
             <ul class="home-posts__grid grid h-feed">
 <%- posts.each do |post| -%>
@@ -101,7 +101,7 @@
 <%- end -%>
 
           <div class="sidebar-card sidebar-now">
-            <a href="<%= root %>now.html" class="sidebar-card__label">Now</a>
+            <a href="<%= root %>now.html" class="sidebar-card__label text-label text-label--sm">Now</a>
             <dl>
 <%- if sections['making'] -%>
               <div class="now-strip__item">
@@ -125,7 +125,7 @@
           </div>
 
           <div class="sidebar-card sidebar-start">
-            <span class="sidebar-card__label">Start here</span>
+            <span class="sidebar-card__label text-label text-label--sm">Start here</span>
             <ul>
 <%- featured_posts.each do |post| -%>
               <li><a href="<%= root %><%= post.url_path %>"><%= h(post.title) %></a><%- if post.description -%> &mdash; <span><%= h(post.description) %></span><%- end -%></li>
@@ -134,7 +134,7 @@
           </div>
 
           <div class="sidebar-card sidebar-visual">
-            <span class="sidebar-card__label">Visual work</span>
+            <span class="sidebar-card__label text-label text-label--sm">Visual work</span>
             <ul>
               <li><a href="<%= root %>gallery/highlights.html">Gallery highlights</a> &mdash; selected photographs and observations.</li>
               <li><a href="<%= root %>gallery.html">Portfolio</a> &mdash; visual work, projects, other stuff</li>
@@ -143,7 +143,7 @@
 
 <%- unless sidebar_blogroll.empty? -%>
           <div class="sidebar-card sidebar-blogroll">
-            <span class="sidebar-card__label">Blogroll</span>
+            <span class="sidebar-card__label text-label text-label--sm">Blogroll</span>
             <ul>
 <%- sidebar_blogroll.each do |entry| -%>
               <li><a href="<%= h(entry['url'].to_s) %>" target="_blank" rel="noopener"><%= h(entry['name'].to_s) %></a><%- if entry['desc'] -%> &mdash; <span><%= h(entry['desc']) %></span><%- end -%></li>
@@ -155,7 +155,7 @@
 
 <%- unless recent_notes.empty? -%>
           <div class="sidebar-card sidebar-notes">
-            <span class="sidebar-card__label">Notes</span>
+            <span class="sidebar-card__label text-label text-label--sm">Notes</span>
             <ul>
 <%- recent_notes.each do |note| -%>
               <li>

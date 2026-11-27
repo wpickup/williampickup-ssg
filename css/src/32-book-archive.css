@@ -10,10 +10,7 @@
 
 .book-archive__year {
   font-family: var(--font-body);
-  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;

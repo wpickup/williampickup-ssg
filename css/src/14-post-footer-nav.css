@@ -17,10 +17,7 @@
 }
 
 .post-back {
-  font-size: var(--label-md);
   font-weight: 400;
-  letter-spacing: var(--label-md-tracking);
-  text-transform: uppercase;
   color: var(--ink-mid);
   display: inline-flex;
   align-items: center;
@@ -59,10 +56,7 @@
 .post-nav__item--next { grid-column: 2; text-align: right; }
 
 .post-nav__label {
-  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
 }
 

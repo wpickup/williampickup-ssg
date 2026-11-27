@@ -23,10 +23,7 @@
 
 .now-section__label {
   font-family: var(--font-body);
-  font-size: var(--label-sm);
   font-weight: 400;
-  letter-spacing: var(--label-sm-tracking);
-  text-transform: uppercase;
   color: var(--ink-light);
   margin-bottom: 1rem;
 }

@@ -21,7 +21,7 @@
     <main id="main-content">
 
       <header class="page-hero container">
-        <p class="page-hero__eyebrow">Photographs</p>
+        <p class="page-hero__eyebrow text-label">Photographs</p>
         <h1 class="page-hero__title">Gallery</h1>
         <p class="page-hero__intro">
           Photographs from travels, walks, and the occasional moment I wanted to keep.
@@ -34,14 +34,14 @@
 
       <section class="gallery-index container" aria-labelledby="gallery-current-title">
         <div class="gallery-section-head">
-          <h2 class="gallery-section-head__eyebrow" id="gallery-current-title">On this site</h2>
+          <h2 class="gallery-section-head__eyebrow text-label" id="gallery-current-title">On this site</h2>
         </div>
         <div class="gallery-cards grid">
           <article class="gallery-card">
 <%- if cover_photo&.image_url -%>
             <a href="<%= root %>gallery/highlights.html" class="gallery-card__cover" aria-label="View Highlights gallery">
               <img src="<%= publit_width(cover_photo.image_url, 700) %>" alt="Highlights" loading="lazy">
-              <span class="gallery-card__count"><%= highlights.length %> photos</span>
+              <span class="gallery-card__count text-label text-label--sm"><%= highlights.length %> photos</span>
             </a>
 <%- end -%>
             <div class="gallery-card__info">
@@ -54,18 +54,18 @@
 
       <section class="gallery-index container gallery-index--external" aria-labelledby="gallery-external-title">
         <div class="gallery-section-head">
-          <h2 class="gallery-section-head__eyebrow" id="gallery-external-title">Older collections</h2>
+          <h2 class="gallery-section-head__eyebrow text-label" id="gallery-external-title">Older collections</h2>
           <p class="gallery-section-head__note">Archived on Flickr</p>
         </div>
         <div class="gallery-cards grid">
           <article class="gallery-card gallery-card--external">
             <a href="https://flic.kr/s/aHsjCwhvKs" target="_blank" rel="noopener" class="gallery-card__cover">
               <img src="https://media.publit.io/file/Temple-Lanterns.jpeg" alt="Kyoto 2012" loading="lazy">
-              <span class="gallery-card__service">Flickr</span>
+              <span class="gallery-card__service text-label text-label--sm">Flickr</span>
             </a>
             <div class="gallery-card__info">
               <h3><a href="https://flic.kr/s/aHsjCwhvKs" target="_blank" rel="noopener">Kyoto 2012</a></h3>
-              <a href="https://flic.kr/s/aHsjCwhvKs" target="_blank" rel="noopener" class="gallery-card__link">View on Flickr &#x2192;</a>
+              <a href="https://flic.kr/s/aHsjCwhvKs" target="_blank" rel="noopener" class="gallery-card__link text-label text-label--sm">View on Flickr &#x2192;</a>
             </div>
           </article>
         </div>

@@ -22,7 +22,7 @@
     <main id="main-content">
 
       <header class="page-hero container">
-        <p class="page-hero__eyebrow"><a href="https://nownownow.com/about" class="link-inherit">/now</a></p>
+        <p class="page-hero__eyebrow text-label"><a href="https://nownownow.com/about" class="link-inherit">/now</a></p>
         <h1 class="page-hero__title">What I'm up to</h1>
       </header>
 
@@ -33,14 +33,14 @@
 
 <%- if sections['making'] -%>
         <section class="now-section" aria-labelledby="now-making">
-          <h2 class="now-section__label" id="now-making">Making</h2>
+          <h2 class="now-section__label text-label text-label--sm" id="now-making">Making</h2>
           <div class="now-section__content"><p><%= h(sections['making']) %></p></div>
         </section>
 <%- end -%>
 
 <%- unless now_books.empty? -%>
         <section class="now-section" aria-labelledby="now-reading">
-          <h2 class="now-section__label" id="now-reading">Reading</h2>
+          <h2 class="now-section__label text-label text-label--sm" id="now-reading">Reading</h2>
           <div class="now-section__content">
             <ul class="book-list">
 <%- now_books.each do |book| -%>
@@ -53,21 +53,21 @@
 
 <%- if sections['travelling'] -%>
         <section class="now-section" aria-labelledby="now-travelling">
-          <h2 class="now-section__label" id="now-travelling">Travelling</h2>
+          <h2 class="now-section__label text-label text-label--sm" id="now-travelling">Travelling</h2>
           <div class="now-section__content"><p><%= h(sections['travelling']) %></p></div>
         </section>
 <%- end -%>
 
 <%- if sections['growing'] -%>
         <section class="now-section" aria-labelledby="now-growing">
-          <h2 class="now-section__label" id="now-growing">Growing</h2>
+          <h2 class="now-section__label text-label text-label--sm" id="now-growing">Growing</h2>
           <div class="now-section__content"><p><%= h(sections['growing']) %></p></div>
         </section>
 <%- end -%>
 
 <%- if sections['thinking_about'] -%>
         <section class="now-section" aria-labelledby="now-thinking">
-          <h2 class="now-section__label" id="now-thinking">Thinking about</h2>
+          <h2 class="now-section__label text-label text-label--sm" id="now-thinking">Thinking about</h2>
           <div class="now-section__content"><p><%= h(sections['thinking_about']) %></p></div>
         </section>
 <%- end -%>
