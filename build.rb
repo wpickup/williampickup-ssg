@@ -270,7 +270,8 @@ class Photo
     @content_html = md_to_html(body)
   end
 
-  def url      = "#{SITE_URL}/photos/#{slug}.html"
+  def url_path = "photos/#{slug}.html"
+  def url      = "#{SITE_URL}/#{url_path}"
   def date_iso = date&.iso8601 || ''
 
 end
@@ -296,7 +297,8 @@ class Book
     @content_html = md_to_html(body)
   end
 
-  def url = "#{SITE_URL}/reading/#{slug}.html"
+  def url_path = "reading/#{slug}.html"
+  def url      = "#{SITE_URL}/#{url_path}"
 
   # Where update_book_covers.rb should download from — cover_url (a specific
   # image the owner supplied) wins, otherwise fall back to OpenLibrary's
@@ -502,81 +504,57 @@ end
 
 # ── Build helpers ─────────────────────────────────────────────────────────────
 
+def load_collection(directory, model, **options)
+  Dir[File.join(directory, '*.md')].filter_map do |path|
+    model.new(path, **options)
+  rescue StandardError => error
+    warn "Error loading #{path}: #{error}"
+    nil
+  end
+end
+
+def visible_entries(entries)
+  DRAFTS ? entries : entries.reject(&:draft)
+end
+
 def load_posts
-  from_posts = Dir[File.join(POSTS_DIR, '*.md')]
-    .map { |p| Post.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-  from_drafts = Dir.exist?(DRAFTS_DIR) ? Dir[File.join(DRAFTS_DIR, '*.md')]
-    .map { |p| Post.new(p, force_draft: true) rescue (warn "Error loading #{p}: #{$!}"; nil) } : []
-  (from_posts + from_drafts)
-    .compact.reject { |p| p.draft && !DRAFTS }
-    .sort_by { |p| p.date || Date.new(1970) }.reverse
+  posts = load_collection(POSTS_DIR, Post) +
+          load_collection(DRAFTS_DIR, Post, force_draft: true)
+  visible_entries(posts).sort_by { |post| post.date || Date.new(1970) }.reverse
 end
 
 def load_notes
-  return [] unless Dir.exist?(NOTES_DIR)
-  Dir[File.join(NOTES_DIR, '*.md')]
-    .map  { |p| Note.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-    .compact.reject { |p| p.draft && !DRAFTS }
-    .sort_by { |p| p.date || Date.new(1970) }.reverse
+  visible_entries(load_collection(NOTES_DIR, Note))
+    .sort_by { |note| note.date || Date.new(1970) }.reverse
 end
 
-def load_photos
-  return [] unless Dir.exist?(PHOTOS_DIR)
-  Dir[File.join(PHOTOS_DIR, '*.md')]
-    .map  { |p| Photo.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-    .compact
-end
-
-def load_books
-  return [] unless Dir.exist?(BOOKS_DIR)
-  Dir[File.join(BOOKS_DIR, '*.md')]
-    .map  { |p| Book.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-    .compact
-end
+def load_photos = load_collection(PHOTOS_DIR, Photo)
+def load_books  = load_collection(BOOKS_DIR, Book)
+def load_pages  = visible_entries(load_collection(PAGES_DIR, Page))
 
 def load_journeys
-  return [] unless Dir.exist?(JOURNEYS_DIR)
-  Dir[File.join(JOURNEYS_DIR, '*.md')]
-    .map  { |p| Journey.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-    .compact.reject { |j| j.draft && !DRAFTS }
-    .sort_by { |j| [j.updated || Date.new(1970), j.title] }.reverse
+  visible_entries(load_collection(JOURNEYS_DIR, Journey))
+    .sort_by { |journey| [journey.updated || Date.new(1970), journey.title] }.reverse
 end
 
-def load_pages
-  return [] unless Dir.exist?(PAGES_DIR)
-  Dir[File.join(PAGES_DIR, '*.md')]
-    .map  { |p| Page.new(p) rescue (warn "Error loading #{p}: #{$!}"; nil) }
-    .compact.reject { |p| p.draft && !DRAFTS }
-end
-
-def load_now_data
-  path = File.join(DATA_DIR, 'now.yml')
+def load_data(name, **options)
+  path = File.join(DATA_DIR, "#{name}.yml")
   return {} unless File.exist?(path)
-  YAML.safe_load(File.read(path), permitted_classes: [Date]) || {}
-end
 
-def load_blogroll_data
-  path = File.join(DATA_DIR, 'blogroll.yml')
-  return {} unless File.exist?(path)
-  YAML.safe_load(File.read(path)) || {}
-end
-
-def load_nav_data
-  path = File.join(DATA_DIR, 'nav.yml')
-  return {} unless File.exist?(path)
-  YAML.safe_load(File.read(path)) || {}
-end
-
-def load_series_data
-  path = File.join(DATA_DIR, 'series.yml')
-  return {} unless File.exist?(path)
-  YAML.safe_load(File.read(path)) || {}
+  YAML.safe_load(File.read(path), **options) || {}
 end
 
 def write(path, content)
   FileUtils.mkdir_p(File.dirname(path))
   File.write(path, content, encoding: 'utf-8')
   puts "  #{path.sub(OUT_DIR + '/', '')}"
+end
+
+def write_entries(renderer, entries, template)
+  entries.each do |entry|
+    html = renderer.render(template, template.to_sym => entry, root: '../')
+    write(File.join(OUT_DIR, entry.url_path), html)
+  end
 end
 
 # ── Build ─────────────────────────────────────────────────────────────────────
@@ -622,8 +600,7 @@ CSS_BUNDLES = {
 PAGE_BUNDLES = {
   'home'               => %w[cards.css home.css],
   'blog'               => %w[cards.css blog.css],
-  'category'           => %w[cards.css],
-  'topic'              => %w[cards.css],
+  'taxonomy'           => %w[cards.css],
   'series'             => %w[cards.css],
   'journeys'           => %w[cards.css],
   'post'               => %w[prose.css article.css webmentions.css],
@@ -680,10 +657,10 @@ def build
   books    = load_books
   journeys = load_journeys
   pages    = load_pages
-  now_data      = load_now_data
-  blogroll_data = load_blogroll_data
-  nav_data      = load_nav_data
-  series_data   = load_series_data
+  now_data      = load_data('now', permitted_classes: [Date])
+  blogroll_data = load_data('blogroll')
+  nav_data      = load_data('nav')
+  series_data   = load_data('series')
 
   puts "Loaded: #{posts.length} posts, #{notes.length} notes, #{photos.length} photos, #{books.length} books, #{journeys.length} journeys, #{pages.length} pages"
 
@@ -707,48 +684,22 @@ def build
 
   # ── Notes ──────────────────────────────────────────────────────────────────
   puts "\nNotes:"
-  published_notes, draft_notes = notes.partition { |n| !n.draft }
-  published_notes.each do |note|
-    html = r.render('note', note: note, root: '../')
-    write(File.join(OUT_DIR, 'notes', "#{note.slug}.html"), html)
-  end
-  if DRAFTS
-    draft_notes.each do |note|
-      html = r.render('note', note: note, root: '../')
-      write(File.join(OUT_DIR, 'drafts', "#{note.slug}.html"), html)
-    end
-  end
+  write_entries(r, notes.partition { |entry| !entry.draft }.flatten(1), 'note')
 
   # ── Photos ─────────────────────────────────────────────────────────────────
   puts "\nPhotos:"
-  photos.each do |photo|
-    html = r.render('photo', photo: photo, root: '../')
-    write(File.join(OUT_DIR, 'photos', "#{photo.slug}.html"), html)
-  end
+  write_entries(r, photos, 'photo')
 
   # ── Books ──────────────────────────────────────────────────────────────────
   puts "\nBooks:"
-  books.each do |book|
-    html = r.render('book', book: book, root: '../')
-    write(File.join(OUT_DIR, 'reading', "#{book.slug}.html"), html)
-  end
+  write_entries(r, books, 'book')
 
   # ── Journeys ───────────────────────────────────────────────────────────────
   # Draft handling mirrors Notes, not Posts: draft-ness is an in-place front
   # matter flag, so a draft journey still lands in drafts/, but there's no
   # "promote" step that moves the file — you just remove the flag.
   puts "\nJourneys:"
-  published_journeys, draft_journeys = journeys.partition { |j| !j.draft }
-  published_journeys.each do |journey|
-    html = r.render('journey', journey: journey, root: '../')
-    write(File.join(OUT_DIR, 'journeys', "#{journey.slug}.html"), html)
-  end
-  if DRAFTS
-    draft_journeys.each do |journey|
-      html = r.render('journey', journey: journey, root: '../')
-      write(File.join(OUT_DIR, 'drafts', "#{journey.slug}.html"), html)
-    end
-  end
+  write_entries(r, journeys.partition { |entry| !entry.draft }.flatten(1), 'journey')
 
   # ── Index pages ────────────────────────────────────────────────────────────
   puts "\nIndex pages:"
@@ -807,7 +758,8 @@ def build
   posts.each { |p| p.topics.each { |t| topic_groups[t] << p } }
   topic_groups.each do |tid, tposts|
     write(File.join(OUT_DIR, 'topics', "#{tid}.html"),
-      r.render('topic', topic_id: tid, topic_label: TOPIC_LABELS[tid] || tid,
+      r.render('taxonomy', label: TOPIC_LABELS[tid] || tid, description_prefix: 'about',
+               path: "topics/#{tid}.html",
                posts: tposts, root: '../'))
   end
 
@@ -816,7 +768,8 @@ def build
   posts.each { |p| p.categories.each { |c| cat_groups[c] << p } }
   cat_groups.each do |cat, cposts|
     write(File.join(OUT_DIR, 'categories', "#{cat}.html"),
-      r.render('category', category: cat, posts: cposts, root: '../'))
+      r.render('taxonomy', label: cat, description_prefix: 'in',
+               path: "categories/#{cat}.html", posts: cposts, root: '../'))
   end
 
   # Series — unlike topics/categories, grouped by an explicit slug in

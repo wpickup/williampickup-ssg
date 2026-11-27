@@ -1,8 +1,8 @@
 <%# encoding: utf-8 %>
 <%
-  page_title    = "#{category} — #{SITE_TITLE}"
-  description   = "Posts in #{category}."
-  canonical_url = "#{SITE_URL}/categories/#{category}.html"
+  page_title    = "#{label} — #{SITE_TITLE}"
+  description   = "Posts #{description_prefix} #{label}."
+  canonical_url = "#{SITE_URL}/#{path}"
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
 -%>
@@ -13,7 +13,7 @@
       page_title: page_title, description: description,
       canonical_url: canonical_url, og_type: og_type, og_title: og_title,
       og_image: og_image, date_iso: date_iso, root: root) %>
-<%= renderer.breadcrumb_ld([[SITE_TITLE, SITE_URL], ['Writing', "#{SITE_URL}/blog.html"], [category, nil]]) %>
+<%= renderer.breadcrumb_ld([[SITE_TITLE, SITE_URL], ['Writing', "#{SITE_URL}/blog.html"], [label, nil]]) %>
 </head>
 <body>
 <%= renderer.partial('header', root: root, current: 'writing') %>
@@ -23,13 +23,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="<%= root %>blog.html">Writing</a>
           <span class="breadcrumb__sep" aria-hidden="true">&#x203A;</span>
-          <span class="breadcrumb__current"><%= h(category) %></span>
+          <span class="breadcrumb__current"><%= h(label) %></span>
         </nav>
-        <h1 class="page-hero__title"><%= h(category) %></h1>
+        <h1 class="page-hero__title"><%= h(label) %></h1>
         <p class="page-hero__meta text-label"><%= posts.length %> posts</p>
       </header>
 
-      <ol class="blog-list grid" reversed aria-label="Posts in <%= h(category) %>">
+      <ol class="blog-list grid" reversed aria-label="Posts in <%= h(label) %>">
 <%- posts.each do |post| -%>
         <%= renderer.partial('post_card', post: post, root: root) %>
 <%- end -%>

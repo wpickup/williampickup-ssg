@@ -1124,7 +1124,7 @@ Indexing options live in `pagefind.yml` in the project root, which Pagefind read
 
 ## Templates and CSS
 
-- **Templates** live in `_templates/` as `.html.erb` files, one per page type (or per generated group, like `topic.html.erb` for every topic archive page)
+- **Templates** live in `_templates/` as `.html.erb` files, with shared templates where page types use the same markup. For example, `taxonomy.html.erb` renders both topic and category archives.
 - **Partials** (head, header, footer, post card, note card, journey card, book entry) live in `_partials/`
 - **CSS** lives in `css/src/` as small fragments that `build.rb` assembles into several stylesheets, one core file plus bundles that each page loads as needed. Edit a fragment and rebuild to see changes — see [How the CSS is organised](#how-the-css-is-organised) below. `css/blogroll.css` is the one stylesheet kept as a single file; the blogroll page loads it via the head partial's `extra_css` option.
 - **JavaScript**: `javascript/main.js` handles the theme toggle, mobile nav, scroll-reveal, quotebacks, blog filtering, webmentions and the home page status lines. `javascript/blogroll.js` handles blogroll filtering and latest-post lookups.
