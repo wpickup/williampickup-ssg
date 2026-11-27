@@ -407,7 +407,7 @@ class Renderer
     path     = File.join(TEMPLATES_DIR, "#{template_name}.html.erb")
     template = ERB.new(File.read(path), trim_mode: '-')
     b        = make_binding(locals)
-    template.result(b)
+    add_list_roles(template.result(b))
   end
 
   def partial(name, locals = {})
@@ -416,6 +416,19 @@ class Renderer
     template = ERB.new(File.read(path), trim_mode: '-')
     b        = make_binding(locals)
     template.result(b)
+  end
+
+  # Safari with VoiceOver stops announcing a list as a list once its bullets are
+  # removed with list-style: none, and the reset removes them from every <ul>.
+  # An explicit role restores the semantics, and does no harm on lists that
+  # keep their bullets. Applied to whole HTML pages only (not feeds or the
+  # sitemap), after the page and its partials have been rendered.
+  LIST_OPEN = /<(ul|ol)(?=[\s>])(?![^>]*\srole=)/
+
+  def add_list_roles(html)
+    return html unless html.include?('<!DOCTYPE html')
+
+    html.gsub(LIST_OPEN, '<\1 role="list"')
   end
 
   # Stylesheets for the page being rendered, after site.css: the template's
