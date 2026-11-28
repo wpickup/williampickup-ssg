@@ -406,6 +406,12 @@ class Renderer
 
   def render(template_name, locals = {})
     @template = template_name.to_s
+    # Navigation destinations are top-level pages. A static page can use a
+    # template whose name differs from the page's output slug.
+    @page_href = if locals[:root] == ''
+      slug = locals[:page]&.slug || (@template == 'home' ? 'index' : @template)
+      "#{slug}.html"
+    end
     path     = File.join(TEMPLATES_DIR, "#{template_name}.html.erb")
     template = ERB.new(File.read(path), trim_mode: '-')
     b        = make_binding(locals)
@@ -473,6 +479,7 @@ class Renderer
   def topic_label(id)  = TOPIC_LABELS[id] || id.to_s.gsub('-', ' ').split.map(&:capitalize).join(' ')
   def all_posts        = @all_posts
   def nav_data         = @nav_data
+  def current_page?(href) = @page_href == href
 
   # Whether a static page is being built this run — false for a draft page
   # in a production build — so templates can avoid linking to a 404.

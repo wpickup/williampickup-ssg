@@ -1,11 +1,10 @@
       <footer class="site-footer">
       <nav class="footer-nav" aria-label="Footer navigation">
-<%- nav = defined?(current) ? current : nil
-    fp  = renderer.nav_data['footer_primary']   || []
+<%- fp  = renderer.nav_data['footer_primary']   || []
     fs  = renderer.nav_data['footer_secondary'] || [] -%>
         <div class="footer-nav__group">
 <%- fp.each do |item| -%>
-          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
+          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if renderer.current_page?(item['href']) %>><%= item['label'] %></a>
 <%- end -%>
         </div>
         <div class="footer-nav__group">
@@ -13,7 +12,7 @@
 <%- if item['email'] -%>
           <a class="text-label" href="<%= item['href'] %>"><%= item['label'] %></a>
 <%- else -%>
-          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a>
+          <a class="text-label" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if renderer.current_page?(item['href']) %>><%= item['label'] %></a>
 <%- end -%>
 <%- end -%>
         </div>

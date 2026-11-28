@@ -1,13 +1,13 @@
   <a class="skip-link text-label text-label--lg" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a href="<%= root %>index.html" class="site-title">William Pickup</a>
+      <a href="<%= root %>index.html" class="site-title"<%= ' aria-current="page"' if renderer.current_page?('index.html') %>>William Pickup</a>
 <%- nav = defined?(current) ? current : nil
     header_items = renderer.nav_data['header'] || [] -%>
       <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
         <ul>
 <%- header_items.each do |item| -%>
-          <li><a class="text-label text-label--lg" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a></li>
+          <li><a class="text-label text-label--lg<%= ' is-current-section' if nav && nav == item['current'] %>" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if renderer.current_page?(item['href']) %>><%= item['label'] %></a></li>
 <%- end -%>
         </ul>
       </nav>

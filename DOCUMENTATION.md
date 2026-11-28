@@ -937,12 +937,11 @@ The `/blogroll.html` page is rendered entirely from `blogroll.yml`. `_pages/blog
 header:
   - label: Writing
     href: blog.html
-    current: writing    # matches the `current:` local passed to a template, for aria-current highlighting
+    current: writing    # matches the `current:` local passed to a template, for visual highlighting
 
 footer_primary:
   - label: Writing
     href: blog.html
-    current: writing
 
 footer_secondary:
   - label: RSS
@@ -952,7 +951,7 @@ footer_secondary:
     email: true          # renders as a plain (non-root-relative) link, for mailto: and similar
 ```
 
-`header` populates the primary nav; `footer_primary` and `footer_secondary` populate the two footer link groups. `current` should match the `current:` value a template passes when rendering `_header`/`_footer`, so the active page gets `aria-current="page"`.
+`header` populates the primary nav; `footer_primary` and `footer_secondary` populate the two footer link groups. `current` should match the `current:` value a template passes when rendering `_header`, so the active section is highlighted in the header. The renderer adds `aria-current="page"` only when a link points to the exact page being rendered.
 
 ---
 

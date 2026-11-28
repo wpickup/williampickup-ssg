@@ -100,15 +100,6 @@
     header.classList.add('nav-enhanced');
   }
 
-  /* ── Mark current page nav link ── */
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.main-nav a').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === path || (path === '' && href === 'index.html')) {
-      link.setAttribute('aria-current', 'page');
-    }
-  });
-
   /* ── Scroll-reveal: fade + rise elements into view ─────────────────
      Elements matching the selector start invisible (.will-animate).
      When they enter the viewport the observer adds .animate-in which

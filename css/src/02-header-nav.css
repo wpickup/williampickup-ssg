@@ -56,10 +56,10 @@
 }
 
 .main-nav a:hover,
-.main-nav a[aria-current="page"] { color: var(--ink); }
+.main-nav a.is-current-section { color: var(--ink); }
 
 .main-nav a:hover::after,
-.main-nav a[aria-current="page"]::after { width: 100%; }
+.main-nav a.is-current-section::after { width: 100%; }
 
 .nav-toggle {
   display: none;

@@ -3,7 +3,9 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 @media (max-width: 560px) {
   html { font-size: 18px; }

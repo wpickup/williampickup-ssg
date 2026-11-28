@@ -724,13 +724,7 @@ The header and footer partials use a `defined?` guard for the `current` variable
 <%- nav = defined?(current) ? current : nil -%>
 ```
 
-This identifies the active navigation item. Templates pass `current: 'writing'` (or `'reading'`, `'notes'`, etc.) to the header and footer when rendering, and the partial uses it to emit `aria-current="page"` on the matching navigation link:
-
-```erb
-<%= ' aria-current="page"' if nav && nav == item['current'] %>
-```
-
-The space before `aria-current` is significant — it is inside the string literal, so the attribute is separated from whatever precedes it in the tag.
+Templates pass `current: 'writing'` (or another section key) to the header to retain the visual section highlight. The renderer adds `aria-current="page"` only when the link's path matches the rendered page. A post can highlight Writing while the Writing link keeps its ordinary semantics.
 
 ### post_card partial
 
