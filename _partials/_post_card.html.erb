@@ -17,7 +17,7 @@
       loading="lazy"<%= img[:style] %>>
   </a>
 <%- end -%>
-  <div class="post-card__body">
+  <div class="post-card__body stack">
     <div class="post-card__meta text-label text-label--sm">
       <span class="post-card__cat"><%= h(topic_lbl) %></span>
       <time class="post-card__date" datetime="<%= post.date_iso %>"><%= post.date_display %></time>

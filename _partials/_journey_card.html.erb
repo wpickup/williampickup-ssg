@@ -7,7 +7,7 @@
     <img src="<%= img[:src] %>" alt="" width="700" height="467" loading="lazy"<%= img[:style] %>>
   </a>
 <%- end -%>
-  <div class="post-card__body">
+  <div class="post-card__body stack">
 <%- if journey.updated_display -%>
     <div class="post-card__meta text-label text-label--sm">
       <span class="post-card__date">Updated <%= journey.updated_display %></span>

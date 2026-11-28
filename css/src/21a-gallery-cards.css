@@ -45,11 +45,7 @@
   backdrop-filter: blur(4px);
 }
 
-.gallery-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
+.gallery-card__info { --stack-gap: 0.35rem; }
 
 .gallery-card__info h3 {
   font-family: var(--font-display);
