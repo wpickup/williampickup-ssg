@@ -129,11 +129,17 @@
                return d;
              })();
 
-    const link       = document.createElement('a');
-    link.href        = data.url;
+    let url;
+    try { url = new URL(data.url); } catch {}
+    const isWebLink = url && ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password;
+    const link = document.createElement(isWebLink ? 'a' : 'span');
+    link.className = 'blogroll-item__last-title';
     link.textContent = data.title;
-    link.target      = '_blank';
-    link.rel         = 'noopener';
+    if (isWebLink) {
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
 
     const date           = document.createElement('span');
     date.className       = 'blogroll-item__last-date';
@@ -150,7 +156,7 @@
     const res = await fetch(API + encodeURIComponent(feedUrl));
     if (!res.ok) throw new Error(res.status);
     const json = await res.json();
-    if (json.error || !json.title || !json.url) throw new Error(json.error ?? 'empty');
+    if (json.error || !json.title) throw new Error(json.error ?? 'empty');
     return { title: json.title, url: json.url, date: json.date };
   }
 

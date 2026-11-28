@@ -18,6 +18,23 @@ with no local source — this directory brings it into the repo.
 - Logged in via `wrangler login`, authorized against the account that owns
   the `williampickup.workers.dev` subdomain
 
+## Updating feeds
+
+The Worker only fetches feeds listed in `../_data/blogroll.yml`. If a feed
+redirects, list each reviewed destination in that entry's `feed_redirects`.
+Redirect destinations are scoped to their original feed.
+
+From the repository root, regenerate and commit the routing table after
+editing the feed list or its redirect destinations:
+
+```sh
+ruby worker/generate-feed-routes.rb
+```
+
+The Worker allows up to five redirects and buffers up to 2 MiB of feed data
+within a 10-second fetch deadline. Posts without a valid HTTP(S) link can
+still display their title.
+
 ## Local development
 
 ```sh

@@ -77,12 +77,6 @@ entries:
     feed: "https://www.tbray.org/ongoing/ongoing.atom"
     category: bloggers
 
-  - name: "On my Om"
-    url: "https://om.co"
-    feed: "https://om.co/feed/"
-    category: bloggers
-    desc: "Technology & Change: Field Notes From The Present Future"
-
   - name: "giant Cypress"
     url: "https://giantcypress.net"
     feed: "https://feeds.feedburner.com/giantcypress?format=xml"
@@ -94,12 +88,7 @@ entries:
     feed: "https://euancraig.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
     desc: "Born in Australia, Made in Japan"
-
-  - name: "The Dutch Luthier"
-    url: "https://thedutchluthier.wordpress.com"
-    feed: "https://thedutchluthier.wordpress.com/feed/"
-    category: craft
-    desc: "A journey into the wonderful world of lutherie and all arts and crafts involved"
+   
 
   - name: "Patia Davis Pots"
     url: "https://patiapots.blogspot.com"
@@ -178,17 +167,6 @@ entries:
     feed: "http://milwaukeemonastery.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
 
-  - name: "Jessica Abel"
-    url: "https://jessicaabel.com/"
-    feed: "http://jessicaabel.com/feed/"
-    category: tech
-    desc: "cartoonist, writer, educator"
-
-  - name: "IndieNews English"
-    url: "https://news.indieweb.org/en"
-    feed: "https://granary-demo.appspot.com/url?input=html&output=atom&url=https%3A%2F%2Fnews.indieweb.org%2Fen"
-    category: tech
-
   - name: "Collin Donnell"
     url: "https://collin.blog"
     feed: "http://collindonnell.com/feed/"
@@ -200,11 +178,6 @@ entries:
     feed: "http://secretlifeofsynthesizers.com/feed/"
     category: tech
 
-  - name: "Welcome to Sherwood"
-    url: "https://welcometosherwood.wordpress.com"
-    feed: "http://welcometosherwood.wordpress.com/feed/"
-    category: tech
-    desc: "\"May your trails be crooked, winding, lonesome, dangerous, leading to the most amazing view. May your mountains rise into and above the clouds.\" - Edward Abbey"
 
   - name: "Ryan Mulligan"
     url: "https://ryanmulligan.dev"
@@ -233,23 +206,6 @@ entries:
     category: tech
     desc: "Werner Vogels on building scalable and robust distributed systems"
 
-  - name: "Martin Fowler"
-    url: "http://martinfowler.com/"
-    feed: "http://www.martinfowler.com/feed.atom"
-    category: tech
-
-  - name: "Finer Things in Tech"
-    url: "https://finertech.com"
-    feed: "https://finertech.com/feed/"
-    category: tech
-    desc: "obsessed with productivity and polish"
-
-  - name: "Marco.org"
-    url: "https://marco.org/"
-    feed: "http://www.marco.org/rss"
-    category: tech
-    desc: "I'm Marco Arment, creator of Overcast, technology podcaster and writer, and coffee enthusiast"
-
   - name: "Ahmad Shadeed Blog"
     url: "https://ishadeed.com/"
     feed: "http://ishadeed.com/feed.xml"
@@ -261,11 +217,6 @@ entries:
     feed: "https://james.cridland.net/index.xml"
     category: tech
     desc: "radio futurologist"
-
-  - name: "AgileBits Blog"
-    url: "https://blog.1password.com/"
-    feed: "https://blog.agilebits.com/feed/"
-    category: tech
 
   - name: "Sebastiaan de With's blog"
     url: "http://dewith.com"
@@ -299,11 +250,6 @@ entries:
     feed: "http://mattgemmell.com/feed"
     category: tech
     desc: "Thriller, Horror, and Suspense author"
-
-  - name: "www.swaine.com"
-    url: "http://www.swaine.com/wordpress"
-    feed: "http://www.swaine.com/wordpress/feed/"
-    category: tech
 
   - name: "computers are bad"
     url: "https://computer.rip"
@@ -443,11 +389,6 @@ entries:
     category: bloggers
     desc: "a full-text feed containing everything but the kitchen sink"
 
-  - name: "W. Ian O'Byrne"
-    url: "https://wiobyrne.com"
-    feed: "http://wiobyrne.com/feed/"
-    category: bloggers
-    desc: "Literacy, technology, and education"
 
   - name: "but she's a girl..."
     url: "https://www.rousette.org.uk/"
@@ -610,12 +551,6 @@ entries:
     feed: "https://www.tejucole.com/feed/"
     category: photography
 
-  - name: "FUJILOVE"
-    url: "https://fujilove.com"
-    feed: "https://fujilove.com/feed/"
-    category: photography
-    desc: "Community and magazine for Fujifilm X Series and GFX users"
-
   - name: "Mountain Photography Workshop"
     url: "https://www.mountainphotographyworkshop.com"
     feed: "https://www.mountainphotographyworkshop.com/blog-feed.xml"
@@ -626,12 +561,6 @@ entries:
     feed: "https://blog.mingthein.com/feed/"
     category: photography
     desc: "No longer updated but still an amazing resource"
-
-  - name: "RICOH GR Street Photography"
-    url: "https://simonjohnsonstreet.blogspot.com"
-    feed: "https://simonjohnsonstreet.blogspot.com/feeds/posts/default"
-    category: photography
-    desc: "All things Ricoh GR Cameras"
 
   - name: "Luminous Landscape"
     url: "https://luminous-landscape.com"
@@ -652,34 +581,17 @@ entries:
     category: photography
     desc: "One day, one picture"
 
-  - name: "Ricoh-GR-blog"
-    url: "http://ricoh-gr-d.blogspot.com/"
-    feed: "http://ricoh-gr-d.blogspot.com/feeds/posts/default"
-    category: photography
-    desc: "My little fax/copier/printer camera maker blog"
-
   - name: "Dan Bailey's Adventure Photography Blog"
     url: "https://danbaileyphoto.com/blog"
     feed: "https://danbaileyphoto.com/blog/feed/"
     category: photography
     desc: "Exploring the World of Outdoor Photography with Tips, News, Imagery and Insight"
 
-  - name: "blog on darktable"
-    url: "https://www.darktable.org/blog/"
-    feed: "https://www.darktable.org/blog/index.xml"
-    category: photography
-
   - name: "Roel.io"
     url: "https://roel.io/"
     feed: "https://roel.io/feed/"
     category: photography
     desc: "Learning a little every day"
-
-  - name: "Ricoh GR-Diary"
-    url: "https://ricohgrdiary.wordpress.com"
-    feed: "http://ricohgrdiary.wordpress.com/feed/"
-    category: photography
-    desc: "The news, article and review page from Ricoh GR-Diary"
 
   - name: "Scott Davenport Photo"
     url: "https://scottdavenportphoto.com/blog/"
@@ -701,12 +613,6 @@ entries:
     url: "https://supermegaultragroovy.com"
     feed: "http://supermegaultragroovy.com/feed/"
     category: music
-
-  - name: "Lefsetz Letter"
-    url: "https://lefsetz.com/wordpress"
-    feed: "https://lefsetz.com/wordpress/feed/"
-    category: music
-    desc: "First in Music Analysis"
 
   - name: "ROUGH TYPE"
     url: "https://www.roughtype.com"

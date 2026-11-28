@@ -234,121 +234,148 @@
     const targetUrl = section.dataset.url;
     if (!targetUrl) return;
 
-    function esc(str) {
-      return String(str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
 
-    function fmtDate(iso) {
-      if (!iso) return '';
-      return new Date(iso).toLocaleDateString('en-AU', {
-        year: 'numeric', month: 'long', day: 'numeric'
-      });
+    function httpUrl(value) {
+      if (typeof value !== 'string') return null;
+      try {
+        const url = new URL(value);
+        return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
+      } catch {
+        return null;
+      }
     }
 
-    /* ── Spam/quality filter ─────────────────────────────────────────
-       webmention.io does no filtering of its own — anyone can claim a
-       link to your site. Heuristic, not foolproof: drops mentions with
-       no traceable source, no author identity and no real text (the
-       common low-effort spam shape), plus an easy manual block-list for
-       anything that slips through. */
+    function linkOrText(url, className, text) {
+      const node = element(url ? 'a' : 'span', className, text);
+      if (url) node.href = url.href;
+      return node;
+    }
+
+    function avatar(url, name, size) {
+      const image = element('img', 'webmention__avatar');
+      image.src = url.href;
+      image.alt = name;
+      image.width = size;
+      image.height = size;
+      image.loading = 'lazy';
+      return image;
+    }
+
+    function list(tag, className, items, renderItem) {
+      const node = element(tag, className);
+      node.setAttribute('role', 'list');
+      node.append(...items.map(renderItem));
+      return node;
+    }
+
     const BLOCKED_DOMAINS = []; // add hostnames here if spam ever shows up
 
-    function hostnameOf(url) {
-      try { return new URL(url).hostname; } catch { return ''; }
+    function sourceOf(mention) {
+      return httpUrl(mention['wm-source']) || httpUrl(mention.url);
     }
 
-    function isLikelySpam(m) {
-      const source = m['wm-source'] || m.url || '';
-      const host = hostnameOf(source);
-      if (!host) return true;
-      if (BLOCKED_DOMAINS.includes(host)) return true;
+    function isLikelySpam(mention) {
+      if (!mention || typeof mention !== 'object') return true;
+      const source = sourceOf(mention);
+      if (!source || BLOCKED_DOMAINS.includes(source.hostname)) return true;
 
-      const a = m.author || {};
-      const text = ((m.content && m.content.text) || '').trim();
-      const hasIdentity = !!(a.name || a.photo);
+      const author = mention.author || {};
+      const text = typeof mention.content?.text === 'string' ? mention.content.text.trim() : '';
+      const hasIdentity = !!(author.name || httpUrl(author.photo));
       const hasText = text.length >= 2;
+      return !hasText && (mention['wm-property'] === 'in-reply-to' || !hasIdentity);
+    }
 
-      // Replies are supposed to say something — no text is suspicious
-      if (m['wm-property'] === 'in-reply-to' && !hasText) return true;
+    function reply(mention) {
+      const author = mention.author || {};
+      const name = author.name || 'Someone';
+      const photo = httpUrl(author.photo);
+      const source = httpUrl(mention.url) || sourceOf(mention);
+      const authorNode = linkOrText(httpUrl(author.url) || source, 'webmention__author');
+      if (photo) authorNode.append(avatar(photo, '', 36));
+      authorNode.append(element('span', null, name));
 
-      // Anonymous and content-free — the classic low-effort spam shape
-      if (!hasIdentity && !hasText) return true;
+      const meta = element('div', 'webmention__meta');
+      meta.append(authorNode);
+      if (mention.published) {
+        const date = new Date(mention.published);
+        if (!Number.isNaN(date.getTime())) {
+          const time = element('time', 'webmention__date', date.toLocaleDateString('en-AU', {
+            year: 'numeric', month: 'long', day: 'numeric',
+          }));
+          time.dateTime = date.toISOString();
+          meta.append(time);
+        }
+      }
 
-      return false;
+      const item = element('li', 'webmention webmention--reply');
+      item.append(meta, element('p', 'webmention__text', mention.content.text));
+      item.append(linkOrText(source, 'webmention__source', 'source ↗'));
+      return item;
+    }
+
+    function reaction(mention) {
+      const author = mention.author || {};
+      const name = author.name || 'Someone';
+      const photo = httpUrl(author.photo);
+      const link = linkOrText(httpUrl(author.url) || sourceOf(mention));
+      const verb = { 'repost-of': 'reposted', 'bookmark-of': 'bookmarked' }[mention['wm-property']] || 'liked';
+      link.title = name + ' ' + verb + ' this';
+      link.setAttribute('aria-label', link.title);
+      if (photo) {
+        link.append(avatar(photo, name, 32));
+      } else {
+        link.append(element('span', 'webmention__avatar-placeholder', String(name)[0].toUpperCase()));
+      }
+      const item = element('li');
+      item.append(link);
+      return item;
+    }
+
+    function mentionItem(mention) {
+      const source = sourceOf(mention);
+      const item = element('li');
+      item.append(linkOrText(source, null, mention.author?.name || source.hostname), ' mentioned this');
+      return item;
     }
 
     fetch('https://webmention.io/api/mentions.jf2?per-page=50&target=' + encodeURIComponent(targetUrl))
-      .then(r => r.json())
+      .then(response => {
+        if (!response.ok) throw new Error('Webmentions unavailable');
+        return response.json();
+      })
       .then(data => {
-        const all = (data.children || []).filter(m => !isLikelySpam(m));
+        if (!Array.isArray(data?.children)) return;
+        const all = data.children.filter(mention => !isLikelySpam(mention));
         if (!all.length) return;
 
-        const replies   = all.filter(m => m['wm-property'] === 'in-reply-to');
-        const reactions = all.filter(m => ['like-of','repost-of','bookmark-of'].includes(m['wm-property']));
-        const mentions  = all.filter(m => m['wm-property'] === 'mention-of');
+        const replies = all.filter(mention => mention['wm-property'] === 'in-reply-to');
+        const reactions = all.filter(mention => ['like-of', 'repost-of', 'bookmark-of'].includes(mention['wm-property']));
+        const mentions = all.filter(mention => mention['wm-property'] === 'mention-of');
 
-        let html = '<p class="webmentions__heading text-label text-label--sm">Webmentions <span class="webmentions__count">' + all.length + '</span></p>';
-
-        if (replies.length) {
-          html += '<ol class="webmentions__replies">';
-          replies.forEach(m => {
-            const a    = m.author || {};
-            const name = esc(a.name || 'Someone');
-            const href = esc(a.url  || m.url || '#');
-            const src  = esc(m.url  || '#');
-            const text = m.content && m.content.text ? esc(m.content.text) : '';
-            html += '<li class="webmention webmention--reply">';
-            html +=   '<div class="webmention__meta">';
-            html +=     '<a href="' + href + '" class="webmention__author">';
-            if (a.photo) html += '<img src="' + esc(a.photo) + '" alt="' + name + '" class="webmention__avatar" width="36" height="36" loading="lazy">';
-            html +=       '<span>' + name + '</span>';
-            html +=     '</a>';
-            if (m.published) html += '<time class="webmention__date">' + fmtDate(m.published) + '</time>';
-            html +=   '</div>';
-            if (text) html += '<p class="webmention__text">' + text + '</p>';
-            html +=   '<a href="' + src + '" class="webmention__source">source ↗</a>';
-            html += '</li>';
-          });
-          html += '</ol>';
-        }
-
+        const heading = element('p', 'webmentions__heading text-label text-label--sm', 'Webmentions ');
+        heading.append(element('span', 'webmentions__count', String(all.length)));
+        const content = [heading];
+        if (replies.length) content.push(list('ol', 'webmentions__replies', replies, reply));
         if (reactions.length) {
-          html += '<div class="webmentions__reactions">';
-          const rCount = reactions.length;
-          html += '<p class="webmentions__reactions-label text-label text-label--sm">' + rCount + ' ' + (rCount === 1 ? 'reaction' : 'reactions') + '</p>';
-          html += '<ul class="webmentions__avatars">';
-          reactions.forEach(m => {
-            const a    = m.author || {};
-            const name = esc(a.name || 'Someone');
-            const href = esc(a.url  || m.url || '#');
-            const prop = m['wm-property'];
-            const verb = prop === 'repost-of' ? 'reposted' : prop === 'bookmark-of' ? 'bookmarked' : 'liked';
-            html += '<li><a href="' + href + '" title="' + name + ' ' + verb + ' this">';
-            if (a.photo) {
-              html += '<img src="' + esc(a.photo) + '" alt="' + name + '" class="webmention__avatar" width="32" height="32" loading="lazy">';
-            } else {
-              html += '<span class="webmention__avatar-placeholder">' + esc((a.name || '?')[0].toUpperCase()) + '</span>';
-            }
-            html += '</a></li>';
-          });
-          html += '</ul></div>';
+          const group = element('div', 'webmentions__reactions');
+          const count = reactions.length + (reactions.length === 1 ? ' reaction' : ' reactions');
+          group.append(
+            element('p', 'webmentions__reactions-label text-label text-label--sm', count),
+            list('ul', 'webmentions__avatars', reactions, reaction),
+          );
+          content.push(group);
         }
+        if (mentions.length) content.push(list('ul', 'webmentions__mentions', mentions, mentionItem));
 
-        if (mentions.length) {
-          html += '<ul class="webmentions__mentions">';
-          mentions.forEach(m => {
-            const a    = m.author || {};
-            const name = esc(a.name || (m['wm-source'] ? new URL(m['wm-source']).hostname : 'Someone'));
-            const src  = esc(m['wm-source'] || '#');
-            html += '<li><a href="' + src + '">' + name + '</a> mentioned this</li>';
-          });
-          html += '</ul>';
-        }
-
-        section.innerHTML = html;
-        section.removeAttribute('hidden');
+        section.replaceChildren(...content);
+        section.hidden = false;
       })
       .catch(() => {});
   })();
