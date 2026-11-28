@@ -37,10 +37,10 @@
 <%- if photo.image_url&.include?('publit.io') -%>
             <img
               src="<%= publit_width(photo.image_url, 700) %>"
-              alt="<%= h(photo.image_alt) %>"
+              alt="<%= h(photo.image_alt) %>"<%= renderer.photo_dimensions(photo) %>
               loading="lazy">
 <%- elsif photo.image_url -%>
-            <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt) %>" loading="lazy">
+            <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt) %>"<%= renderer.photo_dimensions(photo) %> loading="lazy">
 <%- end -%>
           </a>
 <%- if photo.title -%>

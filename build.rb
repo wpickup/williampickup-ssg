@@ -247,6 +247,7 @@ class Photo
   include Dateable
   
   attr_reader :slug, :title, :date, :image_url, :image_alt, :image_size,
+              :image_width, :image_height,
               :focal_point, :location, :camera, :caption, :series,
               :featured, :tags, :content_html, :path
 
@@ -260,6 +261,8 @@ class Photo
     @image_url    = fm['image_url']
     @image_alt    = fm['image_alt'] || ''
     @image_size   = fm['image_size'] || 'standard'
+    @image_width  = Integer(fm['image_width'], exception: false)
+    @image_height = Integer(fm['image_height'], exception: false)
     @focal_point  = fm['focal_point']
     @location     = fm['location']
     @camera       = fm['camera']
@@ -473,6 +476,12 @@ class Renderer
     style  = fp ? %( style="object-position: #{fp}") : ''
     srcset = widths.map { |w| "#{publit_width(url, w)} #{w}w" }.join(",\n                    ")
     { src: publit_width(url, 1050), srcset: srcset, style: style }
+  end
+
+  def photo_dimensions(photo)
+    return '' unless photo.image_width&.positive? && photo.image_height&.positive?
+
+    %( width="#{photo.image_width}" height="#{photo.image_height}")
   end
 
   def publit_width(url, w) = url.sub(%r{(publit\.io/file/)}, "\\1w_#{w}/")

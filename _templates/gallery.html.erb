@@ -40,7 +40,7 @@
           <article class="gallery-card">
 <%- if cover_photo&.image_url -%>
             <a href="<%= root %>gallery/highlights.html" class="gallery-card__cover" aria-label="View Highlights gallery">
-              <img src="<%= publit_width(cover_photo.image_url, 700) %>" alt="Highlights" loading="lazy">
+              <img src="<%= publit_width(cover_photo.image_url, 700) %>" alt="Highlights"<%= renderer.photo_dimensions(cover_photo) %> loading="lazy">
               <span class="gallery-card__count text-label text-label--sm"><%= highlights.length %> photos</span>
             </a>
 <%- end -%>
@@ -60,7 +60,7 @@
         <div class="gallery-cards grid">
           <article class="gallery-card gallery-card--external">
             <a href="https://flic.kr/s/aHsjCwhvKs" target="_blank" rel="noopener" class="gallery-card__cover">
-              <img src="https://media.publit.io/file/Temple-Lanterns.jpeg" alt="Kyoto 2012" loading="lazy">
+              <img src="https://media.publit.io/file/Temple-Lanterns.jpeg" alt="Kyoto 2012" width="1400" height="934" loading="lazy">
               <span class="gallery-card__service text-label text-label--sm">Flickr</span>
             </a>
             <div class="gallery-card__info stack">

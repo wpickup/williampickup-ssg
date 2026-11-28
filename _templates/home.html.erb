@@ -6,6 +6,12 @@
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
   sections      = now_data['sections'] || {}
+  hero_image    = hero_photo&.image_url
+  if hero_image&.include?('publit.io/file/') && hero_photo.image_width&.positive?
+    smaller_sources = [400, 800, 1050].select { |width| width < hero_photo.image_width }
+      .map { |width| "#{publit_width(hero_image, width)} #{width}w" }
+    hero_srcset = (smaller_sources << "#{hero_image} #{hero_photo.image_width}w").join(', ')
+  end
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -58,7 +64,12 @@
       <section class="home-hero">
         <figure class="gallery-item gallery-item--wide">
           <a href="<%= root %>photos/<%= hero_photo.slug %>.html" class="image-wrap">
-            <img src="<%= hero_photo.image_url %>" alt="<%= h(hero_photo.image_alt.to_s) %>" loading="lazy">
+            <img src="<%= h(hero_image) %>"
+<%- if hero_srcset -%>
+                 srcset="<%= h(hero_srcset) %>" sizes="100vw"
+<%- end -%>
+                 alt="<%= h(hero_photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(hero_photo) %>
+                 loading="eager" fetchpriority="high">
           </a>
 <%- if hero_photo.caption -%>
           <figcaption class="text-label"><%= h(hero_photo.caption) %></figcaption>

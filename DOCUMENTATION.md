@@ -797,6 +797,8 @@ title: "Photo Title"
 slug: photo-slug
 date: 2026-06-01
 image_url: https://media.publit.io/file/photo.jpg
+image_width: 1400      # optional original dimensions in pixels
+image_height: 933
 image_alt: "Description of the image"
 image_size: wide       # wide, full, or portrait (default: standard) — applied on gallery/highlights.html
 focal_point: "50% 40%"
@@ -808,7 +810,7 @@ featured: false        # the first featured photo becomes the home page hero ima
 tags: [travel, coast]
 ```
 
-Each photo gets its own page at `/photos/slug.html`. All photos appear on `/gallery.html`. Unlike posts, photos have no draft state. A photo's `series` has nothing to do with post [series](#series); the only value the builder uses is `highlights`.
+Set both dimensions to let the browser reserve the correct space while the photo loads. Each photo gets its own page at `/photos/slug.html`. All photos appear on `/gallery.html`. Unlike posts, photos have no draft state. A photo's `series` has nothing to do with post [series](#series); the only value the builder uses is `highlights`.
 
 ---
 

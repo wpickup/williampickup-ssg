@@ -50,11 +50,11 @@
             src="<%= img[:src] %>"
             srcset="<%= img[:srcset] %>"
             sizes="(max-width: 860px) 100vw, 860px"
-            alt="<%= h(photo.image_alt.to_s) %>"
+            alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(photo) %>
             loading="eager"
             fetchpriority="high"<%= img[:style] %>>
 <%- elsif photo.image_url -%>
-          <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt.to_s) %>" loading="eager" fetchpriority="high">
+          <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(photo) %> loading="eager" fetchpriority="high">
 <%- end -%>
 <%- if photo.image_alt -%>
           <figcaption><%= h(photo.image_alt) %></figcaption>

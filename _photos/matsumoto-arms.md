@@ -2,6 +2,8 @@
 title: Frog sets the style
 slug: matsumoto-arms
 image_url: https://media.publit.io/file/Matsumoto-Arms.jpeg
+image_width: 1400
+image_height: 2131
 image_alt: Two people walking with arms folded matching the toad statue ahead of them
 image_size: tall
 caption: A tranquil freshwater pool at Tidal River, reflecting the surrounding landscape
