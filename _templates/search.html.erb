@@ -25,6 +25,8 @@
       </header>
 
       <div class="container search-page">
+        <p id="search-fallback">Search is unavailable. <a href="<%= root %>archive.html">Browse the archive</a>.</p>
+        <label for="site-search-input" id="search-label" hidden>Search the site</label>
         <div id="search"></div>
       </div>
 
@@ -35,7 +37,19 @@
   <script src="<%= root %>pagefind/pagefind-ui.js" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      new PagefindUI({ element: '#search', showSubResults: false });
+      if (typeof PagefindUI !== 'function') return;
+
+      const search = document.getElementById('search');
+      try {
+        new PagefindUI({ element: '#search', showSubResults: false });
+        const input = search.querySelector('input');
+        if (!input) return;
+        input.id = 'site-search-input';
+        document.getElementById('search-label').hidden = false;
+        document.getElementById('search-fallback').hidden = true;
+      } catch {
+        search.replaceChildren();
+      }
     });
   </script>
 </body>

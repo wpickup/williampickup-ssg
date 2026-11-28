@@ -47,3 +47,12 @@
 
 .back-link::before { content: '\2190'; }
 .back-link:hover { color: var(--accent); gap: 0.65rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

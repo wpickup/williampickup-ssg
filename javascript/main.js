@@ -10,7 +10,8 @@
      Applies data-theme to <html>. Sun icon = dark mode, moon = light.
   ──────────────────────────────────────────────────────────────────── */
   (function initTheme() {
-    const stored = localStorage.getItem('theme');
+    let stored;
+    try { stored = localStorage.getItem('theme'); } catch {}
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const theme = stored || (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
@@ -22,7 +23,7 @@
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
     });
   }
 
@@ -72,20 +73,31 @@
   /* ── Mobile nav toggle ── */
   const toggle = document.querySelector('.nav-toggle');
   const nav    = document.querySelector('.main-nav');
-  if (toggle && nav) {
+  if (header && toggle && nav) {
+    const mobile = window.matchMedia('(max-width: 640px)');
+    const setMenuOpen = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    };
+
     toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      nav.classList.toggle('open', !expanded);
-      document.body.style.overflow = expanded ? '' : 'hidden';
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setMenuOpen(open);
+      if (open) nav.querySelector('a')?.focus();
     });
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenuOpen(false);
+      toggle.focus();
     });
+    header.addEventListener('focusout', event => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    mobile.addEventListener('change', () => setMenuOpen(false));
+    header.classList.add('nav-enhanced');
   }
 
   /* ── Mark current page nav link ── */
@@ -151,88 +163,65 @@
     revealItems.forEach(el => io.observe(el));
   }
 
-  /* ── Tag filter via URL hash ── */
-  const blogList = document.querySelector('.blog-list');
-
-  function parseTags(str) {
-    return (str || '').split(/[;\n]/).map(t => t.trim()).filter(Boolean);
-  }
-
-  function getListItems() {
-    return Array.from(document.querySelectorAll('.blog-list .post-card'));
-  }
-
-  function applyTagFilter(tag) {
-    let count = 0;
-    getListItems().forEach(el => {
-      const match = parseTags(el.dataset.tags).includes(tag);
-      el.hidden = !match;
-      if (match) count++;
-    });
-    const notice  = document.getElementById('tagFilterNotice');
-    const label   = document.getElementById('tagFilterLabel');
-    const countEl = document.getElementById('tagFilterCount');
-    if (notice && label) {
-      label.textContent = tag;
-      if (countEl) countEl.textContent = count === 1 ? '1 post' : count + ' posts';
-      notice.hidden = false;
-    }
-  }
-
-  function clearTagFilter() {
-    getListItems().forEach(el => { el.hidden = false; });
+  /* ── Writing filters ── */
+  const filterBtns = [...document.querySelectorAll('.blog-filters .filter-btn')];
+  if (filterBtns.length) {
+    const items = [...document.querySelectorAll('.blog-list .post-card')];
+    const status = document.getElementById('post-filter-status');
     const notice = document.getElementById('tagFilterNotice');
-    if (notice) notice.hidden = true;
-    history.replaceState(null, '', location.pathname);
-  }
-  window.clearTagFilter = clearTagFilter;
 
-  if (blogList && location.hash) {
-    applyTagFilter(decodeURIComponent(location.hash.slice(1)));
-  }
+    function applyFilter(button, tag) {
+      filterBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
+      let count = 0;
+      items.forEach(item => {
+        const values = tag
+          ? (item.dataset.tags || '').split(/[;\n]/).map(value => value.trim())
+          : (item.dataset.category || '').split(';');
+        item.hidden = tag ? !values.includes(tag)
+          : button.dataset.filter !== 'all' && !values.includes(button.dataset.filter);
+        if (!item.hidden) count++;
+      });
 
-  /* ── Blog / portfolio filter buttons ── */
-  const filterBtns = document.querySelectorAll('.blog-filters .filter-btn');
-  const filterable = document.querySelectorAll('.blog-list [data-category]');
-  if (filterBtns.length && filterable.length) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        clearTagFilter();
-        const filter = btn.dataset.filter;
-        filterable.forEach(item => {
-          const categories = item.dataset.category.split(';');
-          const show = filter === 'all' || categories.includes(filter);
-          item.hidden = !show;
-        });
+      const result = count === 1 ? '1 post' : count + ' posts';
+      notice.hidden = !tag;
+      if (tag) {
+        document.getElementById('tagFilterLabel').textContent = tag;
+        document.getElementById('tagFilterCount').textContent = result;
+      }
+      status.textContent = tag ? result + ' tagged ' + tag : result + ' shown';
+    }
+
+    filterBtns.forEach(button => {
+      button.addEventListener('click', () => {
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        applyFilter(button);
       });
     });
-  }
 
-  /* ── Writing page theme links ── */
-  const filterLinks = document.querySelectorAll('[data-filter-link]');
-  if (filterLinks.length && filterBtns.length) {
-    filterLinks.forEach(link => {
-      link.addEventListener('click', (event) => {
+    document.querySelector('.tag-filter-clear').addEventListener('click', () => {
+      filterBtns[0].click();
+      filterBtns[0].focus();
+    });
+
+    document.querySelectorAll('[data-filter-link]').forEach(link => {
+      link.addEventListener('click', event => {
+        const button = filterBtns.find(btn => btn.dataset.filter === link.dataset.filterLink);
+        if (!button) return;
         event.preventDefault();
-  
-        const targetFilter = link.dataset.filterLink;
-        const targetBtn = Array.from(filterBtns).find(
-          btn => btn.dataset.filter === targetFilter
-        );
-  
-        if (targetBtn) {
-          targetBtn.click();
-          const filtersNav = document.querySelector('.blog-filters');
-          if (filtersNav) {
-            filtersNav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        }
+        button.click();
+        button.focus();
       });
     });
-  }
 
+    function applyHashFilter() {
+      let tag = location.hash.slice(1);
+      try { tag = decodeURIComponent(tag); } catch {}
+      applyFilter(tag ? null : filterBtns[0], tag);
+    }
+
+    window.addEventListener('hashchange', applyHashFilter);
+    if (location.hash) applyHashFilter();
+  }
 
   /* ── Webmentions ───────────────────────────────────────────────────
      Fetches from webmention.io and renders replies, likes, and

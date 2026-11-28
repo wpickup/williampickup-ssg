@@ -26,23 +26,26 @@
     }
   });
 
+  const status = document.getElementById('blogroll-filter-status');
+
   // Filter on click
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === btn)));
+      let count = 0;
       items.forEach(item => {
         item.hidden = filter !== 'all' && item.dataset.category !== filter;
+        if (!item.hidden) count++;
       });
-      document.getElementById('blogroll')?.focus();
+      status.textContent = count === 1 ? '1 site shown' : count + ' sites shown';
     });
   });
 
   // Sync filter from URL hash on load (e.g. blogroll.html#craft)
   const hash = location.hash.slice(1);
   if (hash) {
-    const matchBtn = buttons.find(b => b.dataset.filter === hash);
+    const matchBtn = buttons.find(b => !b.hidden && b.dataset.filter === hash);
     if (matchBtn) matchBtn.click();
   }
 

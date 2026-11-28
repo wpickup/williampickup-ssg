@@ -60,17 +60,18 @@
       </section>
 
       <nav class="blog-filters container" aria-label="Filter posts by category">
-        <button class="filter-btn text-label active" data-filter="all">All</button>
-        <button class="filter-btn text-label" data-filter="simple-living">Simple Living</button>
-        <button class="filter-btn text-label" data-filter="books-ideas">Books &amp; Ideas</button>
-        <button class="filter-btn text-label" data-filter="learning-making">Learning &amp; Making</button>
-        <button class="filter-btn text-label" data-filter="places-experiences">Places</button>
-        <button class="filter-btn text-label" data-filter="health-wellbeing">Wellbeing</button>
+        <button class="filter-btn text-label" aria-pressed="true" data-filter="all">All</button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="simple-living">Simple Living</button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="books-ideas">Books &amp; Ideas</button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="learning-making">Learning &amp; Making</button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="places-experiences">Places</button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="health-wellbeing">Wellbeing</button>
       </nav>
+      <p class="visually-hidden" id="post-filter-status" role="status"></p>
 
       <p class="tag-filter-notice container" id="tagFilterNotice" hidden>
         Tagged: <strong id="tagFilterLabel"></strong> &mdash; <span id="tagFilterCount"></span>
-        <button class="tag-filter-clear" onclick="clearTagFilter()">&#215; clear</button>
+        <button class="tag-filter-clear">&#215; clear</button>
       </p>
 
       <ol class="blog-list grid h-feed" reversed aria-label="Posts">

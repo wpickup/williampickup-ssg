@@ -29,11 +29,12 @@
       </header>
 
       <nav class="blogroll-filters container" aria-label="Filter by category">
-        <button class="filter-btn text-label active" data-filter="all">All</button>
+        <button class="filter-btn text-label" aria-pressed="true" data-filter="all">All</button>
 <%- filters.each do |cat| -%>
-        <button class="filter-btn text-label" data-filter="<%= h(cat) %>"><%= h(cat.capitalize) %></button>
+        <button class="filter-btn text-label" aria-pressed="false" data-filter="<%= h(cat) %>"><%= h(cat.capitalize) %></button>
 <%- end -%>
       </nav>
+      <p class="visually-hidden" id="blogroll-filter-status" role="status"></p>
 
       <ul class="blogroll-grid grid container" id="blogroll">
 <%- entries.each do |entry| -%>

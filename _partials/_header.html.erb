@@ -4,7 +4,7 @@
       <a href="<%= root %>index.html" class="site-title">William Pickup</a>
 <%- nav = defined?(current) ? current : nil
     header_items = renderer.nav_data['header'] || [] -%>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
         <ul>
 <%- header_items.each do |item| -%>
           <li><a class="text-label text-label--lg" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if nav && nav == item['current'] %>><%= item['label'] %></a></li>
@@ -27,7 +27,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
         <span></span>
         <span></span>
       </button>

@@ -23,6 +23,6 @@
 }
 
 .filter-btn:hover,
-.filter-btn.active { color: var(--ink); }
-.filter-btn.active::after,
+.filter-btn[aria-pressed="true"] { color: var(--ink); }
+.filter-btn[aria-pressed="true"]::after,
 .filter-btn:hover::after { width: 100%; }

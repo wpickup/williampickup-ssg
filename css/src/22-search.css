@@ -5,6 +5,11 @@
   padding-bottom: 4rem;
 }
 
+#search-label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
 /* Pagefind UI — override default theme to match site palette */
 #search {
   --pagefind-ui-scale:              0.9;
