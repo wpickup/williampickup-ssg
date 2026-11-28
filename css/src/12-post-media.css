@@ -2,6 +2,12 @@
 .post-body figure { margin: 2.5em 0; }
 .post-body figure img { width: 100%; height: auto; object-fit: cover; }
 
+/* Keep legacy map embeds inside the reading column at narrow widths. */
+.post-body .map-embed {
+  max-width: 100%;
+  border: 0;
+}
+
 /* Figure size variants */
 .post-body figure.figure--wide {
   margin-left: clamp(-1rem, -3vw, -2.25rem);

@@ -33,7 +33,7 @@
       <div class="gallery-grid container">
 <%- photos.each do |photo| -%>
         <figure class="gallery-item<%= " gallery-item--#{photo.image_size}" if photo.image_size && photo.image_size != 'standard' %>">
-          <a href="<%= root %>photos/<%= photo.slug %>.html" class="image-wrap">
+          <a href="<%= root %>photos/<%= photo.slug %>.html" class="image-wrap"<%- if photo.image_alt.to_s.strip.empty? -%> aria-label="<%= h(photo.title) %>"<%- end -%>>
 <%- if photo.image_url&.include?('publit.io') -%>
             <img
               src="<%= publit_width(photo.image_url, 700) %>"

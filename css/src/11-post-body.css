@@ -46,6 +46,7 @@
 .post-body em { font-style: italic; }
 
 .post-body a {
+  overflow-wrap: anywhere;
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
