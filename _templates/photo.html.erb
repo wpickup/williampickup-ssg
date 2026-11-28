@@ -8,7 +8,9 @@
   og_image      = photo.image_url
   date_iso      = photo.date_iso
   is_publit     = photo.image_url.to_s.include?('publit.io')
-  img           = is_publit ? publit_srcset(photo.image_url, photo.focal_point) : nil
+  local_sources = renderer.photo_sources(photo, root)
+  img           = local_sources || (is_publit ? publit_srcset(photo.image_url, photo.focal_point) : nil)
+  sizes         = local_sources ? 'calc(min(100vw, 1360px) - 2 * clamp(1.25rem, 4vw, 3rem))' : '(max-width: 860px) 100vw, 860px'
   back_series   = photo.series ? photo.series : nil
   back_label    = back_series == 'highlights' ? 'highlights' : 'Gallery'
   back_url      = back_series == 'highlights' ? "#{root}gallery/highlights.html" : "#{root}gallery.html"
@@ -47,9 +49,9 @@
         <figure class="gallery-image-page__figure">
 <%- if img -%>
           <img
-            src="<%= img[:src] %>"
-            srcset="<%= img[:srcset] %>"
-            sizes="(max-width: 860px) 100vw, 860px"
+            src="<%= h(img[:src]) %>"
+            srcset="<%= h(img[:srcset]) %>"
+            sizes="<%= sizes %>"
             alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(photo) %>
             loading="eager"
             fetchpriority="high"<%= img[:style] %>>

@@ -247,7 +247,7 @@ class Photo
   include Dateable
   
   attr_reader :slug, :title, :date, :image_url, :image_alt, :image_size,
-              :image_width, :image_height,
+              :image_width, :image_height, :image_sources,
               :focal_point, :location, :camera, :caption, :series,
               :featured, :tags, :content_html, :path
 
@@ -263,6 +263,7 @@ class Photo
     @image_size   = fm['image_size'] || 'standard'
     @image_width  = Integer(fm['image_width'], exception: false)
     @image_height = Integer(fm['image_height'], exception: false)
+    @image_sources = fm['image_sources'].is_a?(Hash) ? fm['image_sources'] : {}
     @focal_point  = fm['focal_point']
     @location     = fm['location']
     @camera       = fm['camera']
@@ -476,6 +477,17 @@ class Renderer
     style  = fp ? %( style="object-position: #{fp}") : ''
     srcset = widths.map { |w| "#{publit_width(url, w)} #{w}w" }.join(",\n                    ")
     { src: publit_width(url, 1050), srcset: srcset, style: style }
+  end
+
+  def photo_sources(photo, root)
+    return if photo.nil? || photo.image_sources.empty?
+
+    candidates = photo.image_sources.sort.map { |width, path| ["#{root}#{path}", width] }
+    {
+      src: candidates.last.first,
+      srcset: candidates.map { |url, width| "#{url} #{width}w" }.join(', '),
+      style: photo.focal_point && %( style="object-position: #{h(photo.focal_point)}"),
+    }
   end
 
   def photo_dimensions(photo)

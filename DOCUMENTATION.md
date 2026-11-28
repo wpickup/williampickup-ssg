@@ -812,6 +812,16 @@ tags: [travel, coast]
 
 Set both dimensions to let the browser reserve the correct space while the photo loads. Each photo gets its own page at `/photos/slug.html`. All photos appear on `/gallery.html`. Unlike posts, photos have no draft state. A photo's `series` has nothing to do with post [series](#series); the only value the builder uses is `highlights`.
 
+An optional `image_sources` map lists actual pixel widths and site-relative files under `assets/`. The homepage, photo detail page, and Highlights grid share these candidates. Export the smaller candidates from the profiled original, converting to Display P3 and retaining the ICC profile. Use the original as the largest entry to preserve the full-size rendering. Photos without this map use the existing image delivery for each page.
+
+```yaml
+image_sources:
+  400: assets/hero/photo-400.jpg
+  800: assets/hero/photo-800.jpg
+  1200: assets/hero/photo-1200.jpg
+  1400: assets/hero/photo-original.jpg
+```
+
 ---
 
 ## Books
