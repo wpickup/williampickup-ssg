@@ -35,3 +35,15 @@
   font-size: 0.82em;
   letter-spacing: 0.02em;
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  transition: color 0.2s, gap 0.2s;
+}
+
+.back-link::before { content: '\2190'; }
+.back-link:hover { color: var(--accent); gap: 0.65rem; }

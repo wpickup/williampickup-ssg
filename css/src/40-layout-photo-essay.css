@@ -1,9 +1,4 @@
 /* ── layout--photo-essay ───────────────── */
-.layout--photo-essay {
-  --photo-essay-text: 42rem;
-  --photo-essay-wide: minmax(0, 1fr);
-}
-
 .layout--photo-essay .post-header__title {
   font-size: clamp(2.25rem, 4.6vw, 4.2rem);
   line-height: 1.08;

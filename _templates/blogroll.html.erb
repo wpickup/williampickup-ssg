@@ -35,7 +35,7 @@
 <%- end -%>
       </nav>
 
-      <ul class="blogroll-grid container" id="blogroll">
+      <ul class="blogroll-grid grid container" id="blogroll">
 <%- entries.each do |entry| -%>
         <li class="blogroll-item" data-category="<%= h(entry['category'].to_s) %>" data-feed="<%= h(entry['feed'].to_s) %>">
           <span class="blogroll-item__cat"><%= h(entry['category'].to_s) %></span>

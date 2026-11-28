@@ -16,17 +16,7 @@
   gap: 0.5rem;
 }
 
-.post-back {
-  font-weight: 400;
-  color: var(--ink-mid);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: color 0.2s, gap 0.2s;
-  white-space: nowrap;
-}
-.post-back::before { content: '\2190'; }
-.post-back:hover { color: var(--accent); gap: 0.65rem; }
+.post-back { white-space: nowrap; }
 
 /* Prev / next navigation
    Shares --post-max-w and --post-gutter with .post-page */

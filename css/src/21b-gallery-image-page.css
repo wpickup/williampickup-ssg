@@ -33,17 +33,7 @@
   margin-top: 0.5rem;
 }
 
-.gallery-image-page__back {
-  font-weight: 400;
-  color: var(--ink-mid);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: color 0.2s, gap 0.2s;
-  margin-top: 0.5rem;
-}
-.gallery-image-page__back::before { content: '\2190'; }
-.gallery-image-page__back:hover { color: var(--accent); gap: 0.65rem; }
+.gallery-image-page__back { margin-top: 0.5rem; }
 
 /* EXIF DATA BLOCK */
 .gallery-image-page__exif {

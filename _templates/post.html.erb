@@ -102,7 +102,7 @@
 <%- unless post.tags.empty? -%>
           <nav class="post-tags" aria-label="Post tags"><%= post.tags.map { |t| %(<a href="#{root}blog.html##{t}">#{h(t)}</a>) }.join('') %></nav>
 <%- end -%>
-          <a href="<%= root %>blog.html" class="post-back text-label">All writing</a>
+          <a href="<%= root %>blog.html" class="post-back back-link text-label">All writing</a>
         </footer>
 
         <section class="webmentions" id="webmentions" hidden

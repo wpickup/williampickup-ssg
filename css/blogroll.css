@@ -23,9 +23,8 @@
 
 /* ── Grid ────────────────────────────────────────────────────────────────── */
 .blogroll-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1px;
+  --grid-min: 260px;
+  --grid-gap: 1px;
   padding-top: clamp(2rem, 4vw, 3rem);
   padding-bottom: calc(var(--gap) * 5);
   list-style: none;
@@ -199,9 +198,5 @@
 @media (max-width: 560px) {
   .blogroll-filters {
     gap: 0.3rem 0.5rem;
-  }
-
-  .blogroll-grid {
-    gap: 1px;
   }
 }
