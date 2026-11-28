@@ -8,5 +8,11 @@ image_height: 2100
 image_size: tall
 camera: SONY DSC-RX100
 series: highlights
+image_sources:
+  240: assets/photos/cermonial-rope/240.jpg
+  400: assets/photos/cermonial-rope/400.jpg
+  800: assets/photos/cermonial-rope/800.jpg
+  1200: assets/photos/cermonial-rope/1200.jpg
+  1400: assets/photos/cermonial-rope/original.jpg
 ---
 
