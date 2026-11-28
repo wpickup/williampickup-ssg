@@ -819,7 +819,7 @@ OUT_DIR = ENV['SSG_OUT_DIR'] || File.join(__dir__, '_out')
 
 `ENV` is Ruby's representation of the process environment — it behaves like a hash where the keys are environment variable names. `ENV['SSG_OUT_DIR']` returns the value of that variable, or `nil` if it is not set. The `||` then falls back to the default `_out` path. This is the standard Ruby pattern for environment-configurable defaults. Here it lets the Nova tasks write to a local web server folder while CI, which doesn't set the variable, writes to `_out/`.
 
-Because `build()` starts with `FileUtils.rm_rf(OUT_DIR)`, whatever folder `SSG_OUT_DIR` names is deleted in full on every build. It must be a folder used only for build output.
+`prepare_output_directory` resolves and checks the target before replacing it. The target must be new, empty, or a recognised output directory from an earlier build. The builder refuses direct symlinks, source directories, and their ancestors.
 
 ---
 
@@ -841,7 +841,7 @@ Some tools run outside Bundler and aren't in the Gemfile:
 - **Pagefind** is run through `npx`, which needs Node.
 - **`watch.sh`** needs `fswatch`.
 
-Ruby versions: `.ruby-version` pins 4.0.6 for local development, and CI uses Ruby 3.3.
+Local development and CI read the Ruby pin from `.ruby-version`.
 
 ---
 
@@ -1034,7 +1034,7 @@ export SSG_OUT_DIR="$OUT_DIR"
 
 ### build.sh and build-drafts.sh
 
-`build.sh` calls `ruby build.rb "$@"`, passing through any arguments from Nova's task configuration. `build-drafts.sh` calls `ruby build.rb --drafts`, explicitly. The `set -e` at the top of each script causes the script to exit immediately if any command fails — Nova displays a failure indicator in its UI when a task script exits non-zero.
+`build.sh` calls `deploy.sh "$@"`, passing through any arguments from Nova's task configuration. `build-drafts.sh` calls `deploy.sh --drafts`. Both build and index the preview. The `set -e` at the top of each script causes the script to exit immediately if any command fails — Nova displays a failure indicator in its UI when a task script exits non-zero.
 
 ### watch.sh
 
@@ -1058,7 +1058,7 @@ fswatch -o \
   "$PROJECT_DIR/fonts" \
   "$PROJECT_DIR/assets" \
   | while read -r count; do
-      ruby build.rb --drafts && echo "  ✓ Done" || echo "  ✗ Build failed"
+      "$PROJECT_DIR/deploy.sh" --drafts && echo "  ✓ Done" || echo "  ✗ Build failed"
     done
 ```
 
@@ -1161,28 +1161,28 @@ fi
 
 `publish-draft.sh` works like `promote-note.sh`: it lists `_drafts/*.md` in a `choose from list` dialog, refuses to overwrite a file already in `_posts/`, and moves the chosen file with `git mv` if Git tracks it, otherwise with `mv`. Posts need no front matter changes when published, so it doesn't add any fields. `_drafts/` is gitignored, so in practice the plain `mv` branch is the one that runs.
 
-`pagefind.sh` (the **Build and Index** task) runs a production `ruby build.rb` and then `npx --yes pagefind --site "$OUT_DIR"` from the project root. Indexing options aren't passed on the command line; Pagefind reads them from `pagefind.yml` in its working directory, so the Nova task, `deploy.sh` and CI all build the same index.
+`pagefind.sh` (the **Build and Index** task) calls `deploy.sh` from the project root. Indexing options aren't passed on the command line; Pagefind reads them from `pagefind.yml` in its working directory, so the Nova task, `deploy.sh` and CI all build the same index.
 
 `taxonomy-cheatsheet.sh` runs `ruby taxonomy.rb` and opens the resulting `taxonomy.md` in Nova. `authoring-guide.sh` just opens `DOCUMENTATION.md`.
 
 ### deploy.sh
 
-`deploy.sh` lives at the project root, not in `.nova/Scripts/`, and no Nova task runs it. The site used to deploy by rsyncing a local build to the Vultr box, so this script once ran the whole pipeline: build, index, rsync, send webmentions, and then check the live Content-Security-Policy header for `wasm-unsafe-eval`, which Pagefind's WebAssembly search needs. An intermediate version triggered the GitHub Actions workflow with `gh workflow run` and watched the run.
+`deploy.sh` lives at the project root and is shared by the Nova preview tasks and GitHub Actions. The site used to deploy by rsyncing a local build to the Vultr box, so this script once ran the whole pipeline: build, index, rsync, send webmentions, and then check the live Content-Security-Policy header for `wasm-unsafe-eval`, which Pagefind's WebAssembly search needs. An intermediate version triggered the GitHub Actions workflow with `gh workflow run` and watched the run.
 
-Now that every push to `main` deploys, the script only builds locally so you can preview first:
+The script builds and indexes a local output directory. GitHub Actions packages and publishes that output after a push to `main`:
 
 ```bash
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-OUT_DIR="${SSG_OUT_DIR:-_out}"
+OUT_DIR="${SSG_OUT_DIR-_out}"
 
-ruby build.rb "$@"
-npx --yes pagefind --site "$OUT_DIR"
+bundle exec ruby build.rb "$@"
+npx --yes pagefind@1.6.0 --site "$OUT_DIR"
 ```
 
-`cd "$(dirname "$0")"` moves to the script's own directory (the project root) first, so Pagefind finds `pagefind.yml` wherever the script is run from. `"$@"` passes the script's arguments through, so `./deploy.sh --drafts` builds with drafts. `set -euo pipefail` stops on the first failing command (`-e`), treats unset variables as errors (`-u`), and makes a pipeline fail if any stage fails (`pipefail`). `${SSG_OUT_DIR:-_out}` uses the same default as `build.rb`, so Pagefind indexes the folder the build just wrote.
+`cd "$(dirname "$0")"` moves to the script's own directory (the project root) first, so Pagefind finds `pagefind.yml` wherever the script is run from. `"$@"` passes the script's arguments through, so `./deploy.sh --drafts` builds with drafts. `set -euo pipefail` stops on the first failing command (`-e`), treats unset variables as errors (`-u`), and makes a pipeline fail if any stage fails (`pipefail`). `${SSG_OUT_DIR-_out}` uses the same default as `build.rb`, so Pagefind indexes the folder the build just wrote.
 
 The CSP check no longer applies. GitHub Pages doesn't allow custom response headers the way the old Vultr `relayd` config did, so there's no server-side CSP for a build to break. Pagefind's search works on GitHub Pages without it.
 
@@ -1220,31 +1220,22 @@ permissions:
 - uses: actions/checkout@v4
 - uses: ruby/setup-ruby@v1
   with:
-    ruby-version: '3.3'
     bundler-cache: true
 ```
 
 `bundler-cache: true` caches the installed gems between workflow runs using GitHub's action cache. On subsequent runs, the gems are restored from cache rather than downloaded and compiled, making the step near-instant.
 
-**Build:**
-
-```yaml
-- name: Build site
-  run: bundle exec ruby build.rb
-```
-
-`bundle exec` runs the command within the Bundler context — it ensures the exact gem versions specified in `Gemfile.lock` are used, not whatever happens to be installed globally on the runner. This is the primary guarantee of build reproducibility between local and CI environments.
-
-**Pagefind index:**
+**Build and index:**
 
 ```yaml
 - uses: actions/setup-node@v4
   with:
     node-version: '20'
-- run: npx --yes pagefind --site _out
+- name: Build site and search index
+  run: ./deploy.sh
 ```
 
-Node is required solely to run Pagefind via `npx`. The `--yes` flag suppresses the prompt npx shows when downloading a package for the first time. Steps run from the repository root, so Pagefind reads `pagefind.yml` automatically. The index is generated inside `_out/pagefind/`, which becomes part of the Pages artifact uploaded a few steps later.
+`bundle exec` uses the gem versions from `Gemfile.lock`. Node runs the pinned Pagefind version through `npx`. Pagefind reads `pagefind.yml` from the repository root and writes the index to `_out/pagefind/`, which is included in the Pages artifact.
 
 **Custom domain, then publish steps:**
 

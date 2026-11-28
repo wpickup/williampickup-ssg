@@ -12,14 +12,14 @@ set -euo pipefail
 # Pagefind reads its settings from pagefind.yml in the working directory.
 cd "$(dirname "$0")"
 
-OUT_DIR="${SSG_OUT_DIR:-_out}"
+OUT_DIR="${SSG_OUT_DIR-_out}"
 
 echo "==> Building site..."
-ruby build.rb "$@"
+bundle exec ruby build.rb "$@"
 
 echo ""
 echo "==> Indexing with Pagefind..."
-npx --yes pagefind --site "$OUT_DIR"
+npx --yes pagefind@1.6.0 --site "$OUT_DIR"
 
 echo ""
 echo "==> Done. Built to $OUT_DIR."

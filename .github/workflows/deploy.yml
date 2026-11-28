@@ -27,20 +27,15 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
           bundler-cache: true
-
-      - name: Build site
-        run: bundle exec ruby build.rb
 
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # Indexing options come from pagefind.yml in the repo root.
-      - name: Build search index
-        run: npx --yes pagefind --site _out
+      - name: Build site and search index
+        run: ./deploy.sh
 
       - name: Add custom domain file
         run: echo "williampickup.org" > _out/CNAME

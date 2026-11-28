@@ -960,7 +960,7 @@ footer_secondary:
 
 ```bash
 cd ~/dev/williampickup-ssg
-ruby build.rb
+./deploy.sh
 ```
 
 Output goes to `_out/` inside the repo by default. The script prints every file it generates and a summary at the end.
@@ -970,22 +970,18 @@ Output goes to `_out/` inside the repo by default. The script prints every file 
 To preview the site through a real local server instead of just generating files, set `SSG_OUT_DIR` to redirect the build there instead of `_out/`:
 
 ```bash
-SSG_OUT_DIR=~/Sites/williampickup.org/_site ruby build.rb
+SSG_OUT_DIR=~/Sites/williampickup.org/_site ./deploy.sh
 ```
 
 CI (the GitHub Actions deploy workflow) never sets this — it always uses the default `_out/`. `deploy.sh` and the Nova build tasks both respect `SSG_OUT_DIR` the same way `build.rb` does.
 
-**Important:** `build.rb` deletes and recreates whatever `OUT_DIR` resolves to on every build. Point it at a dedicated subfolder (like `_site` above), never at a folder that holds anything else you care about — e.g. don't point it directly at `~/Sites/williampickup.org` itself if that folder also holds a `.claude/` config or similar, since it will get wiped on the next build.
+The builder replaces the output directory on every run. Use a dedicated directory. It accepts a new or empty directory or a recognised previous build, and rejects symlinks, source directories, and their ancestors.
 
 ### Search index (Pagefind)
 
-`build.rb` does not build the Pagefind search index — the CSS theming for the search UI (`#search`, `.pagefind-ui__*` in `css/src/22-search.css`, and `_templates/search.html.erb`) is wired up, but indexing is a separate step, run from the project root (so Pagefind picks up `pagefind.yml`):
+`./deploy.sh`, the Nova build and watch tasks, and GitHub Actions run the same build and indexing commands. The shared script pins Pagefind to 1.6.0 and runs from the project root so Pagefind reads `pagefind.yml`.
 
-```bash
-npx --yes pagefind --site _out
-```
-
-`deploy.sh` already runs this for you — manual indexing is only needed if you build without it.
+Use `bundle exec ruby build.rb` for HTML-only builds. This recreates the output directory, so Search shows its Archive fallback until you rebuild with `./deploy.sh`.
 
 ---
 
@@ -1044,8 +1040,8 @@ There's no Nova task for this anymore — it's what plain `git push` does by
 default now, so a dedicated button didn't add anything. For the
 `workflow_dispatch` case above, just run the `gh` command directly.
 
-In CI the site is built with `bundle exec ruby build.rb` on Ruby 3.3, then
-indexed with `npx --yes pagefind --site _out`. A `CNAME` file for
+CI reads the Ruby version from `.ruby-version` and runs `./deploy.sh` to
+build and index the site. A `CNAME` file for
 `williampickup.org` is written into `_out/` on every run, so the custom
 domain doesn't depend on a file in the repo.
 
@@ -1116,7 +1112,7 @@ Generated automatically on every build — no separate maintenance step, always 
 
 ## Search
 
-Client-side search via [Pagefind](https://pagefind.app), on `/search.html`. The index is built separately from the main site build — see [Search index (Pagefind)](#search-index-pagefind) above. Without an index (e.g. after a plain `ruby build.rb`), the search page loads but finds nothing.
+Client-side search via [Pagefind](https://pagefind.app), on `/search.html`. The index is built separately from the main site build — see [Search index (Pagefind)](#search-index-pagefind) above. Without an index (e.g. after a plain `ruby build.rb`), the search page displays a link to the Archive.
 
 Indexing options live in `pagefind.yml` in the project root, which Pagefind reads automatically from its working directory. CI, `deploy.sh` and the **Build and Index** Nova task all run from the root, so they all produce the same index. It currently excludes site chrome (`nav`, `footer`, `.site-header`, `.skip-link`, `.breadcrumb`) so navigation words don't match every page. Change indexing behaviour there, not with command-line flags.
 
@@ -1194,8 +1190,8 @@ Each task in `.nova/Tasks/` runs a script in `.nova/Scripts/`. Every script firs
 | Task | Script | What it does |
 |---|---|---|
 | **Authoring Guide** | `authoring-guide.sh` | Opens this file in Nova |
-| **Build** | `build.sh` | `ruby build.rb` |
-| **Build with Drafts** | `build-drafts.sh` | `ruby build.rb --drafts` |
+| **Build** | `build.sh` | Builds and indexes the published site |
+| **Build with Drafts** | `build-drafts.sh` | Builds and indexes a preview with drafts. RSS and Atom contain published posts |
 | **Build and Index** | `pagefind.sh` | Production build, then a Pagefind index (settings from `pagefind.yml`) |
 | **Watch** | `watch.sh` | Builds with `--drafts`, then rebuilds on every change. Needs `fswatch` (`brew install fswatch`) |
 | **New Post** | `new-post.sh` | Asks for a title and writes `_drafts/YYYY-MM-DD-slug.md` with a full front matter scaffold |
@@ -1204,7 +1200,7 @@ Each task in `.nova/Tasks/` runs a script in `.nova/Scripts/`. Every script firs
 | **Promote Note** | `promote-note.sh` | Moves a note to `_posts/` and adds blank post fields — see [Promoting a note to a post](#promoting-a-note-to-a-post) |
 | **Taxonomy Cheatsheet** | `taxonomy-cheatsheet.sh` | Runs `taxonomy.rb` and opens `taxonomy.md` |
 
-**Watch** watches every build input: all the content folders (`_posts`, `_drafts`, `_notes`, `_journeys`, `_pages`, `_photos`, `_books`), `_data`, `_templates`, `_partials`, `build.rb`, and the static folders `css`, `javascript`, `fonts` and `assets`. If you add a new content or static folder to `build.rb`, add it to `watch.sh` too.
+**Watch** watches every build input: all the content folders (`_posts`, `_drafts`, `_notes`, `_journeys`, `_pages`, `_photos`, `_books`), `_data`, `_templates`, `_partials`, `build.rb`, `deploy.sh`, `pagefind.yml`, and the static folders `css`, `javascript`, `fonts` and `assets`. If you add a new content or static folder to `build.rb`, add it to `watch.sh` too.
 
 The note slug written by **New Note** includes the date (`slug: 2026-06-29-title`), so the note's URL does too. The post slug written by **New Post** doesn't.
 

@@ -53,7 +53,7 @@ SRC_DIR       = __dir__
 # Defaults to repo/_out — overridable so local runs can write straight to a
 # real local-server docroot (e.g. ~/Sites/williampickup.org) without CI
 # (which has no such path) needing to know about it.
-OUT_DIR       = ENV['SSG_OUT_DIR'] || File.join(__dir__, '_out')
+OUT_DIR       = File.expand_path(ENV.fetch('SSG_OUT_DIR', File.join(__dir__, '_out')))
 POSTS_DIR     = File.join(__dir__, '_posts')
 DRAFTS_DIR    = File.join(__dir__, '_drafts')
 NOTES_DIR     = File.join(__dir__, '_notes')
@@ -520,7 +520,8 @@ end
 def load_posts
   posts = load_collection(POSTS_DIR, Post) +
           load_collection(DRAFTS_DIR, Post, force_draft: true)
-  visible_entries(posts).sort_by { |post| post.date || Date.new(1970) }.reverse
+  # Break date ties by input order so adding drafts cannot reorder published posts.
+  visible_entries(posts).sort_by.with_index { |post, index| [post.date || Date.new(1970), index] }.reverse
 end
 
 def load_notes
@@ -646,10 +647,55 @@ def bundle_css
   puts "  css/ <- #{CSS_BUNDLES.length} bundles from #{fragments.length} fragments"
 end
 
+OUTPUT_MARKER = '.ssg-output'
+
+def resolved_path(path)
+  return File.realpath(path) if File.exist?(path) || File.symlink?(path)
+
+  File.join(resolved_path(File.dirname(path)), File.basename(path))
+end
+
+def prepare_output_directory
+  abort "Refusing to build into a symlink: #{OUT_DIR}" if File.symlink?(OUT_DIR)
+
+  output = resolved_path(OUT_DIR)
+  source = File.realpath(SRC_DIR)
+  protected_dirs = [
+    POSTS_DIR, DRAFTS_DIR, NOTES_DIR, PHOTOS_DIR, BOOKS_DIR, JOURNEYS_DIR,
+    PAGES_DIR, DATA_DIR, TEMPLATES_DIR, PARTIALS_DIR, *STATIC_DIRS,
+    *%w[.git .github .nova worker tools].map { |dir| File.join(source, dir) },
+  ].map { |dir| resolved_path(dir) }
+
+  if source == output || source.start_with?(File.join(output, '')) ||
+      protected_dirs.any? { |dir| output == dir || output.start_with?(dir + File::SEPARATOR) }
+    abort "Refusing to build into a source directory or ancestor: #{OUT_DIR}"
+  end
+
+  if File.exist?(output)
+    abort "Output path is not a directory: #{OUT_DIR}" unless File.directory?(output)
+    unless Dir.empty?(output)
+      marker = File.join(output, OUTPUT_MARKER)
+      robots = File.join(output, 'robots.txt')
+      # Recognise a generated preview from before the marker was introduced.
+      previous_build = File.file?(robots) &&
+        File.foreach(robots).any? { |line| line.chomp == "Sitemap: #{SITE_URL}/sitemap.xml" } &&
+        File.file?(File.join(output, 'sitemap.xml')) && File.file?(File.join(output, 'index.html'))
+      unless (File.file?(marker) && File.read(marker).chomp == SITE_URL) || previous_build
+        abort "Refusing to clear a directory without an existing site build: #{OUT_DIR}"
+      end
+    end
+    FileUtils.rm_r(output)
+  end
+
+  FileUtils.mkdir_p(output)
+  File.write(File.join(output, OUTPUT_MARKER), SITE_URL + "\n")
+rescue SystemCallError => error
+  abort "Cannot prepare output directory #{OUT_DIR}: #{error.message}"
+end
+
 def build
   puts "Building site → #{OUT_DIR}"
-  FileUtils.rm_rf(OUT_DIR)
-  FileUtils.mkdir_p(OUT_DIR)
+  prepare_output_directory
 
   posts    = load_posts
   notes    = load_notes
@@ -799,7 +845,7 @@ def build
 
   # ── Feeds ──────────────────────────────────────────────────────────────────
   puts "\nfeeds:"
-  feed_posts = posts.first(20)
+  feed_posts = published_posts.first(20)
   write(File.join(OUT_DIR, 'feeds', 'rss.xml'),  r.render('feed_rss',  posts: feed_posts))
   write(File.join(OUT_DIR, 'feeds', 'atom.xml'), r.render('feed_atom', posts: feed_posts))
 

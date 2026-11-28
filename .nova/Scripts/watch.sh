@@ -21,7 +21,7 @@ echo ""
 
 # Initial build
 cd "$PROJECT_DIR"
-ruby build.rb --drafts
+"$PROJECT_DIR/deploy.sh" --drafts
 echo ""
 echo "  ✓ Initial build done — waiting for changes..."
 echo ""
@@ -44,6 +44,8 @@ fswatch -o \
   "$PROJECT_DIR/_templates" \
   "$PROJECT_DIR/_partials" \
   "$PROJECT_DIR/build.rb" \
+  "$PROJECT_DIR/deploy.sh" \
+  "$PROJECT_DIR/pagefind.yml" \
   "$PROJECT_DIR/css" \
   "$PROJECT_DIR/javascript" \
   "$PROJECT_DIR/fonts" \
@@ -51,6 +53,6 @@ fswatch -o \
   | while read -r count; do
       echo "  → Change detected — rebuilding... ($(date '+%H:%M:%S'))"
       cd "$PROJECT_DIR"
-      ruby build.rb --drafts && echo "  ✓ Done" || echo "  ✗ Build failed (see above)"
+      "$PROJECT_DIR/deploy.sh" --drafts && echo "  ✓ Done" || echo "  ✗ Build failed (see above)"
       echo ""
     done
