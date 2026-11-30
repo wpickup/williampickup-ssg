@@ -14,6 +14,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2012-12-21-swedish-spoon-maker-1923-8.jpg
+responsive_image:
+  source: assets/featured/spoon-maker.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 Great video link from The Village Carpenter

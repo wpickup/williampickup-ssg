@@ -14,6 +14,9 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2012-10-14-mike-dodd-video.jpg
+responsive_image:
+  source: assets/featured/mike-dodd-video.jpg
+  widths: [240, 400, 700, 1050, 1400]
 use_featured_image: true
 ---
 

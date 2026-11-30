@@ -13,6 +13,10 @@ tags:
 topics:
 - places-experiences
 image_url: https://media.publit.io/file/8081960563.jpg
+responsive_image:
+  source: assets/featured/hepburn-springs.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

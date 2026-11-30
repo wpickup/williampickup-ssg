@@ -6,7 +6,7 @@
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
   cover_photo   = highlights.first
-  cover_sources = renderer.photo_sources(cover_photo, root)
+  cover_sources = renderer.image_sources(cover_photo, root)
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -39,13 +39,13 @@
         </div>
         <div class="gallery-cards grid">
           <article class="gallery-card">
-<%- if cover_sources || cover_photo&.image_url -%>
-            <a href="<%= root %>gallery/highlights.html" class="gallery-card__cover" aria-label="View Highlights gallery">
-              <img src="<%= h(cover_sources ? cover_sources[:src] : publit_width(cover_photo.image_url, 700)) %>"
 <%- if cover_sources -%>
+            <a href="<%= root %>gallery/highlights.html" class="gallery-card__cover" aria-label="View Highlights gallery">
+              <img src="<%= h(cover_sources[:src]) %>"
+<%- if cover_sources[:srcset] -%>
                    srcset="<%= h(cover_sources[:srcset]) %>" sizes="auto, (min-width: 1360px) 400px, (min-width: 700px) 45vw, 92vw"
 <%- end -%>
-                   alt="Highlights"<%= renderer.photo_dimensions(cover_photo) %> loading="lazy">
+                   alt="Highlights"<%= renderer.image_dimensions(cover_photo) %> loading="lazy">
               <span class="gallery-card__count text-label text-label--sm"><%= highlights.length %> photos</span>
             </a>
 <%- end -%>

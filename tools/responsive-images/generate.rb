@@ -10,6 +10,8 @@ class ResponsiveImages
   PROFILE_DIR = File.join(__dir__, 'profiles')
   SRGB_PROFILE = File.join(PROFILE_DIR, 'sRGB-v4.icc')
   P3_PROFILE = File.join(PROFILE_DIR, 'DisplayP3Compat-v4.icc')
+  SOURCE_FORMATS = %w[JPEG PNG WEBP GIF].freeze
+  SWAPPED_ORIENTATIONS = %w[LeftTop RightTop RightBottom LeftBottom].freeze
 
   def initialize(root:)
     @assets = File.realpath(File.join(root, 'assets'))
@@ -40,14 +42,18 @@ class ResponsiveImages
     path = File.realpath(File.join(@assets, source.delete_prefix('assets/')))
     raise Error, 'image source must stay inside assets/' unless path.start_with?(@assets + File::SEPARATOR)
 
-    format, width, height, space, profiles = image_info(path, '-auto-orient')
-    raise Error, 'the source must be a web-ready JPEG' unless format == 'JPEG'
+    format, width, height, space, profiles, orientation = image_info(path)
+    unless SOURCE_FORMATS.include?(format)
+      raise Error, 'the source must be a single-frame JPEG, PNG, WebP, or GIF'
+    end
     tagged = profiles.to_s.split(',').include?('icc')
-    if !tagged && (space != 'sRGB' || source_space != 'srgb')
-      raise Error, 'untagged RGB sources require source_colour_space: srgb'
+    if !tagged && (!%w[sRGB Gray].include?(space) || source_space != 'srgb')
+      raise Error, 'untagged RGB or greyscale sources require source_colour_space: srgb'
     end
 
     width, height = Integer(width), Integer(height)
+    width, height = height, width if SWAPPED_ORIENTATIONS.include?(orientation)
+    extension = { 'PNG' => 'png', 'WEBP' => 'webp' }.fetch(format, 'jpg')
     sizes = widths.uniq.select { |size| size < width }.sort
     key = Digest::SHA256.hexdigest(JSON.generate([Digest::SHA256.file(path).hexdigest, @recipe, source_space, sizes]))
     sources = { width => source }
@@ -55,12 +61,15 @@ class ResponsiveImages
     generated = 0
 
     sizes.each do |size|
-      cache_file = File.join(@cache, key, "#{size}.jpg")
+      filename = "#{size}.#{extension}"
+      cache_file = File.join(@cache, key, filename)
       unless valid_variant?(cache_file, size)
-        generate_variant(path, cache_file, size, tagged)
+        input_profile = tagged ? [] : ['-profile', SRGB_PROFILE]
+        input_profile = ['-colorspace', 'sRGB', '-type', 'TrueColor', *input_profile] if !tagged && space == 'Gray'
+        generate_variant(path, cache_file, size, input_profile)
         generated += 1
       end
-      output_file = "assets/generated/photos/#{key}/#{size}.jpg"
+      output_file = "assets/generated/photos/#{key}/#{filename}"
       sources[size] = output_file
       files[output_file] = cache_file
     end
@@ -93,29 +102,41 @@ class ResponsiveImages
     output
   end
 
-  def image_info(path, *operations)
-    run(path, *operations, '-format', "%m\n%w\n%h\n%[colorspace]\n%[profiles]", 'info:').split("\n")
+  def probe_options(path)
+    # The WebP decoder only exposes ICC data after a full read.
+    File.extname(path).downcase == '.webp' ? [] : ['-ping']
+  end
+
+  def image_info(path)
+    info = run(*probe_options(path), path, '-format', "%m|%w|%h|%[colorspace]|%[profiles]|%[orientation]\n", 'info:')
+    raise Error, 'animated images must use their original source' unless info.lines.length == 1
+
+    info.chomp.split('|', -1)
   end
 
   def valid_variant?(path, size)
     return false unless File.file?(path)
 
     format, width, = image_info(path)
-    format == 'JPEG' && width == size.to_s && run(path, 'icc:-') == @p3
+    expected = { '.jpg' => 'JPEG', '.png' => 'PNG', '.webp' => 'WEBP' }.fetch(File.extname(path))
+    format == expected && width == size.to_s && run(*probe_options(path), path, 'icc:-') == @p3
   rescue Error
     false
   end
 
-  def generate_variant(source, destination, size, tagged)
+  def generate_variant(source, destination, size, input_profile)
     directory = File.dirname(destination)
     FileUtils.mkdir_p(directory)
     Dir.mktmpdir('.export-', directory) do |staging|
-      output = File.join(staging, "#{size}.jpg")
-      input_profile = tagged ? [] : ['-profile', SRGB_PROFILE]
+      output = File.join(staging, File.basename(destination))
+      metadata = if File.extname(output) == '.png'
+        ['+profile', '!icc,*', '-define', 'png:exclude-chunk=sRGB,gAMA,cHRM']
+      else
+        ['-strip', '-profile', P3_PROFILE]
+      end
       run(source, '-auto-orient', *input_profile, '-profile', P3_PROFILE,
-          '-resize', "#{size}x>", '-strip', '-profile', P3_PROFILE,
-          '-quality', '85', output)
-      raise Error, "encoder did not produce a #{size}px Display P3 JPEG" unless valid_variant?(output, size)
+          '-resize', "#{size}x>", *metadata, '-quality', '85', output)
+      raise Error, "encoder did not produce a #{size}px Display P3 image" unless valid_variant?(output, size)
 
       File.rename(output, destination)
     end

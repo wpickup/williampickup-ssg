@@ -14,6 +14,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2564514540.jpg
+responsive_image:
+  source: assets/featured/notebooks-and-manifestos.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

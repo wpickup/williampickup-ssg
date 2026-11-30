@@ -15,6 +15,10 @@ topics:
 - books-ideas
 - places-experiences
 image_url: https://media.publit.io/file/8081953951-R.jpg
+responsive_image:
+  source: assets/featured/the-franklin-river-campaign-25-years-on.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

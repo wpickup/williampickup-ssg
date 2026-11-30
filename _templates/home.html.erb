@@ -6,8 +6,8 @@
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
   sections      = now_data['sections'] || {}
-  hero_sources  = renderer.photo_sources(hero_photo, root)
-  hero_image    = hero_sources ? hero_sources[:src] : hero_photo&.image_url
+  hero_sources  = renderer.image_sources(hero_photo, root)
+  hero_image    = hero_sources && hero_sources[:src]
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -61,10 +61,10 @@
         <figure class="gallery-item gallery-item--wide">
           <a href="<%= root %>photos/<%= hero_photo.slug %>.html" class="image-wrap">
             <img src="<%= h(hero_image) %>"
-<%- if hero_sources -%>
+<%- if hero_sources[:srcset] -%>
                  srcset="<%= h(hero_sources[:srcset]) %>" sizes="100vw"
 <%- end -%>
-                 alt="<%= h(hero_photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(hero_photo) %>
+                 alt="<%= h(hero_photo.image_alt.to_s) %>"<%= renderer.image_dimensions(hero_photo) %>
                  loading="eager" fetchpriority="high">
           </a>
 <%- if hero_photo.caption -%>

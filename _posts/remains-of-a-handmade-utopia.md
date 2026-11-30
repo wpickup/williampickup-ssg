@@ -12,6 +12,9 @@ tags:
 topics:
 - simple-living
 image_url: https://media.publit.io/file/Screenshot-2026-08-09-at-10.16.27-am.png
+responsive_image:
+  source: assets/featured/remains-of-a-handmade-utopia.png
+  widths: [240, 400, 700, 1050, 1400]
 use_featured_image: true
 image_focal_point: "left center"
 ---

@@ -16,6 +16,9 @@ topics:
 - places-experiences
 - simple-living
 image_url: https://media.publit.io/file/2008-10-15-ben-bicycle-empowerment-network.jpg
+responsive_image:
+  source: assets/featured/bicycle-empowerment-network.jpg
+  widths: [240, 400, 700, 1050, 1400]
 use_featured_image: true
 ---
 

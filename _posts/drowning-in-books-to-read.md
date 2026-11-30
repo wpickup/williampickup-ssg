@@ -12,6 +12,9 @@ tags:
 topics:
 - books-ideas
 image_url: https://media.publit.io/file/book-pile.jpeg
+responsive_image:
+  source: assets/featured/drowning-in-books-to-read.jpg
+  widths: [240, 400, 700, 1050, 1400]
 image_focal_point: center bottom
 use_featured_image: true
 ---

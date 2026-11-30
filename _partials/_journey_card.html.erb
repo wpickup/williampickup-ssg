@@ -1,10 +1,14 @@
 <%
-  img = publit_srcset(journey.image_url, journey.image_focal_point) if journey.image_url
+  img = renderer.image_sources(journey, root, focal_point: journey.image_focal_point)
 -%>
 <li class="post-card">
 <%- if img -%>
   <a href="<%= root %><%= journey.url_path %>" class="post-card__image" tabindex="-1" aria-hidden="true">
-    <img src="<%= img[:src] %>" alt="" width="700" height="467" loading="lazy"<%= img[:style] %>>
+    <img src="<%= h(img[:src]) %>"
+<%- if img[:srcset] -%>
+      srcset="<%= h(img[:srcset]) %>" sizes="auto, (max-width: 600px) 100vw, (max-width: 960px) 50vw, 350px"
+<%- end -%>
+      alt=""<%= renderer.image_dimensions(journey) %> loading="lazy"<%= img[:style] %>>
   </a>
 <%- end -%>
   <div class="post-card__body stack">

@@ -15,6 +15,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/ATC.jpg
+responsive_image:
+  source: assets/featured/anarchists-toolchest.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

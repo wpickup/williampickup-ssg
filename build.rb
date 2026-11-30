@@ -163,8 +163,28 @@ end
 
 # ── Models ────────────────────────────────────────────────────────────────────
 
+module ResponsiveImage
+  attr_reader :image_width, :image_height, :image_sources, :responsive_image
+
+  def use_generated_images(result)
+    @image_width = result.fetch('width')
+    @image_height = result.fetch('height')
+    @image_sources = result.fetch('sources')
+  end
+
+  private
+
+  def load_responsive_image(frontmatter)
+    @image_width = Integer(frontmatter['image_width'], exception: false)
+    @image_height = Integer(frontmatter['image_height'], exception: false)
+    @image_sources = frontmatter['image_sources'].is_a?(Hash) ? frontmatter['image_sources'] : {}
+    @responsive_image = frontmatter['responsive_image']
+  end
+end
+
 class Post  
   include Dateable
+  include ResponsiveImage
   
   attr_reader :slug, :title, :date, :description, :lede,
               :categories, :tags, :topics,
@@ -186,6 +206,7 @@ class Post
     @tags               = Array(fm['tags']).reject(&:empty?)
     @topics             = Array(fm['topics']).reject(&:empty?)
     @image_url          = fm['image_url']
+    load_responsive_image(fm)
     @image_focal_point  = fm['image_focal_point']
     @use_featured_image = fm['use_featured_image'] == true
     @layout             = fm['layout'] || 'standard'
@@ -246,9 +267,9 @@ end
 
 class Photo
   include Dateable
+  include ResponsiveImage
   
   attr_reader :slug, :title, :date, :image_url, :image_alt, :image_size,
-              :image_width, :image_height, :image_sources, :responsive_image,
               :focal_point, :location, :camera, :caption, :series,
               :featured, :tags, :content_html, :path
 
@@ -262,10 +283,7 @@ class Photo
     @image_url    = fm['image_url']
     @image_alt    = fm['image_alt'] || ''
     @image_size   = fm['image_size'] || 'standard'
-    @image_width  = Integer(fm['image_width'], exception: false)
-    @image_height = Integer(fm['image_height'], exception: false)
-    @image_sources = fm['image_sources'].is_a?(Hash) ? fm['image_sources'] : {}
-    @responsive_image = fm['responsive_image']
+    load_responsive_image(fm)
     @focal_point  = fm['focal_point']
     @location     = fm['location']
     @camera       = fm['camera']
@@ -274,12 +292,6 @@ class Photo
     @featured     = fm['featured'] == true
     @tags         = Array(fm['tags'])
     @content_html = md_to_html(body)
-  end
-
-  def use_generated_images(result)
-    @image_width = result.fetch('width')
-    @image_height = result.fetch('height')
-    @image_sources = result.fetch('sources')
   end
 
   def url_path = "photos/#{slug}.html"
@@ -351,6 +363,7 @@ end
 # you'd expect to keep editing rather than "publish" once and move on from.
 class Journey
   include Dateable
+  include ResponsiveImage
 
   attr_reader :slug, :title, :description, :lede,
               :image_url, :image_focal_point, :use_featured_image,
@@ -366,6 +379,7 @@ class Journey
     @description        = fm['description']
     @lede               = fm['lede']
     @image_url          = fm['image_url']
+    load_responsive_image(fm)
     @image_focal_point  = fm['image_focal_point']
     @use_featured_image = fm['use_featured_image'] == true
     @layout             = fm['layout'] || 'photo-essay'
@@ -479,32 +493,26 @@ class Renderer
 
   def h(str) = CGI.escapeHTML(str.to_s)
 
-  def publit_srcset(url, fp = nil)
-    return nil if url.nil? || url.empty?
-    widths = [400, 700, 1050, 1400]
-    style  = fp ? %( style="object-position: #{fp}") : ''
-    srcset = widths.map { |w| "#{publit_width(url, w)} #{w}w" }.join(",\n                    ")
-    { src: publit_width(url, 1050), srcset: srcset, style: style }
-  end
+  def image_sources(entry, root, focal_point: nil)
+    return unless entry
 
-  def photo_sources(photo, root)
-    return if photo.nil? || photo.image_sources.empty?
+    candidates = entry.image_sources.sort.map { |width, path| ["#{root}#{path}", width] }
+    source = candidates.empty? ? entry.image_url : candidates.last.first
+    return if source.to_s.empty?
 
-    candidates = photo.image_sources.sort.map { |width, path| ["#{root}#{path}", width] }
     {
-      src: candidates.last.first,
-      srcset: candidates.map { |url, width| "#{url} #{width}w" }.join(', '),
-      style: photo.focal_point && %( style="object-position: #{h(photo.focal_point)}"),
+      src: source,
+      srcset: (candidates.map { |url, width| "#{url} #{width}w" }.join(', ') if candidates.length > 1),
+      style: focal_point && %( style="object-position: #{h(focal_point)}"),
     }
   end
 
-  def photo_dimensions(photo)
-    return '' unless photo.image_width&.positive? && photo.image_height&.positive?
+  def image_dimensions(entry)
+    return '' unless entry.image_width&.positive? && entry.image_height&.positive?
 
-    %( width="#{photo.image_width}" height="#{photo.image_height}")
+    %( width="#{entry.image_width}" height="#{entry.image_height}")
   end
 
-  def publit_width(url, w) = url.sub(%r{(publit\.io/file/)}, "\\1w_#{w}/")
   def topic_label(id)  = TOPIC_LABELS[id] || id.to_s.gsub('-', ' ').split.map(&:capitalize).join(' ')
   def all_posts        = @all_posts
   def nav_data         = @nav_data
@@ -683,14 +691,14 @@ def bundle_css
   puts "  css/ <- #{CSS_BUNDLES.length} bundles from #{fragments.length} fragments"
 end
 
-def prepare_responsive_images(photos)
-  configured = photos.select { |photo| !photo.responsive_image.nil? }
+def prepare_responsive_images(entries)
+  configured = entries.select { |entry| !entry.responsive_image.nil? }
   return {} if configured.empty?
 
   generator = ResponsiveImages.new(root: SRC_DIR)
-  configured.each_with_object({}) do |photo, files|
-    result = generator.prepare(photo)
-    photo.use_generated_images(result)
+  configured.each_with_object({}) do |entry, files|
+    result = generator.prepare(entry)
+    entry.use_generated_images(result)
     files.merge!(result.fetch('files'))
   end
 rescue ResponsiveImages::Error => error
@@ -745,14 +753,14 @@ end
 
 def build
   puts "Building site → #{OUT_DIR}"
-  photos = load_photos
-  generated_images = prepare_responsive_images(photos)
+  photos   = load_photos
+  posts    = load_posts
+  journeys = load_journeys
+  generated_images = prepare_responsive_images(photos + posts + journeys)
   prepare_output_directory
 
-  posts    = load_posts
   notes    = load_notes
   books    = load_books
-  journeys = load_journeys
   pages    = load_pages
   now_data      = load_data('now', permitted_classes: [Date])
   blogroll_data = load_data('blogroll')

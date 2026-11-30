@@ -16,6 +16,10 @@ topics:
 - simple-living
 - systems-thinking
 image_url: https://media.publit.io/file/amazon-soy-farming-harvesters.jpg
+responsive_image:
+  source: assets/featured/chinas-soybean-consumption.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

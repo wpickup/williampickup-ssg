@@ -14,6 +14,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/arkansas-made-logo-400.png
+responsive_image:
+  source: assets/featured/arkansas-living-treasures.png
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

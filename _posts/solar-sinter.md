@@ -12,6 +12,10 @@ tags:
 topics:
 - systems-thinking
 image_url: https://media.publit.io/file/2012-01-10-solar-sinter-8.jpg
+responsive_image:
+  source: assets/featured/solar-sinter.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 I am amazed by this, its an incredible project that uses sunlight, 3D printing components and sand to produce glass sculptures. Watch the video right through to understand what is happening.

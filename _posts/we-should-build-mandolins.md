@@ -13,6 +13,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2013-07-08-we-should-build-mandolins-3.jpg
+responsive_image:
+  source: assets/featured/we-should-build-mandolins.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 Here is another beautiful video celebrating craftsmanship.

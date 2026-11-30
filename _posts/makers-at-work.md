@@ -14,6 +14,10 @@ topics:
 - learning-making
 - systems-thinking
 image_url: https://media.publit.io/file/2013-03-03-makers-at-work-p.jpg
+responsive_image:
+  source: assets/featured/makers-at-work.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 There is an extensive collection of videos of showcasing makers and their work, at Those Who Make.

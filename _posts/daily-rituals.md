@@ -13,6 +13,10 @@ topics:
 - books-ideas
 - learning-making
 image_url: https://media.publit.io/file/daily-rituals-1000-1500.png
+responsive_image:
+  source: assets/featured/daily-rituals.png
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 related_posts:
 - How to accomplish more by doing less

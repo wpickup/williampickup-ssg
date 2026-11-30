@@ -13,6 +13,10 @@ tags:
 topics:
 - simple-living
 image_url: https://media.publit.io/file/2012-02-29-attack-of-the-wolf-mountain-chickens.jpg
+responsive_image:
+  source: assets/featured/wolf-mountain-chickens.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

@@ -32,23 +32,17 @@
 
       <div class="gallery-grid container">
 <%- photos.each do |photo|
-      sources = renderer.photo_sources(photo, root)
+      sources = renderer.image_sources(photo, root)
       wide = photo.image_size == 'wide'
       sizes = wide ? 'auto, (min-width: 1360px) 1264px, 92vw' : 'auto, (min-width: 1360px) 620px, 45vw' -%>
         <figure class="gallery-item<%= " gallery-item--#{photo.image_size}" if photo.image_size && photo.image_size != 'standard' %>">
           <a href="<%= root %>photos/<%= photo.slug %>.html" class="image-wrap"<%- if photo.image_alt.to_s.strip.empty? -%> aria-label="<%= h(photo.title) %>"<%- end -%>>
 <%- if sources -%>
-            <img
-              src="<%= h(sources[:src]) %>" srcset="<%= h(sources[:srcset]) %>" sizes="<%= sizes %>"
-              alt="<%= h(photo.image_alt) %>"<%= renderer.photo_dimensions(photo) %>
-              loading="lazy">
-<%- elsif photo.image_url&.include?('publit.io') -%>
-            <img
-              src="<%= publit_width(photo.image_url, 700) %>"
-              alt="<%= h(photo.image_alt) %>"<%= renderer.photo_dimensions(photo) %>
-              loading="lazy">
-<%- elsif photo.image_url -%>
-            <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt) %>"<%= renderer.photo_dimensions(photo) %> loading="lazy">
+            <img src="<%= h(sources[:src]) %>"
+<%- if sources[:srcset] -%>
+              srcset="<%= h(sources[:srcset]) %>" sizes="<%= sizes %>"
+<%- end -%>
+              alt="<%= h(photo.image_alt) %>"<%= renderer.image_dimensions(photo) %> loading="lazy">
 <%- end -%>
           </a>
 <%- if photo.title -%>

@@ -467,26 +467,19 @@ This is the mechanism by which ERB templates access their data. `binding` is a R
 
 The final `b.local_variable_set(:renderer, self)` injects the `Renderer` instance itself into the binding as `renderer`. This is how templates call `renderer.partial(...)`, `renderer.topic_label(...)`, and `renderer.breadcrumb_ld(...)`, so each template has a reference to the object that rendered it.
 
-Templates can also call `h(...)` and `publit_srcset(...)` without a receiver. That works because `binding` is called inside a `Renderer` instance method, so the captured binding's `self` *is* the renderer, and a bare method call in the template resolves against it. The explicit `renderer` local makes those calls read clearly, but it isn't what makes them work. Top-level constants (`SITE_URL`, `BUILD_SHA`, …) are visible in every template for the same reason.
+Templates can also call `h(...)` without a receiver. That works because `binding` is called inside a `Renderer` instance method, so the captured binding's `self` *is* the renderer, and a bare method call in the template resolves against it. The explicit `renderer` local makes those calls read clearly, but it isn't what makes them work. Top-level constants (`SITE_URL`, `BUILD_SHA`, …) are visible in every template for the same reason.
 
 ### Helper methods on Renderer
 
 ```ruby
 def h(str)           = CGI.escapeHTML(str.to_s)
-def publit_srcset(url, fp = nil) ...
-def publit_width(url, w) = url.sub(%r{(publit\.io/file/)}, "\\1w_#{w}/")
+def image_sources(entry, root, focal_point: nil) ...
 def topic_label(id)  = TOPIC_LABELS[id] || id.to_s.gsub('-', ' ').split.map(&:capitalize).join(' ')
 ```
 
 `h` is the standard Rails convention for HTML-escaping, replicated here without the framework. `CGI.escapeHTML` converts `<`, `>`, `&`, `"`, and `'` to their HTML entity equivalents. `.to_s` ensures that even a `nil` value becomes the empty string `""` rather than raising a `NoMethodError`.
 
-`publit_srcset` generates a `srcset` attribute for Publitio CDN images. It works by inserting a width token into the URL path:
-
-```ruby
-def publit_width(url, w) = url.sub(%r{(publit\.io/file/)}, "\\1w_#{w}/")
-```
-
-`%r{...}` is Ruby's **regex literal** using braces as delimiters instead of the more common `/…/`. Braces are used here because the URL contains forward slashes, which would need escaping if `/…/` delimiters were used. The capture group `(publit\.io/file/)` matches the CDN path fragment, and `"\\1w_#{w}/"` replaces it with the same fragment followed by the width variant. `\\1` in the replacement string is a **backreference** to the first capture group; the double backslash is needed because the replacement string is a Ruby string literal where `\1` would otherwise be interpreted as an escape sequence.
+`image_sources` returns the original or fallback image URL, a `srcset` for available width candidates, and an optional focal-point style. The Ruby generator prepares local Display P3 variants before rendering when an entry declares `responsive_image`. See the [authoring guide](DOCUMENTATION.md#responsive-images) for configuration.
 
 `topic_label` uses a **fallback chain**: if the topic ID exists in `TOPIC_LABELS`, return its human label; otherwise, construct a label by replacing hyphens with spaces, splitting into words, capitalising each word with `map(&:capitalize)`, and joining back with spaces. An unknown topic therefore still renders a sensible label. It gets no card colour, though, because that comes from a `.cat--*` rule in the CSS.
 
@@ -525,7 +518,7 @@ Every template begins with an assignment block:
   og_title      = post.title
   og_image      = post.image_url
   date_iso      = post.date_iso
-  img           = publit_srcset(post.image_url, post.image_focal_point) if post.use_featured_image && post.image_url
+  img           = renderer.image_sources(post, root, focal_point: post.image_focal_point) if post.use_featured_image
   primary_topic = post.primary_topic
   topic_lbl     = renderer.topic_label(primary_topic)
 -%>
@@ -562,7 +555,7 @@ The `root` variable is a relative path prefix (`''`, `'../'`, or `'/'`) that dif
 <%- end -%>
 ```
 
-`img` is a hash returned by `publit_srcset` — a Ruby hash with symbol keys `:src`, `:srcset`, and `:style`. The `img[:src]` syntax accesses values by key. Inside the `<img>` tag, `img[:style]` emits the `style="object-position: ..."` attribute string directly when a focal point was specified, or an empty string when it was not — so no conditional block is needed for the attribute itself.
+`img` is a hash returned by `image_sources` — a Ruby hash with symbol keys `:src`, `:srcset`, and `:style`. The `img[:src]` syntax accesses values by key. Inside the `<img>` tag, `img[:style]` emits the `style="object-position: ..."` attribute string directly when a focal point was specified, or an empty string when it was not — so no conditional block is needed for the attribute itself.
 
 ### Inline Ruby in output tags
 
@@ -734,7 +727,7 @@ Templates pass `current: 'writing'` (or another section key) to the header to re
   topic_lbl      = renderer.topic_label(primary_topic)
   all_topics_str = post.topics.join(';')
   all_tags_str   = post.tags.join(';')
-  img            = publit_srcset(post.image_url, post.image_focal_point) if post.image_url
+  img            = renderer.image_sources(post, root, focal_point: post.image_focal_point)
 -%>
 <li class="post-card<%= " cat--#{primary_topic}" if primary_topic %>"
     data-category="<%= all_topics_str %>"

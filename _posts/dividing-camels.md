@@ -12,6 +12,10 @@ tags:
 topics:
 - books-ideas
 image_url: https://media.publit.io/file/sufi-comic-dividing-17-camels-by-3-156x300.jpg
+responsive_image:
+  source: assets/featured/dividing-camels.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

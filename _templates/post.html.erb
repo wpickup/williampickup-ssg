@@ -7,7 +7,7 @@
   og_title      = post.title
   og_image      = post.image_url
   date_iso      = post.date_iso
-  img           = publit_srcset(post.image_url, post.image_focal_point) if post.use_featured_image && post.image_url
+  img           = renderer.image_sources(post, root, focal_point: post.image_focal_point) if post.use_featured_image
   primary_topic = post.primary_topic
   topic_lbl     = renderer.topic_label(primary_topic)
 -%>
@@ -84,11 +84,12 @@
 <%- if img -%>
         <figure class="post-hero-image">
           <img
-            src="<%= img[:src] %>"
-            srcset="<%= img[:srcset] %>"
+            src="<%= h(img[:src]) %>"
+<%- if img[:srcset] -%>
+            srcset="<%= h(img[:srcset]) %>"
             sizes="(max-width: 860px) 100vw, 860px"
-            alt=""
-            width="1050" height="700"
+<%- end -%>
+            alt=""<%= renderer.image_dimensions(post) %>
             loading="eager"
             fetchpriority="high"<%= img[:style] %>>
         </figure>

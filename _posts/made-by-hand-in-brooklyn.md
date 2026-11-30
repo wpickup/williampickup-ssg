@@ -12,6 +12,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2012-12-31-made-by-hand-in-brooklyn-p.jpg
+responsive_image:
+  source: assets/featured/made-by-hand-in-brooklyn.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 <figure class="figure--video">

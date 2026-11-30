@@ -12,6 +12,10 @@ tags:
 topics:
 - books-ideas
 image_url: https://media.publit.io/file/2021-10-22-tree-poems-1.jpg
+responsive_image:
+  source: assets/featured/tree-poem.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 KINSHIP

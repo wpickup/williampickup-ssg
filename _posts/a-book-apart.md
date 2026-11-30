@@ -12,6 +12,10 @@ topics:
 - books-ideas
 - systems-thinking
 image_url: https://media.publit.io/file/2011-11-29-a-book-apart.jpg
+responsive_image:
+  source: assets/featured/a-book-apart.webp
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

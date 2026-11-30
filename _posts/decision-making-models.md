@@ -14,6 +14,10 @@ topics:
 - books-ideas
 - systems-thinking
 image_url: https://media.publit.io/file/whatyoucando-560x399-1.jpg.webp
+responsive_image:
+  source: assets/featured/decision-making-models.webp
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

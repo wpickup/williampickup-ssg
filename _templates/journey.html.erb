@@ -7,7 +7,7 @@
   og_title      = journey.title
   og_image      = journey.image_url
   date_iso      = nil
-  img           = publit_srcset(journey.image_url, journey.image_focal_point) if journey.use_featured_image && journey.image_url
+  img           = renderer.image_sources(journey, root, focal_point: journey.image_focal_point) if journey.use_featured_image
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,7 +46,11 @@
 
 <%- if img -%>
         <figure class="post-hero-image">
-          <img src="<%= img[:src] %>" srcset="<%= img[:srcset] %>" alt="" width="1050" height="700" loading="eager"<%= img[:style] %>>
+          <img src="<%= h(img[:src]) %>"
+<%- if img[:srcset] -%>
+               srcset="<%= h(img[:srcset]) %>" sizes="(max-width: 1260px) 100vw, 1260px"
+<%- end -%>
+               alt=""<%= renderer.image_dimensions(journey) %> loading="eager"<%= img[:style] %>>
         </figure>
 <%- end -%>
 

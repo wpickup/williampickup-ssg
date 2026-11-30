@@ -14,6 +14,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2013-05-21-jean-nicholas-gerard-a-potters-potter-S.jpg
+responsive_image:
+  source: assets/featured/a-potters-potter.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 Goldmark have produced another fascinating "day in the life" video, this time featuring French potter Jean-Nicholas Gerard who makes beautiful slipware pots.

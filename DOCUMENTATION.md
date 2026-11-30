@@ -26,7 +26,7 @@ A single reference for writing content and operating the generator: front matter
 11. [Editorial grid layout](#editorial-grid-layout)
 12. [Photo essay layout](#photo-essay-layout)
 13. [Scroll-reveal animations](#scroll-reveal-animations)
-14. [Images (publit.io)](#images-publitio)
+14. [Responsive images](#responsive-images)
 15. [Notes](#notes)
     - [Formatting available in notes](#formatting-available-in-notes)
     - [Promoting a note to a post](#promoting-a-note-to-a-post)
@@ -692,15 +692,21 @@ The animation triggers once, the first time the element scrolls into view, via a
 
 ---
 
-## Images (publit.io)
+## Responsive images
 
-The site uses [publit.io](https://publit.io) for image hosting. The build generates responsive `srcset` automatically for any `image_url` pointing at `media.publit.io/file/`, by inserting `/w_{n}/` into the URL path for each breakpoint.
+For a post, journey, or gallery photo, select a local original in `assets/` and add `responsive_image` to its front matter. The same candidates are used for cards and detail pages. The renderer sets the display sizes for each placement.
 
-In body content, use the direct publit URL as-is in `<img src="…">` — the browser picks the right size via `srcset` when the image is a card or hero; for images inline in the body, the plain URL works fine on its own.
+```yaml
+responsive_image:
+  source: assets/featured/my-post.jpg
+  widths: [240, 400, 700, 1050, 1400]
+```
 
-**Focal point** controls which part of the image stays visible when cropped. Format: `"X% Y%"` (CSS `object-position`) — e.g. `"50% 20%"` keeps the top-centre in frame.
+The build supports single-frame JPEG, PNG, WebP, and GIF sources. It keeps the original as the largest candidate and skips requests at or above the original width. Smaller PNGs retain transparency, and all smaller variants embed Display P3. For a source with no embedded ICC profile, set `source_colour_space: srgb` if you know or have verified it renders as sRGB.
 
-For uploading new images, see [Authoring tools](#authoring-tools).
+Use `image_focal_point` for posts and journeys and `focal_point` for photo detail pages. A value such as `"50% 20%"` keeps the top centre in frame.
+
+An entry with only `image_url` uses that file directly. Inline images can still use original URLs in Markdown.
 
 ---
 
@@ -822,7 +828,7 @@ image_sources:
   1400: assets/hero/photo-original.jpg
 ```
 
-To export smaller variants at build time, add `responsive_image` instead of listing prebuilt files. All Gallery Highlights photos use build-time exports. Use a web-ready local JPEG and list the desired widths. Include `source_colour_space: srgb` only when an untagged source is known or deliberately interpreted as sRGB. The original is served at its native width.
+To export smaller variants at build time, add `responsive_image` instead of listing prebuilt files. All Gallery Highlights photos use build-time exports. Use a web-ready local image and list the desired widths. Include `source_colour_space: srgb` only when an untagged source is known or deliberately interpreted as sRGB. The original is served at its native width.
 
 ```yaml
 responsive_image:
@@ -831,7 +837,7 @@ responsive_image:
   source_colour_space: srgb
 ```
 
-Install ImageMagick with Little CMS support (on macOS, `brew install imagemagick`). Ruby uses it to generate Display P3 JPEGs, then validates their widths and embedded profiles before replacing the site output. The local cache is `.responsive-image-cache/` and includes the source, recipe, encoder version, and profiles in its keys. CI installs ImageMagick and uses the same recipe and repository profiles. Different encoder versions can produce different JPEG bytes.
+Install ImageMagick with Little CMS support (on macOS, `brew install imagemagick`). Ruby uses it to generate Display P3 variants, then validates their widths and embedded profiles before replacing the site output. The local cache is `.responsive-image-cache/` and includes the source, recipe, encoder version, and profiles in its keys. CI installs ImageMagick and uses the same recipe and repository profiles. Different encoder versions can produce different image bytes.
 
 ---
 

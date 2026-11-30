@@ -12,6 +12,10 @@ tags:
 topics:
 - systems-thinking
 image_url: https://media.publit.io/file/2012-02-21-uncloud-local-wireless-networking-7.jpg
+responsive_image:
+  source: assets/featured/uncloud.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 This looks interesting - another useful step towards Internet independence.  

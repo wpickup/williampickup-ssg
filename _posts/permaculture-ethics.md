@@ -10,6 +10,10 @@ tags:
 topics:
 - simple-living
 image_url: https://media.publit.io/file/Permaculture2.jpg
+responsive_image:
+  source: assets/featured/permaculture-ethics.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

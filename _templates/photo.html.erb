@@ -7,10 +7,7 @@
   og_title      = photo.title
   og_image      = photo.image_url
   date_iso      = photo.date_iso
-  is_publit     = photo.image_url.to_s.include?('publit.io')
-  local_sources = renderer.photo_sources(photo, root)
-  img           = local_sources || (is_publit ? publit_srcset(photo.image_url, photo.focal_point) : nil)
-  sizes         = local_sources ? 'calc(min(100vw, 1360px) - 2 * clamp(1.25rem, 4vw, 3rem))' : '(max-width: 860px) 100vw, 860px'
+  img           = renderer.image_sources(photo, root, focal_point: photo.focal_point)
   back_series   = photo.series ? photo.series : nil
   back_label    = back_series == 'highlights' ? 'highlights' : 'Gallery'
   back_url      = back_series == 'highlights' ? "#{root}gallery/highlights.html" : "#{root}gallery.html"
@@ -50,13 +47,13 @@
 <%- if img -%>
           <img
             src="<%= h(img[:src]) %>"
+<%- if img[:srcset] -%>
             srcset="<%= h(img[:srcset]) %>"
-            sizes="<%= sizes %>"
-            alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(photo) %>
+            sizes="calc(min(100vw, 1360px) - 2 * clamp(1.25rem, 4vw, 3rem))"
+<%- end -%>
+            alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.image_dimensions(photo) %>
             loading="eager"
             fetchpriority="high"<%= img[:style] %>>
-<%- elsif photo.image_url -%>
-          <img src="<%= photo.image_url %>" alt="<%= h(photo.image_alt.to_s) %>"<%= renderer.photo_dimensions(photo) %> loading="eager" fetchpriority="high">
 <%- end -%>
 <%- if photo.image_alt -%>
           <figcaption><%= h(photo.image_alt) %></figcaption>

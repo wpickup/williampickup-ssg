@@ -12,6 +12,10 @@ tags:
 topics:
 - simple-living
 image_url: https://media.publit.io/file/2013-03-21-prioritising-organic-foods-and-challenges-to-paleo.jpg
+responsive_image:
+  source: assets/featured/organic-foods-and-paleo.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

@@ -12,6 +12,10 @@ tags:
 topics:
 - books-ideas
 image_url: https://media.publit.io/file/51OOEyvZVXL.jpg
+responsive_image:
+  source: assets/featured/ruskoff-and-occupy.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 

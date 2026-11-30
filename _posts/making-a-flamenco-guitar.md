@@ -12,6 +12,10 @@ tags:
 topics:
 - learning-making
 image_url: https://media.publit.io/file/2013-08-12-making-a-flamenco-guitar-j.jpg
+responsive_image:
+  source: assets/featured/making-a-flamenco-guitar.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 ---
 
 I have linked to this video showing the making of a beautiful guitar before, but its so good its worth another run.

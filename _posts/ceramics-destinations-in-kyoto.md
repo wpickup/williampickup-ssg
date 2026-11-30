@@ -15,6 +15,10 @@ topics:
 - learning-making
 - places-experiences
 image_url: https://media.publit.io/file/Kawai-house-front-z.jpeg
+responsive_image:
+  source: assets/featured/ceramics-destinations-in-kyoto.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 featured: true
 series: Tokyo Ceramics Guide

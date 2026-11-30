@@ -13,6 +13,10 @@ topics:
 - learning-making
 - places-experiences
 image_url: https://media.publit.io/file/Mingkeikan-sign.jpg
+responsive_image:
+  source: assets/featured/ceramics-destinations-in-tokyo.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 has_sidenotes: true
 featured: true

@@ -12,6 +12,10 @@ tags:
 topics:
 - health-wellbeing
 image_url: https://media.publit.io/file/pollan-book.jpg
+responsive_image:
+  source: assets/featured/lurking-under-the-lid.jpg
+  widths: [240, 400, 700, 1050, 1400]
+  source_colour_space: srgb
 use_featured_image: true
 ---
 
