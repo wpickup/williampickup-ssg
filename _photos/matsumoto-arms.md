@@ -9,11 +9,8 @@ image_size: tall
 caption: A tranquil freshwater pool at Tidal River, reflecting the surrounding landscape
   in perfect stillness.
 series: highlights
-image_sources:
-  240: assets/photos/matsumoto-arms/240.jpg
-  400: assets/photos/matsumoto-arms/400.jpg
-  800: assets/photos/matsumoto-arms/800.jpg
-  1200: assets/photos/matsumoto-arms/1200.jpg
-  1400: assets/photos/matsumoto-arms/original.jpg
+responsive_image:
+  source: assets/photos/matsumoto-arms/original.jpg
+  widths: [240, 400, 800, 1200]
 ---
 

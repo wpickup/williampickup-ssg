@@ -46,6 +46,7 @@ fswatch -o \
   "$PROJECT_DIR/build.rb" \
   "$PROJECT_DIR/deploy.sh" \
   "$PROJECT_DIR/pagefind.yml" \
+  "$PROJECT_DIR/tools/responsive-images" \
   "$PROJECT_DIR/css" \
   "$PROJECT_DIR/javascript" \
   "$PROJECT_DIR/fonts" \

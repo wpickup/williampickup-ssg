@@ -822,6 +822,17 @@ image_sources:
   1400: assets/hero/photo-original.jpg
 ```
 
+To export smaller variants at build time, add `responsive_image` instead of listing prebuilt files. All Gallery Highlights photos use build-time exports. Use a web-ready local JPEG and list the desired widths. Include `source_colour_space: srgb` only when an untagged source is known or deliberately interpreted as sRGB. The original is served at its native width.
+
+```yaml
+responsive_image:
+  source: assets/photos/photo-slug/original.jpg
+  widths: [240, 400, 800, 1200]
+  source_colour_space: srgb
+```
+
+Install ImageMagick with Little CMS support (on macOS, `brew install imagemagick`). Ruby uses it to generate Display P3 JPEGs, then validates their widths and embedded profiles before replacing the site output. The local cache is `.responsive-image-cache/` and includes the source, recipe, encoder version, and profiles in its keys. CI installs ImageMagick and uses the same recipe and repository profiles. Different encoder versions can produce different JPEG bytes.
+
 ---
 
 ## Books

@@ -8,9 +8,9 @@ image_height: 600
 image_alt: Shadow of two people with a track across the field ahead of them
 caption: The way is clear
 series: highlights
-image_sources:
-  240: assets/photos/walking-the-cotswolds-way/240.jpg
-  400: assets/photos/walking-the-cotswolds-way/400.jpg
-  800: assets/photos/walking-the-cotswolds-way/original.jpg
+responsive_image:
+  source: assets/photos/walking-the-cotswolds-way/original.jpg
+  widths: [240, 400]
+  source_colour_space: srgb
 ---
 

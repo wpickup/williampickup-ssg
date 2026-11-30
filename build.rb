@@ -8,6 +8,7 @@ require 'yaml'
 require 'kramdown'
 require 'cgi'
 require 'json'
+require_relative 'tools/responsive-images/generate'
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -247,7 +248,7 @@ class Photo
   include Dateable
   
   attr_reader :slug, :title, :date, :image_url, :image_alt, :image_size,
-              :image_width, :image_height, :image_sources,
+              :image_width, :image_height, :image_sources, :responsive_image,
               :focal_point, :location, :camera, :caption, :series,
               :featured, :tags, :content_html, :path
 
@@ -264,6 +265,7 @@ class Photo
     @image_width  = Integer(fm['image_width'], exception: false)
     @image_height = Integer(fm['image_height'], exception: false)
     @image_sources = fm['image_sources'].is_a?(Hash) ? fm['image_sources'] : {}
+    @responsive_image = fm['responsive_image']
     @focal_point  = fm['focal_point']
     @location     = fm['location']
     @camera       = fm['camera']
@@ -272,6 +274,12 @@ class Photo
     @featured     = fm['featured'] == true
     @tags         = Array(fm['tags'])
     @content_html = md_to_html(body)
+  end
+
+  def use_generated_images(result)
+    @image_width = result.fetch('width')
+    @image_height = result.fetch('height')
+    @image_sources = result.fetch('sources')
   end
 
   def url_path = "photos/#{slug}.html"
@@ -675,6 +683,20 @@ def bundle_css
   puts "  css/ <- #{CSS_BUNDLES.length} bundles from #{fragments.length} fragments"
 end
 
+def prepare_responsive_images(photos)
+  configured = photos.select { |photo| !photo.responsive_image.nil? }
+  return {} if configured.empty?
+
+  generator = ResponsiveImages.new(root: SRC_DIR)
+  configured.each_with_object({}) do |photo, files|
+    result = generator.prepare(photo)
+    photo.use_generated_images(result)
+    files.merge!(result.fetch('files'))
+  end
+rescue ResponsiveImages::Error => error
+  abort "#{error.message}\nResponsive image generation failed. The previous site output was preserved."
+end
+
 OUTPUT_MARKER = '.ssg-output'
 
 def resolved_path(path)
@@ -691,7 +713,7 @@ def prepare_output_directory
   protected_dirs = [
     POSTS_DIR, DRAFTS_DIR, NOTES_DIR, PHOTOS_DIR, BOOKS_DIR, JOURNEYS_DIR,
     PAGES_DIR, DATA_DIR, TEMPLATES_DIR, PARTIALS_DIR, *STATIC_DIRS,
-    *%w[.git .github .nova worker tools].map { |dir| File.join(source, dir) },
+    *%w[.git .github .nova .responsive-image-cache worker tools].map { |dir| File.join(source, dir) },
   ].map { |dir| resolved_path(dir) }
 
   if source == output || source.start_with?(File.join(output, '')) ||
@@ -723,11 +745,12 @@ end
 
 def build
   puts "Building site → #{OUT_DIR}"
+  photos = load_photos
+  generated_images = prepare_responsive_images(photos)
   prepare_output_directory
 
   posts    = load_posts
   notes    = load_notes
-  photos   = load_photos
   books    = load_books
   journeys = load_journeys
   pages    = load_pages
@@ -1008,6 +1031,11 @@ def build
     FileUtils.rm_rf(dest)
     FileUtils.cp_r(src, dest)
     puts "  #{File.basename(src)}/"
+  end
+  generated_images.each do |path, source|
+    destination = File.join(OUT_DIR, path)
+    FileUtils.mkdir_p(File.dirname(destination))
+    FileUtils.cp(source, destination)
   end
   bundle_css
 

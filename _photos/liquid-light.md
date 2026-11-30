@@ -10,11 +10,9 @@ image_size: wide
 caption: A lucky shot taken on a rainy evening at Hammersmith
 series: highlights
 featured: true
-image_sources:
-  400: assets/hero/hammersmith-evening-400.jpg
-  800: assets/hero/hammersmith-evening-800.jpg
-  1200: assets/hero/hammersmith-evening-1200.jpg
-  1400: assets/hero/hammersmith-evening-original.jpg
+responsive_image:
+  source: assets/hero/hammersmith-evening-original.jpg
+  widths: [400, 800, 1200]
 ---
 
 Evening in Hammersmith, I went out in the evening hoping to capture some interesting reflections and found this view almost immediately.
