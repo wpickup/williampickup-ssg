@@ -15,108 +15,90 @@ filters:
 entries:
   - name: "The Marginalian"
     url: "https://www.themarginalian.org"
-    feed: "https://feeds.feedburner.com/brainpickings/rss"
     category: life
     desc: "Maria Popova — marginalia on the search for meaning."
     sidebar: true
 
   - name: "Infinite Wishes"
     url: "https://emmas.site"
-    feed: "https://emmas.site/blog/atom.xml"
     category: bloggers
 
   - name: "Mind Garden"
     url: "https://tracydurnell.com"
-    feed: "https://tracydurnell.com/feed/"
     category: bloggers
     desc: "Thinking and Learning In Public"
 
   - name: "This Week in the IndieWeb"
     url: "https://indieweb.org/this-week/"
-    feed: "https://indieweb.org/this-week/feed.xml"
     category: bloggers
     desc: "See what's been happening this week in the IndieWeb"
 
   - name: "Sameer Vasta — Flashing Palely in the Margins"
     url: "https://www.inthemargins.ca"
-    feed: "https://www.inthemargins.ca/feed.rss"
     category: bloggers
 
   - name: "Dave Rogers — Nice Marmot"
     url: "https://nice-marmot.net"
-    feed: "https://nice-marmot.net/rss.xml"
     category: bloggers
     desc: "Nice Marmot blog posts"
 
   - name: "Untangled"
     url: "https://untangled.substack.com"
-    feed: "https://untangled.substack.com/feed"
     category: bloggers
     desc: "A newsletter and podcast about our sociotechnical world, and how to change it"
 
   - name: "Anil Dash"
     url: "https://anildash.com"
-    feed: "https://anildash.com/rss/"
     category: bloggers
     desc: "A blog about making culture. Since 1999"
 
   - name: "Lloyd's Blog"
     url: "https://www.lloydkahn.com"
-    feed: "https://www.lloydkahn.com/feed/"
     category: bloggers
     desc: "Lloyd Kahn — author, photographer, and pioneer of the green building movement"
 
   - name: "Kevin Kelly — The Technium"
     url: "https://kk.org/thetechnium/"
-    feed: "https://feedpress.me/TheTechnium"
     category: bloggers
     desc: "Making the Inevitable Obvious"
 
   - name: "ongoing by Tim Bray"
     url: "https://www.tbray.org/ongoing/"
-    feed: "https://www.tbray.org/ongoing/ongoing.atom"
     category: bloggers
 
   - name: "giant Cypress"
     url: "https://giantcypress.net"
-    feed: "https://feeds.feedburner.com/giantcypress?format=xml"
     category: craft
     desc: "A monk asked Joshu, What is the meaning of Bodhidharma's coming to China? Joshu said, The oak tree in the garden."
 
   - name: "Euan The Potter"
     url: "https://euancraig.blogspot.com"
-    feed: "https://euancraig.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
     desc: "Born in Australia, Made in Japan"
    
 
   - name: "Patia Davis Pots"
     url: "https://patiapots.blogspot.com"
-    feed: "https://patiapots.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
     desc: "Earthenware & Porcelain"
 
   - name: "Paul Sellers Blog"
     url: "https://paulsellers.com"
-    feed: "https://paulsellers.com/feed/"
     category: craft
     desc: "A Lifestyle Woodworker"
     sidebar: true
 
   - name: "Mortise and Tenon Magazine"
     url: "https://mortiseandtenonmag.com"
-    feed: "https://mortiseandtenonmag.com/blogs/blog.atom"
     category: craft
     desc: "The blog of the Mortise & Tenon Magazine team"
 
   - name: "Lost Art Press"
     url: "https://blog.lostartpress.com"
-    feed: "https://blog.lostartpress.com/feed/"
     category: craft
 
   - name: "Jeremy Keith — Adactio"
     url: "https://adactio.com"
-    feed: "https://adactio.com/journal/rss"
     category: craft
     desc: "The online journal of Jeremy Keith, an author and web developer living in Brighton"
 
@@ -127,561 +109,461 @@ entries:
 
   - name: "Labor Limae"
     url: "http://laborlimaetoolworks.blogspot.com/"
-    feed: "http://laborlimaetoolworks.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
     desc: "A study of the aesthetico-political consequences of japanese saw sharpening — or something like that"
 
   - name: "Svend Bayer Pottery"
     url: "https://svendbayerpottery.wordpress.com"
-    feed: "https://svendbayerpottery.wordpress.com/feed/"
     category: craft
 
   - name: "#iHeartLutherie - Maegen Wells Guitars & Mandolins"
     url: "http://www.maegenwellsguitars.com/iheartlutherie/"
-    feed: "http://www.maegenwellsguitars.com/iheartlutherie?format=RSS"
     category: craft
 
   - name: "Musings from Big Pink"
     url: "http://musingsfrombigpink.blogspot.com/"
-    feed: "http://musingsfrombigpink.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
 
   - name: "Rude Mechanicals Press Blog"
     url: "https://rudemechanicalspress.com"
-    feed: "https://rudemechanicalspress.wordpress.com/feed/"
     category: craft
     desc: "In which 1snugthejoiner writes about woodworking, publishing, house renovations, cats and Shakespeare"
 
   - name: "Kamaka Pottery"
     url: "http://anagama-nz.blogspot.com/"
-    feed: "http://anagama-nz.blogspot.com/feeds/posts/default"
     category: craft
 
   - name: "Baldwin Maker"
     url: "http://baldwinmaker.blogspot.com/"
-    feed: "http://baldwinmaker.blogspot.com/feeds/posts/default"
     category: craft
 
   - name: "The Monastery"
     url: "http://milwaukeemonastery.blogspot.com/"
-    feed: "http://milwaukeemonastery.blogspot.com/feeds/posts/default?alt=rss"
     category: craft
 
   - name: "Collin Donnell"
     url: "https://collin.blog"
-    feed: "http://collindonnell.com/feed/"
     category: tech
     desc: "Freelance software developer from Portland, Oregon"
 
   - name: "Secret life of synthesizers"
     url: "https://secretlifeofsynthesizers.com"
-    feed: "http://secretlifeofsynthesizers.com/feed/"
     category: tech
 
 
   - name: "Ryan Mulligan"
     url: "https://ryanmulligan.dev"
-    feed: "https://ryanmulligan.dev/feed.xml"
     category: tech
 
   - name: "High Scalability"
     url: "http://highscalability.com/blog/"
-    feed: "http://feeds.feedburner.com/HighScalability"
     category: tech
 
   - name: "The Code Whisperer"
     url: "https://blog.thecodewhisperer.com/"
-    feed: "http://blog.thecodewhisperer.com/atom.xml"
     category: tech
 
   - name: "Colin Marshall"
     url: "http://blog.colinmarshall.org"
-    feed: "http://blog.colinmarshall.org/?feed=rss2"
     category: tech
     desc: "Notebook on Cities and Culture"
 
   - name: "All Things Distributed"
     url: "https://www.allthingsdistributed.com/"
-    feed: "https://www.allthingsdistributed.com/index.xml"
     category: tech
     desc: "Werner Vogels on building scalable and robust distributed systems"
 
   - name: "Ahmad Shadeed Blog"
     url: "https://ishadeed.com/"
-    feed: "http://ishadeed.com/feed.xml"
     category: tech
     desc: "Deep-dive CSS articles, modern CSS and visual CSS explanations"
 
   - name: "James Cridland"
     url: "https://james.cridland.net/"
-    feed: "https://james.cridland.net/index.xml"
     category: tech
     desc: "radio futurologist"
 
   - name: "Sebastiaan de With's blog"
     url: "http://dewith.com"
-    feed: "http://dewith.com/feed/"
     category: tech
     desc: "I'm a creative director, designer and design speaker, photographer and motorcycle traveler – originally from the Netherlands, now living in San Francisco, California"
 
   - name: "Writing by Bob Doto"
     url: "https://writing.bobdoto.computer"
-    feed: "https://writing.bobdoto.computer/feed/?type=rss"
     category: tech
 
   - name: "Abstractivate"
     url: "https://jessitron.com"
-    feed: "http://blog.jessitron.com/feeds/posts/default"
     category: tech
     desc: "symmathecist, in the medium of code"
 
   - name: "thesephist.com"
     url: "https://thesephist.com/"
-    feed: "https://thesephist.com/index.xml"
     category: tech
 
   - name: "Steven Garrity Acts of Volition"
     url: "https://actsofvolition.com"
-    feed: "https://actsofvolition.com/feed/"
     category: tech
 
   - name: "Matt Gemmell"
     url: "https://mattgemmell.scot/"
-    feed: "http://mattgemmell.com/feed"
     category: tech
     desc: "Thriller, Horror, and Suspense author"
 
   - name: "computers are bad"
     url: "https://computer.rip"
-    feed: "https://computer.rip/rss.xml"
     category: tech
     desc: "A newsletter on technology and its problems and also whatever else"
 
   - name: "And now it's all this"
     url: "https://leancrew.com/all-this/"
-    feed: "http://leancrew.com/all-this/feed/"
     category: tech
     desc: "I just said what I said and it was wrong. Or was taken wrong"
 
   - name: "Celso Martinho"
     url: "https://celso.io/"
-    feed: "https://celso.io/index.xml"
     category: tech
 
   - name: "Zach Leatherman"
     url: "https://www.zachleat.com/web/"
-    feed: "https://www.zachleat.com/web/feed/"
     category: tech
     desc: "A web development blog written by @zachleat"
 
   - name: "Beck Tench"
     url: "https://www.becktench.com/blog/"
-    feed: "https://www.becktench.com/blog?format=rss"
     category: tech
     desc: "This is a blog written by Beck Tench"
 
   - name: "Josh Collinsworth"
     url: "https://joshcollinsworth.com"
-    feed: "https://joshcollinsworth.com/rss"
     category: web
 
   - name: "Michael Tsai"
     url: "https://mjtsai.com/blog/"
-    feed: "https://mjtsai.com/blog/feed/"
     category: bloggers
 
   - name: "Jack Baty"
     url: "https://baty.net"
-    feed: "https://baty.net/feed/"
     category: bloggers
 
   - name: "Brent Simmons — inessential"
     url: "https://inessential.com"
-    feed: "https://inessential.com/xml/rss.xml"
     category: bloggers
     desc: "Brent Simmons's weblog"
 
   - name: "BrettTerpstra.com"
     url: "https://brettterpstra.com"
-    feed: "https://brett.trpstra.net/brettterpstra"
     category: bloggers
 
   - name: "CogZest"
     url: "https://cogzest.com"
-    feed: "https://cogzest.com/feed/"
     category: bloggers
     desc: "Thrive in the Sea of Knowledge"
 
   - name: "The Eclectic Light Company"
     url: "https://eclecticlight.co"
-    feed: "https://eclecticlight.co/feed/"
     category: bloggers
     desc: "Macs, painting, and more"
 
   - name: "Molly White"
     url: "https://blog.mollywhite.net"
-    feed: "https://blog.mollywhite.net/feed.xml"
     category: bloggers
 
   - name: "Mark Bernstein"
     url: "https://markbernstein.org"
-    feed: "https://markbernstein.org/news.rss"
     category: bloggers
     desc: "Hypertext research"
 
   - name: "Tao of Mac"
     url: "https://taoofmac.com"
-    feed: "https://taoofmac.com/atom.xml"
     category: bloggers
 
   - name: "Austin Kleon"
     url: "https://austinkleon.com"
-    feed: "https://austinkleon.com/feed/"
     category: bloggers
 
   - name: "Ben Thompson — Stratechery"
     url: "https://stratechery.com"
-    feed: "https://stratechery.com/feed/"
     category: bloggers
     desc: "On the business, strategy, and impact of technology"
 
   - name: "The Hypothesis"
     url: "https://buttondown.com/thehypothesis"
-    feed: "https://buttondown.com/thehypothesis/rss"
     category: bloggers
     desc: "A newsletter by Annalee Newitz"
 
   - name: "Cal Newport"
     url: "https://calnewport.com"
-    feed: "https://calnewport.com/home-page/feed/"
     category: bloggers
 
   - name: "Julia Evans"
     url: "https://jvns.ca"
-    feed: "https://jvns.ca/atom.xml"
     category: bloggers
 
   - name: "Ethan Marcotte"
     url: "https://ethanmarcotte.com"
-    feed: "https://ethanmarcotte.com/wrote/feed.xml"
     category: bloggers
 
   - name: "CSS In Real Life"
     url: "https://css-irl.info"
-    feed: "https://css-irl.info/rss.xml"
     category: bloggers
     desc: "Tips, tricks and tutorials on the web's most beautiful language"
 
   - name: "A List Apart"
     url: "https://alistapart.com"
-    feed: "https://feeds.feedburner.com/alistapart/main"
     category: bloggers
     desc: "Articles for people who make web sites"
 
   - name: "Laura Hilliger"
     url: "https://www.laurahilliger.com"
-    feed: "https://www.laurahilliger.com/feed/"
     category: bloggers
 
   - name: "starbreaker.org"
     url: "https://starbreaker.org/grimoire/entries/index.html"
-    feed: "https://starbreaker.org/feeds/everything.xml"
     category: bloggers
     desc: "a full-text feed containing everything but the kitchen sink"
 
 
   - name: "but she's a girl..."
     url: "https://www.rousette.org.uk/"
-    feed: "https://www.rousette.org.uk/index.xml"
     category: bloggers
 
   - name: "Jenny Zhang The Roof is on Phire"
     url: "https://phirephoenix.com/"
-    feed: "https://phirephoenix.com/feed.xml"
     category: bloggers
 
   - name: "Daniel Siepmann - Coding is Art"
     url: "https://daniel-siepmann.de/index.html"
-    feed: "https://daniel-siepmann.de/rss-feed/blog-posts.xml"
     category: bloggers
     desc: "List of blog posts at daniel-siepmann.de"
 
   - name: "Tantek Çelik"
     url: "https://tantek.com/"
-    feed: "https://tantek.com/updates.atom"
     category: bloggers
 
   - name: "Rosemary Orchard"
     url: "https://rosemaryorchard.com/"
-    feed: "https://rosemaryorchard.com/feed.xml"
     category: bloggers
 
   - name: "Rebecca Toh"
     url: "https://rebeccatoh.co"
-    feed: "https://rebeccatoh.co/feed/"
     category: bloggers
 
   - name: "from jason"
     url: "https://fromjason.xyz/"
-    feed: "https://www.fromjason.xyz/feed/feed.xml"
     category: bloggers
 
   - name: "Jennifer Parsons Pixel•Paper•Yarn"
     url: "http://pixelpaperyarn.rocks"
-    feed: "http://pixelpaperyarn.rocks/feed/"
     category: bloggers
     desc: "I Make Things"
 
   - name: "James G"
     url: "https://jamesg.blog/"
-    feed: "https://granary.io/url?input=html&output=rss&url=https://jamesg.blog"
     category: bloggers
 
   - name: "Lukas Mathis ignorethecode.net"
     url: "http://ignorethecode.net"
-    feed: "http://feeds.feedburner.com/IgnoreTheCode"
     category: bloggers
     desc: "Essays on usability, programming, and other nerd topics"
 
   - name: "Carol Gilabert's Blog"
     url: "https://carol.gg/"
-    feed: "https://carol.gg/feed.xml"
     category: bloggers
     desc: "And this is my little home on the internet"
 
   - name: "Take on Rules"
     url: "https://takeonrules.com/"
-    feed: "https://takeonrules.com/index.xml"
     category: bloggers
 
   - name: "Giles Turnbull"
     url: "https://gilest.org"
-    feed: "https://gilest.org/feed/index.xml"
     category: bloggers
     desc: "What's new at gilest.org"
 
   - name: "Holmgren Design"
     url: "https://holmgren.com.au"
-    feed: "https://holmgren.com.au/feed/"
     category: earth
 
   - name: "Milkwood Permaculture"
     url: "https://www.milkwood.net"
-    feed: "https://www.milkwood.net/feed/"
     category: earth
     desc: "Skills and stories for growing, designing + living like it matters"
 
   - name: "The urban guide to becoming self-sufficientish"
     url: "https://www.selfsufficientish.com"
-    feed: "https://www.selfsufficientish.com/main/feed/"
     category: earth
     desc: "Urban Homesteading on a budget"
 
   - name: "Scatterseed Project"
     url: "https://www.scatterseedproject.org"
-    feed: "https://www.scatterseedproject.org/blog?format=RSS"
     category: earth
 
   - name: "Kitchen Counter Culture"
     url: "https://kitchencounterculture121.wordpress.com"
-    feed: "http://kitchencounterculture121.wordpress.com/feed/"
     category: earth
 
   - name: "Off the Grid - Living Offgrid Affordably"
     url: "http://offgrid.weebly.com/living-offgrid-affordably"
-    feed: "http://offgrid.weebly.com/1/feed"
     category: earth
     desc: "Living Offgrid Affordably"
 
   - name: "Earth Work"
     url: "http://earthwork7.blogspot.com/"
-    feed: "http://earthwork7.blogspot.com/feeds/posts/default?alt=rss"
     category: earth
     desc: "This is the blog of Mark Smalley, a ceramic artist based in Cheshire, England"
 
   - name: "Temperate Climate Permaculture"
     url: "http://tcpermaculture.blogspot.com/"
-    feed: "http://tcpermaculture.blogspot.com/feeds/posts/default?alt=rss"
     category: earth
     desc: "A single resource on gardening, farming, homesteading, and self-sufficiency using Permaculture principles designed for temperate climates"
 
   - name: "Verge Permaculture"
     url: "https://vergepermaculture.ca/"
-    feed: "https://vergepermaculture.ca/feed/"
     category: earth
     desc: "Create Your Sustainable Future & Meaningful Life"
 
   - name: "Homeplace Earth"
     url: "https://homeplaceearth.wordpress.com"
-    feed: "http://homeplaceearth.wordpress.com/feed/"
     category: earth
     desc: "Education and Design for a Sustainable World"
 
   - name: "The Contrary Farmer"
     url: "https://thecontraryfarmer.wordpress.com"
-    feed: "http://thecontraryfarmer.wordpress.com/feed/"
     category: earth
     desc: "Gene Logsdon Memorial Blogsite"
 
   - name: "LensCulture"
     url: "https://www.lensculture.com"
-    feed: "https://www.lensculture.com/feeds/feed.rss"
     category: photography
     desc: "The most comprehensive source on contemporary photography"
 
   - name: "Have Camera Will Travel"
     url: "https://havecamerawilltravel.com"
-    feed: "https://havecamerawilltravel.com/rss"
     category: photography
     desc: "David Coleman Photography"
 
   - name: "Aperture"
     url: "https://aperture.org"
-    feed: "https://aperture.org/feed/"
     category: photography
     desc: "Publisher and Center for the Photo Community"
 
   - name: "Joe Redski"
     url: "https://joeredski.com"
-    feed: "https://joeredski.com/blog?format=rss"
     category: photography
 
   - name: "Teju Cole"
     url: "https://www.tejucole.com"
-    feed: "https://www.tejucole.com/feed/"
     category: photography
 
   - name: "Mountain Photography Workshop"
     url: "https://www.mountainphotographyworkshop.com"
-    feed: "https://www.mountainphotographyworkshop.com/blog-feed.xml"
     category: photography
 
   - name: "Ming Thein Photographer"
     url: "https://blog.mingthein.com"
-    feed: "https://blog.mingthein.com/feed/"
     category: photography
     desc: "No longer updated but still an amazing resource"
 
   - name: "Luminous Landscape"
     url: "https://luminous-landscape.com"
-    feed: "https://luminous-landscape.com/feed/"
     category: photography
     desc: "The Photographer's Knowledge Resource"
 
   - name: "Meandering Passage"
     url: "https://meanderingpassage.com"
-    feed: "https://meanderingpassage.com/feed/"
     category: photography
     desc: "We live life moving forward and often only comprehend it looking back"
     sidebar: true
 
   - name: "Cristian Sorega Photography"
     url: "https://ricoh-gr-diary.blogspot.com/"
-    feed: "http://ricoh-gr-diary.blogspot.com/feeds/posts/default"
     category: photography
     desc: "One day, one picture"
 
   - name: "Dan Bailey's Adventure Photography Blog"
     url: "https://danbaileyphoto.com/blog"
-    feed: "https://danbaileyphoto.com/blog/feed/"
     category: photography
     desc: "Exploring the World of Outdoor Photography with Tips, News, Imagery and Insight"
 
   - name: "Roel.io"
     url: "https://roel.io/"
-    feed: "https://roel.io/feed/"
     category: photography
     desc: "Learning a little every day"
 
   - name: "Scott Davenport Photo"
     url: "https://scottdavenportphoto.com/blog/"
-    feed: "https://scottdavenportphoto.com/blog?format=rss"
     category: photography
     desc: "Free photography tutorials and articles about photography from Scott Davenport"
 
   - name: "deep groove"
     url: "http://coolcatcartmel.blogspot.com/"
-    feed: "http://coolcatcartmel.blogspot.com/feeds/posts/default"
     category: music
 
   - name: "Eric Harvey"
     url: "https://ericdharvey.com"
-    feed: "https://ericdharvey.com/feed/"
     category: music
 
   - name: "SuperMegaUltraGroovy"
     url: "https://supermegaultragroovy.com"
-    feed: "http://supermegaultragroovy.com/feed/"
     category: music
 
   - name: "ROUGH TYPE"
     url: "https://www.roughtype.com"
-    feed: "https://www.roughtype.com/?feed=rss2"
     category: opinion
     desc: "Nicholas Carr's blog"
 
   - name: "L. M. Sacasas — The Convivial Society"
     url: "https://theconvivialsociety.substack.com"
-    feed: "https://theconvivialsociety.substack.com/feed"
     category: opinion
     desc: "Thinking about technology, society, and the good life"
     sidebar: true
 
   - name: "George Monbiot"
     url: "https://www.monbiot.com"
-    feed: "https://feeds.feedburner.com/Monbiotcom"
     category: opinion
     desc: "International and British politics, arranged by topic"
 
   - name: "Ian Welsh"
     url: "https://www.ianwelsh.net"
-    feed: "https://www.ianwelsh.net/feed/"
     category: opinion
     desc: "The horizon is not so far as we can see, but as far as we can imagine"
 
   - name: "Subtraction.com"
     url: "https://www.subtraction.com"
-    feed: "https://www.subtraction.com/feed/"
     category: opinion
     desc: "Khoi Vinh's Web site"
 
   - name: "Douglas Rushkoff"
     url: "https://rushkoff.com"
-    feed: "https://rushkoff.com/feed/"
     category: opinion
     desc: "Author, teacher, and documentarian"
 
   - name: "Jeremy Lent — Patterns of Meaning"
     url: "https://patternsofmeaning.com"
-    feed: "https://patternsofmeaning.com/feed/"
     category: opinion
     desc: "Exploring the patterns of meaning that shape our world"
 
   - name: "Japan Optimist"
     url: "https://japanoptimist.substack.com"
-    feed: "https://japanoptimist.substack.com/feed"
     category: opinion
     desc: "Japan analysis and insights"
 
   - name: "TidBITS"
     url: "https://tidbits.com/"
-    feed: "https://tidbits.com/feed/?memberkey=c07e8347b56e3ce70473eca58011ad64"
     category: opinion
     desc: "Coverage of everything Apple for 35 years"
 
   - name: "Wait But Why"
     url: "https://waitbutwhy.com/"
-    feed: "https://waitbutwhy.com/feed"
     category: opinion
 
   - name: "Goldmark TV"
     url: "https://www.goldmarkart.com/blogs/goldmark-tv"
-    feed: "https://www.goldmarkart.com/blogs/goldmark-tv.atom"
     category: art
 
   - name: "Discover Goldmark"
     url: "https://www.goldmarkart.com/blogs/discover"
-    feed: "https://www.goldmarkart.com/blogs/discover.atom"
     category: art
 
   - name: "Olia Lialina"
@@ -691,40 +573,33 @@ entries:
 
   - name: "Becoming Minimalist"
     url: "https://www.becomingminimalist.com"
-    feed: "https://feeds.feedburner.com/becomingminimalistcom"
     category: life
     desc: "Own less. Live more."
 
   - name: "Open Culture"
     url: "https://www.openculture.com"
-    feed: "https://feeds.feedburner.com/OpenCulture"
     category: life
     desc: "The best free cultural & educational media on the web"
 
   - name: "The Dark Mountain Project"
     url: "https://dark-mountain.net"
-    feed: "https://dark-mountain.net/feed/"
     category: life
 
   - name: "Deep Kyoto"
     url: "https://www.deepkyoto.com"
-    feed: "https://www.deepkyoto.com/feed/"
     category: travel
     desc: "Good places, good people"
 
   - name: "Sydney Zen Centre"
     url: "https://szc.org.au"
-    feed: "https://szc.org.au/feed/"
     category: spirit
     desc: "Australia's original Zen Buddhist community"
 
   - name: "Zen Open Circle"
     url: "https://www.zenopencircle.org.au"
-    feed: "https://www.zenopencircle.org.au/blog-feed.xml"
     category: spirit
 
   - name: "Christopher Titmuss Dharma Blog"
     url: "https://christophertitmussblog.org"
-    feed: "https://christophertitmussblog.org/feed"
     category: spirit
     desc: "A Buddhist Perspective"

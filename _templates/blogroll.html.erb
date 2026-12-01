@@ -38,13 +38,11 @@
 
       <ul class="blogroll-grid grid container" id="blogroll">
 <%- entries.each do |entry| -%>
-        <li class="blogroll-item" data-category="<%= h(entry['category'].to_s) %>" data-feed="<%= h(entry['feed'].to_s) %>">
+        <li class="blogroll-item" data-category="<%= h(entry['category'].to_s) %>">
           <span class="blogroll-item__cat"><%= h(entry['category'].to_s) %></span>
           <a class="blogroll-item__name" href="<%= h(entry['url'].to_s) %>" target="_blank" rel="noopener"><%= h(entry['name'].to_s) %></a>
 <%- if entry['desc'] -%>
           <p class="blogroll-item__desc"><%= h(entry['desc']) %></p>
-<%- else -%>
-          <p class="blogroll-item__desc"></p>
 <%- end -%>
         </li>
 <%- end -%>

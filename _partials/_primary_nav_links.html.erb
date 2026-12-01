@@ -1,0 +1,7 @@
+<%- nav = defined?(current) ? current : nil
+    header_items = renderer.nav_data['header'] || [] -%>
+        <ul>
+<%- header_items.each do |item| -%>
+          <li><a class="text-label text-label--lg<%= ' is-current-section' if nav && nav == item['current'] %>" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if renderer.current_page?(item['href']) %>><%= item['label'] %></a></li>
+<%- end -%>
+        </ul>

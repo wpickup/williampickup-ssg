@@ -40,7 +40,7 @@ a:hover {
   text-decoration-color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
 
-.site-header a, .site-footer a, .main-nav a, .nav-toggle,
+.site-header a, .site-footer a, .main-nav a,
 .filter-btn, .post-nav a, .post-back,
 .contact-link, .site-title, .page-hero a, .post-header__meta a,
 .blog-topics a, .post-tags a, .archive-year-link {

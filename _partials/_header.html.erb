@@ -2,14 +2,9 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="<%= root %>index.html" class="site-title"<%= ' aria-current="page"' if renderer.current_page?('index.html') %>>William Pickup</a>
-<%- nav = defined?(current) ? current : nil
-    header_items = renderer.nav_data['header'] || [] -%>
-      <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
-        <ul>
-<%- header_items.each do |item| -%>
-          <li><a class="text-label text-label--lg<%= ' is-current-section' if nav && nav == item['current'] %>" href="<%= root %><%= item['href'] %>"<%= ' aria-current="page"' if renderer.current_page?(item['href']) %>><%= item['label'] %></a></li>
-<%- end -%>
-        </ul>
+<%- links = renderer.partial('primary_nav_links', root: root, current: defined?(current) ? current : nil) -%>
+      <nav class="main-nav desktop-nav" id="primary-navigation" aria-label="Primary navigation">
+<%= links -%>
       </nav>
       <button class="theme-toggle" aria-label="Toggle colour theme" title="Toggle light/dark">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -27,9 +22,14 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-label="Toggle navigation">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </summary>
+        <nav class="main-nav" aria-label="Primary navigation">
+<%= links -%>
+        </nav>
+      </details>
     </div>
   </header>

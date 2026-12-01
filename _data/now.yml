@@ -1,12 +1,16 @@
 ---
 # Available keys under `sections` (any may be omitted — templates check
 # presence before rendering):
+#   location        — shown in the home masthead and /now
+#   listening_to    — shown in the home masthead and /now
 #   making          — shown on home page and /now
 #   travelling      — shown on home page and /now
 #   growing         — shown on /now only
 #   thinking_about  — shown on /now only
 updated: '2026-05-01'
 sections:
+  location: Sydney, Australia
+  # listening_to: Add a track, album, or artist here.
   making: I’m collaborating on an entry for the Northern Beaches Environmental Art
     Prize. I’m also continuing to develop this site iteratively
   travelling: 'We’re having a few quieter months at home before setting off on the

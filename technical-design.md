@@ -142,7 +142,6 @@ COPYRIGHT_YEAR = Date.today.year
 DEFAULT_OG_IMAGE  = "#{SITE_URL}/assets/WP-at-Stromlo.webp"  # og:image fallback
 THEME_COLOR_LIGHT = '#f5f3ee'   # <meta name="theme-color"> and manifest.json
 THEME_COLOR_DARK  = '#1c1916'
-LISTENBRAINZ_USER = 'Wpickup'   # home page "Listening to" line; '' disables it
 REPO_URL          = 'https://github.com/wpickup/williampickup-ssg'  # footer commit link
 ```
 

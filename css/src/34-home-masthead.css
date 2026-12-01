@@ -44,6 +44,12 @@
   margin: 0;
 }
 
+.home-masthead__intro .home-masthead__status {
+  margin-top: 0.4rem;
+  font-size: var(--label-md);
+  color: var(--ink-light);
+}
+
 /* NOW STRIP — item styling reused inside the home sidebar's .sidebar-now card
    (see HOMEPAGE SIDEBAR below); the old horizontal strip wrapper/label/more
    link this was originally built for no longer exist. */

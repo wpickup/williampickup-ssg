@@ -50,9 +50,12 @@
         </div>
         <div class="home-masthead__intro">
           <p><%= SITE_DESC %></p>
-          <br/>
-          <p class="location-ticker" id="location-ticker" hidden aria-live="polite"></p>
-          <p class="listening-to" id="listening-to" data-user="<%= LISTENBRAINZ_USER %>" hidden aria-live="polite"></p>
+<%- unless sections['location'].to_s.empty? -%>
+          <p class="home-masthead__status"><%= h(sections['location']) %></p>
+<%- end -%>
+<%- unless sections['listening_to'].to_s.empty? -%>
+          <p class="home-masthead__status">Listening to <%= h(sections['listening_to']) %></p>
+<%- end -%>
         </div>
       </header>
 

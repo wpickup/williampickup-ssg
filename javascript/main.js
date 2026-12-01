@@ -70,34 +70,17 @@
     onScroll();
   }
 
-  /* ── Mobile nav toggle ── */
-  const toggle = document.querySelector('.nav-toggle');
-  const nav    = document.querySelector('.main-nav');
-  if (header && toggle && nav) {
-    const mobile = window.matchMedia('(max-width: 640px)');
-    const setMenuOpen = open => {
-      toggle.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('open', open);
-    };
-
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      setMenuOpen(open);
-      if (open) nav.querySelector('a')?.focus();
+  /* ── Mobile navigation ── */
+  const menu = document.querySelector('.mobile-menu');
+  if (menu) {
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
     });
-    header.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-      setMenuOpen(false);
-      toggle.focus();
+    menu.addEventListener('focusout', event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
     });
-    header.addEventListener('focusout', event => {
-      if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
-    });
-    nav.addEventListener('click', event => {
-      if (event.target.closest('a')) setMenuOpen(false);
-    });
-    mobile.addEventListener('change', () => setMenuOpen(false));
-    header.classList.add('nav-enhanced');
   }
 
   /* ── Scroll-reveal: fade + rise elements into view ─────────────────
@@ -370,97 +353,4 @@
       })
       .catch(() => {});
   })();
-
-  /* ── Location ticker ────────────────────────────────────────────────
-     Home page only. Fetches current temperature from Open-Meteo (free,
-     no key, CORS-friendly) and shows coordinates + temp + local time.
-     Hidden element revealed on success; silent failure on any error.
-  ──────────────────────────────────────────────────────────────────── */
-  (function initLocationTicker() {
-    const el = document.getElementById('location-ticker');
-    if (!el) return;
-
-    const LAT  = -33.767;
-    const LON  = 151.283;
-    const TZ   = 'Australia/Sydney';
-
-    function toDMS(deg, posDir, negDir) {
-      const d   = Math.floor(Math.abs(deg));
-      const mf  = (Math.abs(deg) - d) * 60;
-      const m   = Math.floor(mf);
-      const dir = deg >= 0 ? posDir : negDir;
-      return d + '°' + (m < 10 ? '0' : '') + m + '′' + dir;
-    }
-
-    function localTime() {
-      return new Date().toLocaleTimeString('en-AU', {
-        timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true
-      }).replace(/\s?[AP]M/, m => m.trim().toLowerCase());
-    }
-
-    const url = 'https://api.open-meteo.com/v1/forecast'
-      + '?latitude=' + LAT + '&longitude=' + LON
-      + '&current=temperature_2m&timezone=' + encodeURIComponent(TZ);
-
-    fetch(url)
-      .then(r => r.json())
-      .then(data => {
-        const temp = Math.round(data.current.temperature_2m);
-        const lat  = toDMS(LAT, 'N', 'S');
-        const lon  = toDMS(LON, 'E', 'W');
-        const text = lat + ' ' + lon + ' · ' + temp + '°C · ' + localTime();
-        const sep  = '             ';
-        const track = document.createElement('span');
-        track.className = 'location-ticker__track';
-        track.textContent = text + sep + text + sep;
-        el.textContent = '';
-        el.appendChild(track);
-        el.hidden = false;
-        requestAnimationFrame(() => el.classList.add('is-loaded'));
-      })
-      .catch(() => {});
-  })();
-
-  /* ── Listening to ────────────────────────────────────────────────────
-     Home page only. Polls ListenBrainz's playing-now endpoint (free,
-     no key, CORS-friendly) and shows track + artist when something is
-     actively playing. No-ops entirely if data-user is blank (not yet
-     configured) or the API has nothing playing. Silent failure on any
-     error, matching the location ticker's pattern.
-  ──────────────────────────────────────────────────────────────────── */
-  (function initListeningTo() {
-    const el = document.getElementById('listening-to');
-    if (!el) return;
-    const user = el.dataset.user;
-    if (!user) return;
-
-    function esc(str) {
-      return String(str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function render() {
-      const url = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(user) + '/playing-now';
-      fetch(url)
-        .then(r => r.json())
-        .then(data => {
-          const listens = data.payload && data.payload.listens;
-          if (!listens || !listens.length) return;
-          const meta   = listens[0].track_metadata || {};
-          const track  = meta.track_name;
-          const artist = meta.artist_name;
-          if (!track || !artist) return;
-          el.innerHTML = 'Listening to <strong>' + esc(track) + '</strong> by ' + esc(artist);
-          el.hidden = false;
-          requestAnimationFrame(() => el.classList.add('is-loaded'));
-        })
-        .catch(() => {});
-    }
-
-    render();
-    // Re-check periodically in case a track starts after page load —
-    // no need to be aggressive, this is a passive status line not a player.
-    setInterval(render, 60000);
-  })();
-
 })();

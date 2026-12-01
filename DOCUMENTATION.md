@@ -818,17 +818,7 @@ tags: [travel, coast]
 
 Set both dimensions to let the browser reserve the correct space while the photo loads. Each photo gets its own page at `/photos/slug.html`. All photos appear on `/gallery.html`. Unlike posts, photos have no draft state. A photo's `series` has nothing to do with post [series](#series); the only value the builder uses is `highlights`.
 
-An optional `image_sources` map lists actual pixel widths and site-relative files under `assets/`. The homepage, photo detail page, Highlights grid, and Highlights cover on the Gallery index share these candidates. Export the smaller candidates from the profiled original, converting to Display P3 and retaining the ICC profile. Use the original as the largest entry to preserve the full-size rendering. Photos without this map use the existing image delivery for each page.
-
-```yaml
-image_sources:
-  400: assets/hero/photo-400.jpg
-  800: assets/hero/photo-800.jpg
-  1200: assets/hero/photo-1200.jpg
-  1400: assets/hero/photo-original.jpg
-```
-
-To export smaller variants at build time, add `responsive_image` instead of listing prebuilt files. All Gallery Highlights photos use build-time exports. Use a web-ready local image and list the desired widths. Include `source_colour_space: srgb` only when an untagged source is known or deliberately interpreted as sRGB. The original is served at its native width.
+The homepage, photo detail page, Highlights grid, and Highlights cover on the Gallery index share the generated image candidates. All Gallery Highlights photos use build-time exports. Use a web-ready local image and list the desired widths. Include `source_colour_space: srgb` only when an untagged source is known or deliberately interpreted as sRGB. The original is served at its native width.
 
 ```yaml
 responsive_image:
@@ -897,9 +887,7 @@ draft: true         # optional — see "Drafts"
 
 `_templates/home.html.erb` assembles the home page from several sources. Nothing needs to be configured separately:
 
-- **Masthead**: the site name and `SITE_DESC` from `build.rb`, plus two live status lines filled in by `main.js`. Each stays hidden unless it loads:
-  - a **location ticker** showing coordinates, current temperature (from the free Open-Meteo API) and Sydney local time. The coordinates and timezone are hard-coded in `initLocationTicker` in `javascript/main.js`.
-  - a **"Listening to"** line from ListenBrainz's playing-now API, for the user in `LISTENBRAINZ_USER` in `build.rb`, re-checked every 60 seconds. Set the constant to `''` to turn it off.
+- **Masthead**: the site name, `SITE_DESC`, and optional `location` and `listening_to` lines from `_data/now.yml`.
 - **Hero image**: the first photo with `featured: true`, if there is one.
 - **Recent writing**: the six newest posts, as cards.
 - **Sidebar cards**, in order:
@@ -919,13 +907,15 @@ Edit `_data/now.yml`:
 ```yaml
 updated: 2026-06-17
 sections:
+  location: "Sydney, Australia"
+  listening_to: "Artist or album"
   making: "What you're making right now."
   travelling: "Where you're travelling or planning to go."
   growing: "What's happening in the garden."
   thinking_about: "What's on your mind."
 ```
 
-`making` and `travelling` also appear in the home page's Now sidebar card; `growing` and `thinking_about` are shown on `/now.html` only. Books with `on_now_page: true` appear automatically in the Reading section (whatever their `status` — see [Books](#books)). Any section may be omitted; templates check before rendering.
+`making` and `travelling` also appear in the home page's Now sidebar card; `growing` and `thinking_about` are shown on `/now.html` only. Books with `on_now_page: true` appear automatically in the Reading section (whatever their `status` — see [Books](#books)). `location` and `listening_to` also appear in the home masthead. Any section may be omitted.
 
 **Plain text only — no links or markdown.** Each section is passed through `h()` (HTML-escape) before output, so `[a link](https://...)` or `<a href="...">` renders as literal text, not a clickable link. This is deliberate — YAML strings are simpler to write than markdown-in-YAML — but it does mean you can't casually drop a link into a `/now` update the way you might in a post. If you want to point somewhere, write the URL out in full as plain text (`see https://example.com`), or write the news as a short note or post instead, both of which do support markdown.
 
@@ -944,7 +934,6 @@ filters:
 entries:
   - name: "The Marginalian"
     url: "https://www.themarginalian.org"
-    feed: "https://feeds.feedburner.com/brainpickings/rss"
     category: life
     desc: "Maria Popova — marginalia on the search for meaning."
     sidebar: true      # optional — also list this entry in the home page's Blogroll card
@@ -952,7 +941,6 @@ entries:
 
 `filters` lists every category used for the page's filter buttons — a category on an entry that isn't in `filters` won't get a working filter button. `desc` and `sidebar` are optional.
 
-`feed` is the site's RSS/Atom URL. `javascript/blogroll.js` uses it to show each blog's most recent post. Most feeds don't send CORS headers, so the browser fetches them through a small Cloudflare Worker, `wp-feed-proxy.williampickup.workers.dev`, whose source is in `worker/`. The Worker returns just the latest entry as JSON and caches it for two hours. It's deployed separately with `wrangler` (see `worker/README.md`), not by the site's deploy workflow. The page also loads its own stylesheet, `css/blogroll.css`.
 
 The `/blogroll.html` page is rendered entirely from `blogroll.yml`. `_pages/blogroll.md` holds only the page's front matter (title, description, template), so add or edit blogs in the yml, not the Markdown file.
 
@@ -1015,13 +1003,22 @@ Use `bundle exec ruby build.rb` for HTML-only builds. This recreates the output 
 
 ## Previewing locally
 
+On this Mac, Apache serves the generated preview at [localhost/williampickup.org/_site/](http://localhost/williampickup.org/_site/). Build and index it from the repository root:
+
 ```bash
-python3 -m http.server 4567 --directory ~/Sites/williampickup.org/_site
+./deploy.sh --apache
+./deploy.sh --apache --drafts
 ```
 
-Then open `http://localhost:4567` in your browser. The Nova tasks write to `~/Sites/williampickup.org/_site` by default (set in `.nova/Scripts/config.sh`).
+Both commands write to `~/Sites/williampickup.org/_site`, which is also the Nova tasks' default output. The second command includes drafts.
 
-`.claude/launch.json` defines the same server (`ssg-preview`, port 4567, serving `~/Sites/williampickup.org/_site`). A plain `ruby build.rb` or `./deploy.sh` without `SSG_OUT_DIR` writes to `_out/` instead; to preview that, serve `_out/` (`python3 -m http.server 4567 --directory _out`).
+For a preview without Apache, run `./deploy.sh` and serve its default output:
+
+```bash
+ruby -run -e httpd _out -p 8000
+```
+
+Open [localhost:8000](http://localhost:8000/). The `ssg-preview` configuration in `.claude/launch.json` serves the Nova output on port 4567.
 
 ---
 
@@ -1151,7 +1148,7 @@ Indexing options live in `pagefind.yml` in the project root, which Pagefind read
 - **Templates** live in `_templates/` as `.html.erb` files, with shared templates where page types use the same markup. For example, `taxonomy.html.erb` renders both topic and category archives.
 - **Partials** (head, header, footer, post card, note card, journey card, book entry) live in `_partials/`
 - **CSS** lives in `css/src/` as small fragments that `build.rb` assembles into several stylesheets, one core file plus bundles that each page loads as needed. Edit a fragment and rebuild to see changes — see [How the CSS is organised](#how-the-css-is-organised) below. `css/blogroll.css` is the one stylesheet kept as a single file; the blogroll page loads it via the head partial's `extra_css` option.
-- **JavaScript**: `javascript/main.js` handles the theme toggle, mobile nav, scroll-reveal, quotebacks, blog filtering, webmentions and the home page status lines. `javascript/blogroll.js` handles blogroll filtering and latest-post lookups.
+- **JavaScript**: `javascript/main.js` handles the theme toggle, mobile nav, scroll-reveal, quotebacks, blog filtering, and webmentions. `javascript/blogroll.js` handles blogroll filtering.
 - **Structured data**: the home page embeds `WebSite`/`Person` JSON-LD. Topic, category, series, journey, photo and gallery-highlights pages emit `BreadcrumbList` JSON-LD through `renderer.breadcrumb_ld([[name, url], …])`; pass `nil` as the URL for the current page.
 
 After editing a template or CSS file, just run `ruby build.rb` again.
@@ -1171,7 +1168,7 @@ Every page loads `site.css` (the core), then the bundles for its page type, then
 | `article.css` | post header, body, figures, footer and prev/next, part labels | post, journey |
 | `webmentions.css` | webmentions | post |
 | `notes.css` | notes and the notes list | note, notes |
-| `home.css` | masthead, sidebar, location ticker, "Listening to" | home |
+| `home.css` | masthead, sidebar, and static Now lines | home |
 | `gallery.css` | gallery cards, photo tiles, photo page | gallery, gallery highlights, photo |
 | `reading.css` | books and the /now page | reading, book, now |
 | `bio.css` | bio and bio photo | bio |

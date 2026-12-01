@@ -31,6 +31,14 @@
         <p class="now-updated">Updated <%= updated.strftime('%B %Y') %></p>
 <%- end -%>
 
+<%- { 'location' => 'Location', 'listening_to' => 'Listening to' }.each do |key, label|
+      next if sections[key].to_s.empty? -%>
+        <section class="now-section" aria-labelledby="now-<%= key %>">
+          <h2 class="now-section__label text-label text-label--sm" id="now-<%= key %>"><%= label %></h2>
+          <div class="now-section__content"><p><%= h(sections[key]) %></p></div>
+        </section>
+<%- end -%>
+
 <%- if sections['making'] -%>
         <section class="now-section" aria-labelledby="now-making">
           <h2 class="now-section__label text-label text-label--sm" id="now-making">Making</h2>

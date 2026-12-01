@@ -30,10 +30,6 @@ DEFAULT_OG_IMAGE = "#{SITE_URL}/assets/WP-at-Stromlo.webp"
 THEME_COLOR_LIGHT = '#f5f3ee'
 THEME_COLOR_DARK  = '#1c1916'
 
-# ListenBrainz username for the home page "listening to" widget. Leave blank
-# until Apple Music is scrobbling there — the widget silently no-ops without it.
-LISTENBRAINZ_USER = 'Wpickup'
-
 # Public source repo — the footer links BUILD_SHA to its commit page here.
 REPO_URL = 'https://github.com/wpickup/williampickup-ssg'
 
@@ -177,7 +173,7 @@ module ResponsiveImage
   def load_responsive_image(frontmatter)
     @image_width = Integer(frontmatter['image_width'], exception: false)
     @image_height = Integer(frontmatter['image_height'], exception: false)
-    @image_sources = frontmatter['image_sources'].is_a?(Hash) ? frontmatter['image_sources'] : {}
+    @image_sources = {}
     @responsive_image = frontmatter['responsive_image']
   end
 end
@@ -631,8 +627,7 @@ CSS_BUNDLES = {
   'layout-photo-essay.css' => %w[40-layout-photo-essay],
   'layout-dispatch.css'    => %w[41-layout-dispatch],
   'notes.css'              => %w[05-notes-list-text 07-note-single 35-notes-listing],
-  'home.css'               => %w[21-gallery-items 34-home-masthead 36-home-posts-sidebar
-                                 47-location-ticker 48-listening-to],
+  'home.css'               => %w[21-gallery-items 34-home-masthead 36-home-posts-sidebar],
   'gallery.css'            => %w[21-gallery-items 21a-gallery-cards 21b-gallery-image-page],
   'reading.css'            => %w[26-now-page 27-books 32-book-archive],
   'bio.css'                => %w[25-bio-page 42-bio-photo],
@@ -721,7 +716,7 @@ def prepare_output_directory
   protected_dirs = [
     POSTS_DIR, DRAFTS_DIR, NOTES_DIR, PHOTOS_DIR, BOOKS_DIR, JOURNEYS_DIR,
     PAGES_DIR, DATA_DIR, TEMPLATES_DIR, PARTIALS_DIR, *STATIC_DIRS,
-    *%w[.git .github .nova .responsive-image-cache worker tools].map { |dir| File.join(source, dir) },
+    *%w[.git .github .nova .responsive-image-cache tools].map { |dir| File.join(source, dir) },
   ].map { |dir| resolved_path(dir) }
 
   if source == output || source.start_with?(File.join(output, '')) ||

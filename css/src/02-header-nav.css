@@ -61,54 +61,35 @@
 .main-nav a:hover::after,
 .main-nav a.is-current-section::after { width: 100%; }
 
+.mobile-menu { display: none; }
+
 .nav-toggle {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 5px;
-  background: none;
-  border: none;
+  list-style: none;
   cursor: pointer;
   inline-size: 44px;
   block-size: 44px;
   align-items: center;
   justify-content: center;
 }
+.nav-toggle::-webkit-details-marker { display: none; }
+
 .nav-toggle span {
   display: block;
   width: 22px; height: 1px;
   background: var(--ink);
   transition: transform 0.3s var(--ease-out), opacity 0.3s;
 }
-.nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span:last-child  { transform: translateY(-3px) rotate(-45deg); }
+.mobile-menu[open] .nav-toggle span:first-child { transform: translateY(3px) rotate(45deg); }
+.mobile-menu[open] .nav-toggle span:last-child  { transform: translateY(-3px) rotate(-45deg); }
 
 @media (max-width: 640px) {
-  .site-header:not(.nav-enhanced) {
-    position: static;
-    height: auto;
-  }
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; }
 
-  .site-header:not(.nav-enhanced) .header-inner {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-block: 0.5rem;
-  }
-
-  .site-header:not(.nav-enhanced) .main-nav {
-    flex-basis: 100%;
-  }
-
-  .site-header:not(.nav-enhanced) .main-nav ul {
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-  }
-
-  .site-header:not(.nav-enhanced) .theme-toggle { display: none; }
-
-  .site-header:not(.nav-enhanced) ~ .page-body { padding-top: 0; }
-
-  .nav-enhanced .main-nav {
-    display: none;
+  .mobile-menu .main-nav {
     position: fixed;
     top: var(--nav-h);
     left: 0;
@@ -123,19 +104,16 @@
     box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 12%, transparent);
   }
 
-  .nav-enhanced .main-nav.open { display: block; }
-
-  .nav-enhanced .main-nav ul {
+  .mobile-menu .main-nav ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
   }
 
-  .nav-enhanced .main-nav a {
+  .mobile-menu .main-nav a {
     font-size: 1rem;
     letter-spacing: 0.08em;
   }
 
-  .nav-enhanced .nav-toggle { display: flex; }
 }
 
