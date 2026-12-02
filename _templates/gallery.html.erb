@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = "Gallery — #{SITE_TITLE}"
-  description   = 'Photographs from travels, walks, and the occasional moment I wanted to keep.'
+  description   = renderer.copy('gallery', 'description')
   canonical_url = "#{SITE_URL}/gallery.html"
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
@@ -25,12 +25,11 @@
         <p class="page-hero__eyebrow text-label">Photographs</p>
         <h1 class="page-hero__title">Gallery</h1>
         <p class="page-hero__intro">
-          Photographs from travels, walks, and the occasional moment I wanted to keep.
-          Some collections live here on the site, while older work still sits on Flickr.
+          <%= h(renderer.copy('gallery', 'intro')) %>
         </p>
       </header>
       <p class="page-crosslink container">
-        Some of these photographs connect with pieces in <a href="<%= root %>blog.html">Writing</a>, while others simply sit here on their own.
+        <%= h(renderer.copy('gallery', 'writing_crosslink')) % { writing: %(<a href="#{root}blog.html">Writing</a>) } %>
       </p>
 
       <section class="gallery-index container" aria-labelledby="gallery-current-title">
@@ -51,7 +50,7 @@
 <%- end -%>
             <div class="gallery-card__info stack">
               <h3><a href="<%= root %>gallery/highlights.html">Highlights</a></h3>
-              <p class="gallery-card__desc">A selection of favourite photographs.</p>
+              <p class="gallery-card__desc"><%= h(renderer.copy('gallery', 'highlights_description')) %></p>
             </div>
           </article>
         </div>

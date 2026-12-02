@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = "Writing — #{SITE_TITLE}"
-  description   = 'Notes and essays on making, reading, and slow living.'
+  description   = renderer.copy('blog', 'description')
   canonical_url = "#{SITE_URL}/blog.html"
   og_type       = 'website'
   og_title      = nil
@@ -26,8 +26,7 @@
         <p class="page-hero__eyebrow text-label">Notes &amp; essays</p>
         <h1 class="page-hero__title">Writing</h1>
         <p class="page-hero__intro">
-          Writing on books, places, making, photography and ideas that caught my attention.
-          Some pieces are essays, some are notes, and some are simply things I wanted to keep hold of.
+          <%= h(renderer.copy('blog', 'intro')) %>
         </p>
       </header>
 

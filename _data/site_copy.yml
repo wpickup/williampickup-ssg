@@ -1,0 +1,128 @@
+# Static site copy. Leave named placeholders such as %{writing} in place for links.
+
+site:
+  description: >-
+    A personal notebook of making, reading, travelling, photography, and simpler ways of
+    living.
+  llms_intro: >-
+    Written by %{author} (%{bio_url}). Every post, note, and page is plain HTML — no
+    paywall, login, or JavaScript required to read the text.
+
+home:
+  highlights_description: >-
+    selected photographs and observations.
+  portfolio_description: >-
+    visual work, projects, other stuff
+
+bio:
+  description: >-
+    About William Pickup — maker, reader, photographer, and traveller.
+  sidebar_blurb: >-
+    Maker, runner, reader, photographer, traveller.
+  body: |-
+    ## Making things slowly, thinking things through
+
+    These days I'm mostly interested in travel, reading, photography, and making things in the workshop.
+
+    A long-running interest of mine has been the pursuit of a simpler life through natural health, growing food, and making things yourself rather than buying everything. Its an ongoing project...
+
+    Before retiring, I spent many years working in IT. I began as an electronics technician working on communications gear and mini computers, then moved into software development and later into software architecture and leadership. I was lucky that I had a natural curiosity that aligned with the much work that came my way.
+
+    This site is a place to bring some of these interests and influences together. It's a place for notes on books, places, photographs, tools, making, and themes that stay with me for a while.
+
+    ## This Site
+
+    [Writing](blog.html) holds the notes and essays, [Reading](reading.html) keeps track of books that have stayed with me, and the [Gallery](gallery.html) gathers photographs from travels, walks, and quieter observations.
+
+    Built with Ruby, then exported as static HTML. Tinderbox design inspiration from [Mark Bernstein](https://www.markbernstein.org), [Dave Rogers](https://nice-marmot.net) & [Jack Baty](https://baty.blog) while the visual design elements have drawn inspiration from [Carlos de Toro](https://www.carlosdetoro.com) & [Meandering Passage](https://meanderingpassage.com) & [Henry Desroches](https://henry.codes) to name a few.
+
+    Book cover images from [Open Library](https://openlibrary.org) & [Google Books](https://books.google.com).
+
+blog:
+  description: >-
+    Notes and essays on making, reading, and slow living.
+  intro: >-
+    Writing on books, places, making, photography and ideas that caught my attention. Some
+    pieces are essays, some are notes, and some are simply things I wanted to keep hold
+    of.
+
+notes:
+  description: >-
+    Short observations, links, and passing thoughts.
+  intro: >-
+    Brief observations, links, and passing thoughts — lighter than essays, more considered
+    than social media.
+
+reading:
+  description: >-
+    Books that have stayed with me — notes on reading.
+  intro: >-
+    Books are one of the main threads running through this site. Some stay with me because
+    of their ideas, some because of their images, and some because they help me pay
+    attention to places, materials, and ways of living.
+  writing_crosslink: >-
+    Some books here have prompted pieces in %{writing}.
+
+gallery:
+  description: >-
+    Photographs from travels, walks, and the occasional moment I wanted to keep.
+  intro: >-
+    Photographs from travels, walks, and the occasional moment I wanted to keep. Some
+    collections live here on the site, while older work still sits on Flickr.
+  highlights_description: >-
+    A selection of favourite photographs.
+  writing_crosslink: >-
+    Some of these photographs connect with pieces in %{writing}, while others simply sit
+    here on their own.
+
+journeys:
+  description: >-
+    Longer-form photo essays from places and trips — updated as they happen, not dated
+    dispatches.
+
+now:
+  description: >-
+    What William Pickup is doing now.
+
+archive:
+  description: >-
+    All posts, browsable by year.
+
+blogroll:
+  description: >-
+    A collection of blogs and websites I follow, organized by topic
+
+search:
+  description: >-
+    Search posts, books, and pages on williampickup.org
+  unavailable: >-
+    Search is unavailable. %{archive}.
+
+colophon:
+  description: >-
+    How this site is made — the tools, process, and thinking behind it.
+  body: |-
+    ## Writing
+    — how posts are written, the tools (Tinderbox history, now plain markdown)
+
+    ## Building
+    — the Ruby SSG, how templates work, the build process
+
+    ## Hosting
+    — Vultr VPS, static files, rsync deploy
+
+    ## Typography
+    Cormorant Garamond + Jost, self-hosted
+
+    ## Search
+    — Pagefind, fully self-hosted
+
+    ## Photography
+    — publit.io for image hosting
+  version: >-
+    This is version %{version} of the site — rebuilt whenever something changes.
+
+error:
+  not_found: >-
+    The page you were looking for has moved or doesn’t exist. Try the %{writing}, the
+    %{gallery}, or go %{home}.

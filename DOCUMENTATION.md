@@ -873,7 +873,6 @@ title: "About"
 slug: bio           # Output: /bio.html (pages are written at the site root)
 description: "About William Pickup."
 template: bio       # matches _templates/bio.html.erb
-sidebar_blurb: "Maker, runner, reader, photographer, traveller."   # bio only — shown in the home page's About card
 draft: true         # optional — see "Drafts"
 ```
 
@@ -881,20 +880,22 @@ draft: true         # optional — see "Drafts"
 
 `colophon.md` is currently `draft: true` (an outline), so `/colophon.html` isn't built in production — and the footer build stamp only links to it once it is (see [Builder behaviours and gotchas](#builder-behaviours-and-gotchas)).
 
+Edit the site description, page introductions, sidebar copy, and fallback messages in `_data/site_copy.yml`. Its `bio.body` and `colophon.body` entries are Markdown. Static pages use copy from the section matching their slug when present, with front matter and Markdown body available for ordinary pages. Keep named placeholders such as `%{writing}` intact when editing a sentence with a link.
+
 ---
 
 ## The home page
 
 `_templates/home.html.erb` assembles the home page from several sources. Nothing needs to be configured separately:
 
-- **Masthead**: the site name, `SITE_DESC`, and optional `location` and `listening_to` lines from `_data/now.yml`.
+- **Masthead**: the site name, `site.description` from `_data/site_copy.yml`, and optional `location` and `listening_to` lines from `_data/now.yml`.
 - **Hero image**: the first photo with `featured: true`, if there is one.
 - **Recent writing**: the six newest posts, as cards.
 - **Sidebar cards**, in order:
-  - **About**, from `_pages/bio.md`'s `sidebar_blurb` and `assets/WP-at-Stromlo.webp`
+  - **About**, from `bio.sidebar_blurb` in `_data/site_copy.yml` and `assets/WP-at-Stromlo.webp`
   - **Now**, with `making` and `travelling` from `now.yml` and books marked `on_now_page`
   - **Start here**, listing posts with `featured: true` (up to six)
-  - **Visual work**, with fixed links to the gallery
+  - **Visual work**, with fixed links to the gallery and descriptions from `_data/site_copy.yml`
   - **Blogroll**, listing entries with `sidebar: true` in `blogroll.yml`
   - **Notes**, showing the four newest notes with an 80-character excerpt
 

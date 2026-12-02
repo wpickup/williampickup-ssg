@@ -29,7 +29,7 @@
         <%= page.content_html %>
 
         <div class="colophon-meta">
-          <p>This is version <a href="<%= root %>now.html">&lsquo;<%= COPYRIGHT_YEAR.to_s[-2..] %></a> of the site &mdash; rebuilt whenever something changes.</p>
+          <p><%= h(renderer.copy('colophon', 'version')) % { version: %(<a href="#{root}now.html">&lsquo;#{COPYRIGHT_YEAR.to_s[-2..]}</a>) } %></p>
         </div>
       </div>
 

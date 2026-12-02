@@ -129,12 +129,11 @@ The output goes to `_out/` by default, overridable by the `SSG_OUT_DIR` environm
 
 ## Configuration Block
 
-At the top of `build.rb`, a set of Ruby constants defines all site-level values:
+The site description lives in `_data/site_copy.yml`. The top of `build.rb` defines the site-wide build constants:
 
 ```ruby
 SITE_URL       = 'https://williampickup.org'
 SITE_TITLE     = 'William Pickup'
-SITE_DESC      = 'A personal notebook of making, reading, travelling, photography, and simpler ways of living.'
 AUTHOR_NAME    = 'William Pickup'
 AUTHOR_EMAIL   = 'will@williampickup.org'
 COPYRIGHT_YEAR = Date.today.year

@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = "Journeys — #{SITE_TITLE}"
-  description   = "Longer-form photo essays from places and trips — updated as they happen, not dated dispatches."
+  description   = renderer.copy('journeys', 'description')
   canonical_url = "#{SITE_URL}/journeys.html"
   og_type       = 'website'
   og_title      = nil

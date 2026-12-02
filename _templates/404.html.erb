@@ -6,6 +6,11 @@
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
   root          = '/'
+  links         = {
+    writing: %(<a href="#{root}blog.html">writing</a>),
+    gallery: %(<a href="#{root}gallery.html">gallery</a>),
+    home: %(<a href="#{root}index.html">home</a>)
+  }
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +27,7 @@
       <div class="error-page container">
         <p class="error-page__code">404</p>
         <h1 class="error-page__title">Page not found</h1>
-        <p class="error-page__body">The page you were looking for has moved or doesn&rsquo;t exist. Try the <a href="<%= root %>blog.html">writing</a>, the <a href="<%= root %>gallery.html">gallery</a>, or go <a href="<%= root %>index.html">home</a>.</p>
+        <p class="error-page__body"><%= h(renderer.copy('error', 'not_found')) % links %></p>
       </div>
     </main>
 <%= renderer.partial('footer', root: root) %>

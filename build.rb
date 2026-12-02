@@ -14,7 +14,6 @@ require_relative 'tools/responsive-images/generate'
 
 SITE_URL       = 'https://williampickup.org'
 SITE_TITLE     = 'William Pickup'
-SITE_DESC      = 'A personal notebook of making, reading, travelling, photography, and simpler ways of living.'
 AUTHOR_NAME    = 'William Pickup'
 AUTHOR_EMAIL   = 'will@williampickup.org'
 COPYRIGHT_YEAR = Date.today.year
@@ -401,17 +400,18 @@ class Page
   attr_reader :slug, :title, :description, :template, :draft, :content_html, :path,
               :sidebar_blurb
 
-  def initialize(path)
+  def initialize(path, site_copy: {})
     @path = path
     fm, body = parse_frontmatter(path)
 
     @slug          = fm['slug']     || File.basename(path, '.md')
+    page_copy      = site_copy.fetch(@slug, {})
     @title         = fm['title']    || @slug
-    @description   = fm['description']
+    @description   = page_copy.fetch('description', fm['description'])
     @template      = fm['template'] || 'page'
     @draft         = fm['draft'] == true
-    @sidebar_blurb = fm['sidebar_blurb']
-    @content_html  = md_to_html(body)
+    @sidebar_blurb = page_copy.fetch('sidebar_blurb', fm['sidebar_blurb'])
+    @content_html  = md_to_html(page_copy.fetch('body', body))
   end
 
   def url = "#{SITE_URL}/#{slug}.html"
@@ -420,11 +420,14 @@ end
 # ── Renderer ──────────────────────────────────────────────────────────────────
 
 class Renderer
-  def initialize(all_posts, nav_data = {}, pages = [])
+  def initialize(all_posts, nav_data = {}, pages = [], site_copy: {})
     @all_posts  = all_posts
     @nav_data   = nav_data
+    @site_copy  = site_copy
     @page_slugs = pages.map(&:slug)
   end
+
+  def copy(section, key) = @site_copy.fetch(section).fetch(key)
 
   def render(template_name, locals = {})
     @template = template_name.to_s
@@ -571,7 +574,9 @@ end
 
 def load_photos = load_collection(PHOTOS_DIR, Photo)
 def load_books  = load_collection(BOOKS_DIR, Book)
-def load_pages  = visible_entries(load_collection(PAGES_DIR, Page))
+def load_pages(site_copy: load_data('site_copy'))
+  visible_entries(load_collection(PAGES_DIR, Page, site_copy: site_copy))
+end
 
 def load_journeys
   visible_entries(load_collection(JOURNEYS_DIR, Journey))
@@ -756,7 +761,8 @@ def build
 
   notes    = load_notes
   books    = load_books
-  pages    = load_pages
+  site_copy     = load_data('site_copy')
+  pages         = load_pages(site_copy: site_copy)
   now_data      = load_data('now', permitted_classes: [Date])
   blogroll_data = load_data('blogroll')
   nav_data      = load_data('nav')
@@ -764,7 +770,7 @@ def build
 
   puts "Loaded: #{posts.length} posts, #{notes.length} notes, #{photos.length} photos, #{books.length} books, #{journeys.length} journeys, #{pages.length} pages"
 
-  r = Renderer.new(posts, nav_data, pages)
+  r = Renderer.new(posts, nav_data, pages, site_copy: site_copy)
 
   # ── Posts ──────────────────────────────────────────────────────────────────
   puts "\nPosts:"
@@ -956,9 +962,9 @@ def build
   llms_lines = []
   llms_lines << "# #{SITE_TITLE}"
   llms_lines << ''
-  llms_lines << "> #{SITE_DESC}"
+  llms_lines << "> #{r.copy('site', 'description')}"
   llms_lines << ''
-  llms_lines << "Written by #{AUTHOR_NAME} (#{SITE_URL}/bio.html). Every post, note, and page is plain HTML — no paywall, login, or JavaScript required to read the text."
+  llms_lines << (r.copy('site', 'llms_intro') % { author: AUTHOR_NAME, bio_url: "#{SITE_URL}/bio.html" })
   llms_lines << ''
   llms_lines << '## Recent writing'
   llms_recent.each do |post|
@@ -1011,7 +1017,7 @@ def build
   manifest = {
     'name'             => SITE_TITLE,
     'short_name'       => 'William Pickup',
-    'description'      => SITE_DESC,
+    'description'      => r.copy('site', 'description'),
     'start_url'        => '/',
     'scope'            => '/',
     'display'          => 'minimal-ui',

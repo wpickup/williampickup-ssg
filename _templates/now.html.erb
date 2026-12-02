@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = "Now — #{SITE_TITLE}"
-  description   = 'What William Pickup is doing now.'
+  description   = renderer.copy('now', 'description')
   canonical_url = "#{SITE_URL}/now.html"
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil

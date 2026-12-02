@@ -5,7 +5,7 @@
 <channel>
   <title><%= AUTHOR_NAME %>'s Blog</title>
   <link><%= SITE_URL %>/</link>
-  <description><%= SITE_DESC %></description>
+  <description><%= h(renderer.copy('site', 'description')) %></description>
   <language>en-us</language>
   <copyright>Copyright <%= COPYRIGHT_YEAR %> <%= AUTHOR_NAME %></copyright>
   <managingEditor><%= AUTHOR_EMAIL %> (<%= AUTHOR_NAME %>)</managingEditor>

@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = SITE_TITLE
-  description   = SITE_DESC
+  description   = renderer.copy('site', 'description')
   canonical_url = "#{SITE_URL}/"
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
@@ -24,7 +24,7 @@
         "@type": "WebSite",
         "name": "<%= h(SITE_TITLE) %>",
         "url": "<%= SITE_URL %>/",
-        "description": "<%= h(SITE_DESC) %>",
+        "description": <%= JSON.generate(description).gsub("<", "\\u003c") %>,
         "author": { "@id": "<%= SITE_URL %>/bio.html#person" }
       },
       {
@@ -49,7 +49,7 @@
           <h1>William<br><em>Pickup</em></h1>
         </div>
         <div class="home-masthead__intro">
-          <p><%= SITE_DESC %></p>
+          <p><%= h(description) %></p>
 <%- unless sections['location'].to_s.empty? -%>
           <p class="home-masthead__status"><%= h(sections['location']) %></p>
 <%- end -%>
@@ -146,8 +146,8 @@
           <div class="sidebar-card sidebar-visual">
             <span class="sidebar-card__label text-label text-label--sm">Visual work</span>
             <ul>
-              <li><a href="<%= root %>gallery/highlights.html">Gallery highlights</a> &mdash; selected photographs and observations.</li>
-              <li><a href="<%= root %>gallery.html">Portfolio</a> &mdash; visual work, projects, other stuff</li>
+              <li><a href="<%= root %>gallery/highlights.html">Gallery highlights</a> &mdash; <%= h(renderer.copy('home', 'highlights_description')) %></li>
+              <li><a href="<%= root %>gallery.html">Portfolio</a> &mdash; <%= h(renderer.copy('home', 'portfolio_description')) %></li>
             </ul>
           </div>
 

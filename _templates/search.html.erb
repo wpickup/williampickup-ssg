@@ -25,7 +25,7 @@
       </header>
 
       <div class="container search-page">
-        <p id="search-fallback">Search is unavailable. <a href="<%= root %>archive.html">Browse the archive</a>.</p>
+        <p id="search-fallback"><%= h(renderer.copy('search', 'unavailable')) % { archive: %(<a href="#{root}archive.html">Browse the archive</a>) } %></p>
         <label for="site-search-input" id="search-label" hidden>Search the site</label>
         <div id="search"></div>
       </div>

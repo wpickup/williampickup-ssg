@@ -1,7 +1,7 @@
 <%# encoding: utf-8 %>
 <%
   page_title    = "Reading — #{SITE_TITLE}"
-  description   = 'Books that have stayed with me — notes on reading.'
+  description   = renderer.copy('reading', 'description')
   canonical_url = "#{SITE_URL}/reading.html"
   og_type       = 'website'
   og_title      = nil; og_image = nil; date_iso = nil
@@ -23,13 +23,11 @@
         <p class="page-hero__eyebrow text-label">Reading</p>
         <h1 class="page-hero__title">Books</h1>
         <p class="page-hero__intro">
-          Books are one of the main threads running through this site. Some stay with me because of their ideas,
-          some because of their images, and some because they help me pay attention to places, materials,
-          and ways of living.
+          <%= h(renderer.copy('reading', 'intro')) %>
         </p>
       </header>
       <p class="page-crosslink container">
-        Some books here have prompted pieces in <a href="<%= root %>blog.html">Writing</a>.
+        <%= h(renderer.copy('reading', 'writing_crosslink')) % { writing: %(<a href="#{root}blog.html">Writing</a>) } %>
       </p>
 
       <div class="book-archive container">
