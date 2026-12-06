@@ -5,8 +5,7 @@ site:
     A personal notebook of making, reading, travelling, photography, and simpler ways of
     living.
   llms_intro: >-
-    Written by %{author} (%{bio_url}). Every post, note, and page is plain HTML — no
-    paywall, login, or JavaScript required to read the text.
+    Written by %{author} (%{bio_url}). All content is plain text, statically served.
 
 home:
   highlights_description: >-
@@ -16,9 +15,9 @@ home:
 
 bio:
   description: >-
-    About William Pickup — maker, reader, photographer, and traveller.
+    About William Pickup — Maker, runner, reader, traveller.
   sidebar_blurb: >-
-    Maker, runner, reader, photographer, traveller.
+    Maker, runner, reader, traveller.
   body: |-
     ## Making things slowly, thinking things through
 
@@ -26,15 +25,15 @@ bio:
 
     A long-running interest of mine has been the pursuit of a simpler life through natural health, growing food, and making things yourself rather than buying everything. Its an ongoing project...
 
-    Before retiring, I spent many years working in IT. I began as an electronics technician working on communications gear and mini computers, then moved into software development and later into software architecture and leadership. I was lucky that I had a natural curiosity that aligned with the much work that came my way.
+    Before retiring, I spent many years working in IT. I began as an electronics technician working on communications gear and mini computers, then moved into software development and later into software architecture and leadership. I was lucky that I had a natural curiosity that aligned with much work that came my way. I also worked with some great characters who enriched my life.
 
     This site is a place to bring some of these interests and influences together. It's a place for notes on books, places, photographs, tools, making, and themes that stay with me for a while.
 
     ## This Site
 
-    [Writing](blog.html) holds the notes and essays, [Reading](reading.html) keeps track of books that have stayed with me, and the [Gallery](gallery.html) gathers photographs from travels, walks, and quieter observations.
+    [Writing](blog.html) is the place for notes and essays, [Reading](reading.html) keeps track of books that have stayed with me, and the [Gallery](gallery.html) gathers images from travels, walks, and observations.
 
-    Built with Ruby, then exported as static HTML. Tinderbox design inspiration from [Mark Bernstein](https://www.markbernstein.org), [Dave Rogers](https://nice-marmot.net) & [Jack Baty](https://baty.blog) while the visual design elements have drawn inspiration from [Carlos de Toro](https://www.carlosdetoro.com) & [Meandering Passage](https://meanderingpassage.com) & [Henry Desroches](https://henry.codes) to name a few.
+    BUilt from markdown files using my own static site generator. Originally designed in Tinderbox with design inspiration from [Mark Bernstein](https://www.markbernstein.org), [Dave Rogers](https://nice-marmot.net) & [Jack Baty](https://baty.blog). Other design influences include [Carlos de Toro](https://www.carlosdetoro.com), [Meandering Passage](https://meanderingpassage.com) & [Henry Desroches](https://henry.codes) to name a few.
 
     Book cover images from [Open Library](https://openlibrary.org) & [Google Books](https://books.google.com).
 
