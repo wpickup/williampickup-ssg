@@ -1071,6 +1071,12 @@ build and index the site. A `CNAME` file for
 `williampickup.org` is written into `_out/` on every run, so the custom
 domain doesn't depend on a file in the repo.
 
+The workflow has separate `build`, `deploy`, and `webmentions` jobs. If
+GitHub Pages fails after the build succeeds, choose **Re-run failed jobs**
+in the original run to reuse its Pages artifact. The artifact is retained
+for seven days. After it expires, run the whole workflow again. Webmentions
+run after Pages reports a successful deployment and can be retried separately.
+
 Publishing itself uses `actions/upload-pages-artifact` +
 `actions/deploy-pages`, authenticated via the workflow's own
 `id-token: write` permission (GitHub's OIDC token) — **no SSH key or deploy
